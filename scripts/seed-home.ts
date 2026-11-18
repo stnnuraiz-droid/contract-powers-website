@@ -1,0 +1,177 @@
+/**
+ * Seeds the Contract Power dataset: navigation, footer, settings
+ * (singletons with fixed ids) and the `home` page with its sections.
+ * Content comes from the Figma dark frame 82:134 (docs/figma-analysis.md).
+ *
+ * Run: npm run seed:home            (dataset from .env.local)
+ *      npm run seed:home:dev        (--dataset=development)
+ * Needs SANITY_API_WRITE_TOKEN (Editor) in .env.local — never committed.
+ * Re-runnable: createOrReplace on stable ids; images are re-used by
+ * filename lookup before uploading.
+ */
+import { createReadStream, existsSync } from "node:fs";
+import path from "node:path";
+
+import { createClient } from "@sanity/client";
+import { config as loadEnv } from "dotenv";
+
+loadEnv({ path: ".env.local" });
+
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+const datasetArg = process.argv.find((arg) => arg.startsWith("--dataset="));
+const dataset = datasetArg?.split("=")[1] ?? process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production";
+const token = process.env.SANITY_API_WRITE_TOKEN;
+
+if (!projectId) throw new Error("NEXT_PUBLIC_SANITY_PROJECT_ID is not set (.env.local).");
+if (!token) throw new Error("SANITY_API_WRITE_TOKEN is not set (.env.local). Create an Editor token at sanity.io/manage → API → Tokens.");
+
+const client = createClient({
+  projectId,
+  dataset,
+  token,
+  apiVersion: "2025-05-05",
+  useCdn: false,
+});
+
+interface ImageRef {
+  _type: "image";
+  asset: { _type: "reference"; _ref: string };
+  alt?: string;
+}
+
+async function uploadImage(relPath: string, alt: string): Promise<ImageRef> {
+  const absPath = path.resolve(relPath);
+  if (!existsSync(absPath)) throw new Error(`Asset not found: ${absPath}`);
+  const filename = path.basename(absPath);
+
+  const existing = await client.fetch<{ _id: string } | null>(
+    `*[_type == "sanity.imageAsset" && originalFilename == $filename][0]{_id}`,
+    { filename },
+  );
+  const assetId = existing?._id ?? (await client.assets.upload("image", createReadStream(absPath), { filename }))._id;
+
+  return { _type: "image", asset: { _type: "reference", _ref: assetId }, alt };
+}
+
+async function run() {
+  console.log(`Seeding project ${projectId}, dataset "${dataset}"…`);
+
+  const logo = await uploadImage("assets/brand/contractpower-logo-white.svg", "Contract Power");
+  const heroPhoto = await uploadImage(
+    "assets/figma-refs/hero/hero-full.png",
+    "Aerial view of wind turbines and solar fields",
+  );
+  console.log("Images ready.");
+
+  const tx = client.transaction();
+
+  tx.createOrReplace({
+    _id: "navigation",
+    _type: "navigation",
+    title: "Main navigation",
+    items: [
+      { _key: "platform", _type: "navItem", label: "Platform", url: "#platform", openInNewTab: false },
+      { _key: "solutions", _type: "navItem", label: "Solutions", url: "#solutions", openInNewTab: false },
+      { _key: "pricing", _type: "navItem", label: "Pricing", url: "#pricing", openInNewTab: false },
+    ],
+  });
+
+  tx.createOrReplace({
+    _id: "footer",
+    _type: "footer",
+    title: "Footer",
+    brandDescription: "Contract intelligence for the people behind clean energy.",
+    ctaLabel: "Book a demo",
+    ctaUrl: "#demo",
+    columns: [
+      {
+        _key: "platform",
+        _type: "footerColumn",
+        heading: "PLATFORM",
+        links: [
+          { _key: "features", _type: "footerLink", label: "Features", url: "#platform", openInNewTab: false },
+          { _key: "solutions", _type: "footerLink", label: "Solutions", url: "#solutions", openInNewTab: false },
+          { _key: "pricing", _type: "footerLink", label: "Pricing", url: "#pricing", openInNewTab: false },
+        ],
+      },
+      {
+        _key: "company",
+        _type: "footerColumn",
+        heading: "COMPANY",
+        links: [
+          { _key: "resources", _type: "footerLink", label: "Resources", url: "#platform", openInNewTab: false },
+          { _key: "security", _type: "footerLink", label: "Security", url: "#security", openInNewTab: false },
+          { _key: "contact", _type: "footerLink", label: "Contact", url: "#demo", openInNewTab: false },
+        ],
+      },
+      {
+        _key: "get-started",
+        _type: "footerColumn",
+        heading: "GET STARTED",
+        links: [
+          { _key: "demo", _type: "footerLink", label: "Book a Demo", url: "#demo", openInNewTab: false },
+          { _key: "login", _type: "footerLink", label: "Log in", url: "#", openInNewTab: false },
+        ],
+      },
+    ],
+    bottomText: "© 2026 ContractPower. All rights reserved.",
+    legalLinks: [
+      { _key: "privacy", _type: "footerLink", label: "Privacy Policy", url: "#" },
+      { _key: "terms", _type: "footerLink", label: "Terms of Use", url: "#" },
+    ],
+  });
+
+  tx.createOrReplace({
+    _id: "settings",
+    _type: "settings",
+    title: "Contract Power",
+    description: "Contract intelligence for the people behind clean energy.",
+    logo,
+    contactEmail: "",
+    headerCtaLabel: "Book a demo",
+    headerCtaUrl: "#demo",
+    loginUrl: "#",
+    navigation: { _type: "reference", _ref: "navigation" },
+    footer: { _type: "reference", _ref: "footer" },
+  });
+
+  tx.createOrReplace({
+    _id: "page-home",
+    _type: "page",
+    title: "Home",
+    slug: { _type: "slug", current: "home" },
+    seo: {
+      metaTitle: "Contract Power — AI contract intelligence for renewable energy",
+      metaDescription:
+        "Understand your agreements. Track what matters. Give your energy portfolio a clearer path forward.",
+      allowSearchEngineIndexing: true,
+      includeInSitemap: true,
+    },
+    publishedAt: new Date().toISOString(),
+    sections: [
+      {
+        _key: "hero",
+        _type: "heroSection",
+        eyebrow: "AI CONTRACT INTELLIGENCE",
+        heading: "Your partner\nfor renewable\nenergy contracts.",
+        subheading:
+          "Understand your agreements. Track what matters. Give your energy portfolio a clearer path forward.",
+        primaryCta: { label: "See the platform", url: "#platform" },
+        stats: [
+          { _key: "soc2", _type: "stat", value: "SOC 2", label: "Type II certified" },
+          { _key: "cited", _type: "stat", value: "CITED", label: "Answers with sources" },
+          { _key: "trial", _type: "stat", value: "14 DAYS", label: "Base plan trial" },
+        ],
+        backgroundImage: heroPhoto,
+      },
+    ],
+  });
+
+  await tx.commit();
+  console.log("Seeded: navigation, footer, settings, page-home.");
+}
+
+run().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
