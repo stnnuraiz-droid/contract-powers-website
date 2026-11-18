@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import logoWhite from "@/assets/brand/contractpower-logo-white.svg";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
@@ -22,6 +22,19 @@ interface HeaderProps {
  */
 export function Header({ settings }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Esc closes the mobile menu and returns focus to its toggle.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const items = settings?.navigation?.items ?? [];
   const loginUrl = settings?.loginUrl;
@@ -70,6 +83,7 @@ export function Header({ settings }: HeaderProps) {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -88,13 +102,19 @@ export function Header({ settings }: HeaderProps) {
           open ? "block" : "hidden",
         )}
       >
-        <nav aria-label="Main (mobile)" className="flex flex-col gap-[var(--space-4)]">
+        {/* Any link or the CTA closes the menu (event delegation covers the PillButton too). */}
+        <nav
+          aria-label="Main (mobile)"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a")) setOpen(false);
+          }}
+          className="flex flex-col gap-[var(--space-3)]"
+        >
           {items.map((item) => (
             <Link
               key={item._key}
               href={item.url ?? "#"}
-              onClick={() => setOpen(false)}
-              className="text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
+              className="flex min-h-[32px] items-center text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
             >
               {item.label}
             </Link>
@@ -102,8 +122,7 @@ export function Header({ settings }: HeaderProps) {
           {loginUrl ? (
             <Link
               href={loginUrl}
-              onClick={() => setOpen(false)}
-              className="text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
+              className="flex min-h-[32px] items-center text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
             >
               Log in
             </Link>

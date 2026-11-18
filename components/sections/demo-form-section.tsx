@@ -28,7 +28,7 @@ export function DemoFormSectionComponent({ section }: DemoFormSectionProps) {
             alt={image?.asset ? (image.alt ?? "") : "Energy professional reviewing site plans"}
             fill
             sizes="(min-width: 1024px) 512px, 100vw"
-            className="object-cover"
+            className="object-cover object-[50%_18%] lg:object-center"
           />
         </div>
         <div className="flex w-full flex-col gap-[var(--space-6)] lg:w-[640px]">

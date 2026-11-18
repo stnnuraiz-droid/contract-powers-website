@@ -37,7 +37,8 @@ renderer case → seed entry in `scripts/seed-home.ts`.
   audience cards become a swipeable track (selector stays in sync); tool cards 1 col; integrations 2
   cols; demo photo hidden.
 - Tablet (768–1023): hero display 48/56; collage full width; tool cards 2 cols; integrations 3 cols;
-  pricing 2 cols with an odd last card spanning the row; demo photo 16:9 above the form.
+  pricing 2 cols with an odd last card spanning the row; demo photo 16:9 above the form (crop anchored at 18% from the top so the face stays in frame).
+- Header below 1024: menu toggle; Esc closes and returns focus, any link/CTA closes, items ≥ 32px.
 - Desktop (≥1024): Figma layout; container `--site-max-width` 1440 incl. 96px gutters = 1248 content.
 
 ## Stand-in font compensations (restore when RoadRadio is installed)
@@ -49,4 +50,5 @@ than Figma at desktop for the same reason — expected to resolve with the licen
 2026-11-18 on `next build` + `next start` (simulated Vercel production env): 1440/768/390 full-page,
 0 console errors, no horizontal overflow; carousel, FAQ (click + keyboard), video dialog (real embed
 plays; Esc/close/backdrop; focus returns), form (empty submit errors + focus, failed send message,
-mocked success + reset).
+mocked success + reset); mobile menu at 390/768 (open, Esc + focus return, link and CTA close and
+land on their sections, every `#anchor` has a target).

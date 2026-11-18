@@ -1,3 +1,23 @@
+### 2026-11-18 20:50 (+05) — Advisor review follow-ups: mobile menu, tablet re-check, deploy order
+**What**
+- Mobile menu: Esc closes and returns focus; the CTA now closes it (it stayed open); items ≥ 32px.
+- Tablet demo photo: 16:9 centre crop cut the face at the eyes → anchored at 18% from the top.
+- SETUP §6 reordered: push → PR → squash-merge → Vercel import (main holds only docs before merge);
+  added optional hosted Studio step (`sanity deploy`, as softonoma-v2).
+
+**Where**
+- components/layout/header/index.tsx, components/sections/demo-form-section.tsx, docs/SETUP.md, KB.
+
+**Why**
+- Fable advisor review: the menu (only navigation below 1024px) had never been opened in a test, and
+  the T18 tablet fixes had not been looked at after they were made.
+
+**Verified**
+- On `next build` + `next start`: menu at 390/768 — open, Esc closes + focus on toggle, Pricing link
+  closes and lands at top=0, CTA closes and lands on #demo; no broken `#` anchors; 768 screenshots of
+  hero (48px), collage (full width), pricing (Enterprise spans row), demo photo (face in frame),
+  footer; 0 console errors. `git status --ignored`: only secrets, local config and generated files.
+
 ### 2026-11-18 20:41 (+05) — Homepage built end to end: 11 sections, SEO, revalidation, demo form, QA pass
 **What**
 - Design tokens from Figma dark frame 82:134; Sanity base (schemas, fetchers, section registry); header,

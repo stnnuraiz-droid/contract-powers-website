@@ -41,6 +41,10 @@ npm run studio                              # Sanity Studio on http://localhost:
 ```
 
 ## 6. Deploy to Vercel (production)
+**Order matters:** `main` holds only docs until the feature PR is merged, so importing earlier builds
+the wrong thing.
+0. Push the feature branch once, open the PR, and **squash-merge** it into `main` (the branch history
+   carries a since-removed Studio cache in one commit; squash keeps `main` clean).
 1. vercel.com → **Add New → Project** → import `stnnuraiz-droid/contract-powers-website`.
    Framework: Next.js (auto). Root directory: repository root. Build command / output: defaults.
 2. **Environment variables** (Production + Preview). Enter the values yourself in the Vercel UI;
@@ -54,8 +58,8 @@ npm run studio                              # Sanity Studio on http://localhost:
    | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASSWORD` | the sending mailbox (from the lead) |
    | `CONTACT_EMAIL_RECIPIENT` / `CONTACT_EMAIL_FROM_NAME` | where demo requests go / sender name |
    `SANITY_API_WRITE_TOKEN` is **not** needed on Vercel (seeding is a local script).
-3. **Deploy**. Production deploys from `main`, so the PR must be merged first; branch pushes create
-   Preview deployments (noindex by design).
+3. **Deploy** (production builds from `main`; later branch pushes create Preview deployments, which
+   are noindex by design).
 4. **Sanity CORS** (sanity.io/manage → project → API → CORS origins): add the production URL
    (no credentials needed for the public site; add `http://localhost:3333` with credentials for the
    local Studio if it is not there yet).
@@ -66,3 +70,6 @@ npm run studio                              # Sanity Studio on http://localhost:
 6. **Check**: open the site, view source → canonical/og:url show the production domain;
    `/robots.txt` and `/sitemap.xml` load; publish a small text change in Studio and reload twice;
    submit the demo form once with a real address and confirm the email arrives.
+7. **Studio hosting** (optional, as softonoma-v2 does): `npx sanity login`, then
+   `npm run deploy -w contract-power-studio` and choose a hostname → `https://<name>.sanity.studio`.
+   Until then content is edited locally with `npm run studio` (http://localhost:3333).
