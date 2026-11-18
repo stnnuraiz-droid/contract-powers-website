@@ -8,6 +8,7 @@ import { audienceSection } from "./sections/audience-section";
 import { heroSection } from "./sections/hero-section";
 import { logoStripSection } from "./sections/logo-strip-section";
 import { platformSection } from "./sections/platform-section";
+import { pricingSection } from "./sections/pricing-section";
 import { securitySection } from "./sections/security-section";
 import { testimonialSection } from "./sections/testimonial-section";
 import { videoOverviewSection } from "./sections/video-overview-section";
@@ -34,4 +35,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   audienceSection,
   testimonialSection,
   securitySection,
+  pricingSection,
 ];

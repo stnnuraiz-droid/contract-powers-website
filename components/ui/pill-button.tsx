@@ -7,8 +7,11 @@ import { ArrowIcon } from "./icons";
 interface PillButtonProps {
   label: string;
   href: string;
-  /** Figma CP02 / Pill Button: Primary = teal fill, Outline = neutral surface + border. */
-  variant?: "primary" | "outline";
+  /**
+   * Figma CP02 / Pill Button: Primary = teal fill, Outline = neutral surface +
+   * border, Contrast = transparent with a white border (highlighted pricing card).
+   */
+  variant?: "primary" | "outline" | "contrast";
   className?: string;
 }
 
@@ -26,6 +29,8 @@ export function PillButton({ label, href, variant = "primary", className }: Pill
           "bg-[var(--color-accent)] text-[var(--color-accent-foreground)] hover:brightness-110",
         variant === "outline" &&
           "border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)] hover:border-[var(--color-accent)]",
+        variant === "contrast" &&
+          "border border-[var(--color-foreground)] text-[var(--color-foreground)] hover:border-[var(--color-accent)]",
         className,
       )}
     >

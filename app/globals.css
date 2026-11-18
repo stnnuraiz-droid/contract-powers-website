@@ -91,6 +91,11 @@
      so DEVELOPMENT overflows a 256px card — restore 28/33 with the licensed font. */
   --text-card-title: 22px;
   --leading-card-title: 28px;
+  --text-plan-name: 24px;       /* pricing card plan name (Figma 38:158) */
+  --leading-plan-name: 32px;
+  --text-price: 44px;           /* pricing card price (Figma 38:159) */
+  --leading-price: 52px;
+  --tracking-price: -0.66px;
   --text-stat: 28px;            /* stat numbers */
   --leading-stat: 33px;
   --tracking-stat: -0.42px;

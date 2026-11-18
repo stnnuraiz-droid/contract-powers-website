@@ -168,5 +168,23 @@ export const SECTION_FIELDS = groq`
         crop
       }
     }
+  },
+  _type == "pricingSection" => {
+    heading,
+    intro,
+    plans[] {
+      _key,
+      name,
+      price,
+      period,
+      limits,
+      features,
+      cta {
+        label,
+        url
+      },
+      highlighted
+    },
+    footnote
   }
 `;

@@ -127,7 +127,28 @@ export type PageSection =
   | VideoOverviewSection
   | AudienceSection
   | TestimonialSection
-  | SecuritySection;
+  | SecuritySection
+  | PricingSection;
+
+export interface PricingPlan {
+  _key: string;
+  name?: string;
+  price?: string;
+  period?: string;
+  limits?: string[];
+  features?: string[];
+  cta?: SectionCta;
+  highlighted?: boolean;
+}
+
+/** 09 / Annual plan pricing (Figma 82:890). */
+export interface PricingSection extends SectionBase {
+  _type: "pricingSection";
+  heading?: string;
+  intro?: string;
+  plans?: PricingPlan[];
+  footnote?: string;
+}
 
 export type AssuranceIcon = "soc2" | "noTraining" | "roles" | "sso";
 
