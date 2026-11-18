@@ -1,0 +1,33 @@
+import { groq } from "next-sanity";
+
+/**
+ * Projection for every page-builder section. One conditional block per
+ * section type — keep in sync with `sanity/schemaTypes/shared/section-members.ts`,
+ * `types/sections.ts` and `components/sections/section-renderer.tsx`.
+ * Images always project `asset->, alt, hotspot, crop` (the hotspot is
+ * silently ignored otherwise).
+ */
+export const SECTION_FIELDS = groq`
+  _key,
+  _type,
+  _type == "heroSection" => {
+    eyebrow,
+    heading,
+    subheading,
+    primaryCta {
+      label,
+      url
+    },
+    stats[] {
+      _key,
+      value,
+      label
+    },
+    backgroundImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    }
+  }
+`;

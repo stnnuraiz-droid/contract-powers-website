@@ -1,8 +1,23 @@
 import type { SchemaTypeDefinition } from "sanity";
 
+import { footer } from "./footer";
+import { navigation } from "./navigation";
+import { page } from "./page";
+import { heroSection } from "./sections/hero-section";
+import { settings } from "./settings";
+
 /**
- * Schema registry. Documents (settings, navigation, footer, page) and the
- * section object types register here as they land, mirroring the reference
- * pattern: documents at the top level, page-builder sections under sections/.
+ * Schema registry: documents at the top level, page-builder section objects
+ * from sections/. A new section registers here AND in
+ * shared/section-members.ts (plus type, query fields, component, renderer
+ * case — the 6-step rule in .claude/rules/conventions.md).
  */
-export const schemaTypes: SchemaTypeDefinition[] = [];
+export const schemaTypes: SchemaTypeDefinition[] = [
+  // Documents
+  page,
+  settings,
+  navigation,
+  footer,
+  // Page-builder sections
+  heroSection,
+];
