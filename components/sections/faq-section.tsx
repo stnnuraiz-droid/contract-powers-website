@@ -1,4 +1,5 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { serializeJsonLd } from "@/lib/seo/serialize-json-ld";
 import type { FaqSection } from "@/types/sections";
 
 import { FaqAccordion } from "./faq-accordion";
@@ -42,7 +43,7 @@ export function FaqSectionComponent({ section }: FaqSectionProps) {
       {items.length > 0 ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
       ) : null}
     </section>

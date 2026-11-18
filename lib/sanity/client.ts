@@ -12,6 +12,9 @@ export const client: SanityClient | null = projectId
       projectId,
       dataset,
       apiVersion: "2025-05-05",
-      useCdn: true,
+      // Live API, not the CDN: Next caches every fetch (tags + ISR), and a webhook-triggered
+      // re-render must read the just-published content — the API CDN can still serve the
+      // previous result for an already-cached query for a few seconds (measured; see change log).
+      useCdn: false,
     })
   : null;

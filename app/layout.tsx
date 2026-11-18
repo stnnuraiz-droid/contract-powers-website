@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Manrope, Michroma } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { getSettings } from "@/lib/sanity/settings";
+import { getSiteUrl } from "@/lib/seo/site-url";
 
 import "./globals.css";
 
@@ -34,13 +35,22 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
+  const siteName = settings?.title ?? "Contract Power";
+  const siteUrl = getSiteUrl(settings?.siteUrl);
   return {
-    title: settings?.title ?? "Contract Power",
+    ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+    title: { default: siteName, template: `%s | ${siteName}` },
     description:
       settings?.description ??
       "Contract intelligence for the people behind clean energy.",
+    applicationName: siteName,
   };
 }
+
+export const viewport: Viewport = {
+  themeColor: "#1d262e",
+  colorScheme: "dark",
+};
 
 export default async function RootLayout({
   children,
