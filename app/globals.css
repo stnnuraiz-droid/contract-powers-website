@@ -41,6 +41,10 @@
   --radius-frame-inner: 10px;
   --shadow-frame: 0 22px 36px rgb(0 0 0 / 0.22);
 
+  /* Video band (Figma 105:261: strip #121b22, poster overlay same at 65%) */
+  --color-band: 18 27 34;
+  --color-foreground-caption: #dee8ed;
+
   /* Scrim for photography (Figma overlay base rgb(5 13 9)) */
   --color-scrim: 5 13 9;
 

@@ -90,6 +90,10 @@ async function run() {
     "assets/figma-refs/platform/compliance-dashboard.png",
     "Contract Power executive compliance dashboard",
   );
+  const videoPoster = await uploadImage(
+    "assets/figma-refs/video/solar-poster.png",
+    "Rows of solar panels seen from above",
+  );
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -234,6 +238,20 @@ async function run() {
           { _key: "powerreg", _type: "platformTool", title: "PowerReg", description: "Search major US ISO tariff language.", icon: "powerReg" },
           { _key: "agents", _type: "platformTool", title: "Pre-Made Agents", description: "Run focused energy-contract workflows.", icon: "agents" },
           { _key: "risk", _type: "platformTool", title: "Risk Matrix", description: "Review scored, source-cited risk items.", icon: "riskMatrix" },
+        ],
+      },
+      {
+        _key: "video",
+        _type: "videoOverviewSection",
+        eyebrow: "FROM THE FIRST REVIEW TO THE NEXT DEADLINE.",
+        heading: "Less searching.\nMore clarity.\nBetter next steps.",
+        playLabel: "Watch platform overview",
+        playCaption: "See Contract Power in action",
+        posterImage: videoPoster,
+        steps: [
+          { _key: "upload", _type: "workflowStep", label: "01 / UPLOAD", description: "Bring your agreements into one workspace." },
+          { _key: "ask", _type: "workflowStep", label: "02 / ASK", description: "Get answers connected to the source." },
+          { _key: "act", _type: "workflowStep", label: "03 / ACT", description: "Assign obligations and keep the work moving." },
         ],
       },
     ],

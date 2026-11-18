@@ -84,8 +84,27 @@ export interface PlatformSection extends SectionBase {
   tools?: PlatformTool[];
 }
 
+export interface WorkflowStep {
+  _key: string;
+  label?: string;
+  description?: string;
+}
+
+/** 05 / Video overview (Figma 105:261). */
+export interface VideoOverviewSection extends SectionBase {
+  _type: "videoOverviewSection";
+  eyebrow?: string;
+  heading?: string;
+  videoUrl?: string;
+  playLabel?: string;
+  playCaption?: string;
+  posterImage?: SanityImage;
+  steps?: WorkflowStep[];
+}
+
 export type PageSection =
   | HeroSection
   | AboutCollageSection
   | LogoStripSection
-  | PlatformSection;
+  | PlatformSection
+  | VideoOverviewSection;

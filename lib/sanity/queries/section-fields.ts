@@ -91,5 +91,23 @@ export const SECTION_FIELDS = groq`
       description,
       icon
     }
+  },
+  _type == "videoOverviewSection" => {
+    eyebrow,
+    heading,
+    videoUrl,
+    playLabel,
+    playCaption,
+    posterImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    steps[] {
+      _key,
+      label,
+      description
+    }
   }
 `;

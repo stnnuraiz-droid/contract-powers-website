@@ -9,4 +9,5 @@ export const pageBuilderSectionTypes = [
   { type: "aboutCollageSection" },
   { type: "logoStripSection" },
   { type: "platformSection" },
+  { type: "videoOverviewSection" },
 ];
