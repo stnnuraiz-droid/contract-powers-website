@@ -86,6 +86,10 @@ async function run() {
       logo: await uploadImage(`assets/figma-refs/logos/${file}`, name),
     })),
   );
+  const dashboard = await uploadImage(
+    "assets/figma-refs/platform/compliance-dashboard.png",
+    "Contract Power executive compliance dashboard",
+  );
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -211,6 +215,26 @@ async function run() {
         _type: "logoStripSection",
         caption: "SUPPORTING THE TEAMS MOVING CLEAN ENERGY FORWARD",
         logos: customerLogos,
+      },
+      {
+        _key: "platform",
+        _type: "platformSection",
+        eyebrow: "PLATFORM",
+        heading: "Obligations\nwith owners.",
+        body: "See portfolio compliance, critical exceptions and upcoming obligations in one view. Filter the dashboard by portfolio or period to focus on the next action.",
+        bullets: ["Portfolio and period filters", "Retrospective + forward risk"],
+        link: { label: "Explore obligation tracking", url: "#demo" },
+        previewLabel: "CONTRACT POWER   /   EXECUTIVE COMPLIANCE",
+        previewBadge: "REAL DASHBOARD",
+        dashboardImage: dashboard,
+        toolsHeading: "More clarity across your workflow.",
+        tools: [
+          { _key: "files", _type: "platformTool", title: "File Manager", description: "Keep agreements organized by project.", icon: "fileManager" },
+          { _key: "dd", _type: "platformTool", title: "Due Diligence", description: "Review questions across a document set.", icon: "dueDiligence" },
+          { _key: "powerreg", _type: "platformTool", title: "PowerReg", description: "Search major US ISO tariff language.", icon: "powerReg" },
+          { _key: "agents", _type: "platformTool", title: "Pre-Made Agents", description: "Run focused energy-contract workflows.", icon: "agents" },
+          { _key: "risk", _type: "platformTool", title: "Risk Matrix", description: "Review scored, source-cited risk items.", icon: "riskMatrix" },
+        ],
       },
     ],
   });

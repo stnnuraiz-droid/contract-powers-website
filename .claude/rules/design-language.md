@@ -32,3 +32,5 @@ Figma is the visual source of truth: dark "Secundo" scheme, frame `82:134`
 - Adapt the 1440 px design with engineering judgement: stack multi-column sections, keep the type scale
   proportional, preserve section order. Every adaptation is browser-verified at ~768 and ~390 px and
   noted in the section's module doc.
+- Font-size tokens MUST carry the `length:` type hint inside the brackets (text, then `[length:var(--text-body)]`).
+  Without the hint Tailwind reads a var() as a COLOUR and silently overrides the real text colour.

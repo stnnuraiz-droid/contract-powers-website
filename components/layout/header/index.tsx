@@ -53,7 +53,7 @@ export function Header({ settings }: HeaderProps) {
               href={item.url ?? "#"}
               target={item.openInNewTab ? "_blank" : undefined}
               rel={item.openInNewTab ? "noopener noreferrer" : undefined}
-              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent)]"
+              className="text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent)]"
             >
               {item.label}
             </Link>
@@ -61,7 +61,7 @@ export function Header({ settings }: HeaderProps) {
           {loginUrl ? (
             <Link
               href={loginUrl}
-              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent)]"
+              className="text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent)]"
             >
               Log in
             </Link>
@@ -94,7 +94,7 @@ export function Header({ settings }: HeaderProps) {
               key={item._key}
               href={item.url ?? "#"}
               onClick={() => setOpen(false)}
-              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
+              className="text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
             >
               {item.label}
             </Link>
@@ -103,7 +103,7 @@ export function Header({ settings }: HeaderProps) {
             <Link
               href={loginUrl}
               onClick={() => setOpen(false)}
-              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
+              className="text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
             >
               Log in
             </Link>

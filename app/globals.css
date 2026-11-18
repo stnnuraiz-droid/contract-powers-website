@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Docs and agent notes mention class names as prose; never generate CSS from them. */
+@source not "../.claude";
+@source not "../docs";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
@@ -28,6 +32,15 @@
   /* Lines (Figma: hairline/divider + outline-button border #46555f) */
   --color-border: #46555f;
 
+  /* Product-preview frame (Figma 128:309: fill #243f43, border #4d6e6e, labels) */
+  --color-frame: #243f43;
+  --color-frame-border: #4d6e6e;
+  --color-frame-label: #c2e5e0;
+  --color-foreground-soft: #d6e3e5;  /* bullet labels */
+  --radius-frame: 20px;
+  --radius-frame-inner: 10px;
+  --shadow-frame: 0 22px 36px rgb(0 0 0 / 0.22);
+
   /* Scrim for photography (Figma overlay base rgb(5 13 9)) */
   --color-scrim: 5 13 9;
 
@@ -55,6 +68,9 @@
   --text-display-lg: 48px;      /* section headings */
   --leading-display-lg: 56px;
   --tracking-display-lg: -0.96px;
+  --text-display-md: 32px;      /* sub-section headings (Figma 128:265) */
+  --leading-display-md: 40px;
+  --tracking-display-md: -0.64px;
   --text-stat: 28px;            /* stat numbers */
   --leading-stat: 33px;
   --tracking-stat: -0.42px;
@@ -85,6 +101,9 @@
     --text-display-lg: 32px;
     --leading-display-lg: 38px;
     --tracking-display-lg: -0.64px;
+    --text-display-md: 26px;
+    --leading-display-md: 32px;
+    --tracking-display-md: -0.52px;
   }
 }
 
@@ -137,6 +156,14 @@ body {
   font-size: var(--text-display-lg);
   line-height: var(--leading-display-lg);
   letter-spacing: var(--tracking-display-lg);
+  text-transform: uppercase;
+}
+
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  line-height: var(--leading-display-md);
+  letter-spacing: var(--tracking-display-md);
   text-transform: uppercase;
 }
 

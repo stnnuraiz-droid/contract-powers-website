@@ -8,4 +8,5 @@ export const pageBuilderSectionTypes = [
   { type: "heroSection" },
   { type: "aboutCollageSection" },
   { type: "logoStripSection" },
+  { type: "platformSection" },
 ];

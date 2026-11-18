@@ -60,4 +60,32 @@ export interface LogoStripSection extends SectionBase {
   logos?: CustomerLogo[];
 }
 
-export type PageSection = HeroSection | AboutCollageSection | LogoStripSection;
+export type PlatformToolIcon = "fileManager" | "dueDiligence" | "powerReg" | "agents" | "riskMatrix";
+
+export interface PlatformTool {
+  _key: string;
+  title?: string;
+  description?: string;
+  icon?: PlatformToolIcon;
+}
+
+/** 04 / Focused dashboard crop (Figma 128:261). */
+export interface PlatformSection extends SectionBase {
+  _type: "platformSection";
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  bullets?: string[];
+  link?: SectionCta;
+  previewLabel?: string;
+  previewBadge?: string;
+  dashboardImage?: SanityImage;
+  toolsHeading?: string;
+  tools?: PlatformTool[];
+}
+
+export type PageSection =
+  | HeroSection
+  | AboutCollageSection
+  | LogoStripSection
+  | PlatformSection;

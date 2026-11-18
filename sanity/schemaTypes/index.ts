@@ -6,6 +6,7 @@ import { page } from "./page";
 import { aboutCollageSection } from "./sections/about-collage-section";
 import { heroSection } from "./sections/hero-section";
 import { logoStripSection } from "./sections/logo-strip-section";
+import { platformSection } from "./sections/platform-section";
 import { settings } from "./settings";
 
 /**
@@ -24,4 +25,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   heroSection,
   aboutCollageSection,
   logoStripSection,
+  platformSection,
 ];

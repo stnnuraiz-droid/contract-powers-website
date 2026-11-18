@@ -66,5 +66,30 @@ export const SECTION_FIELDS = groq`
         crop
       }
     }
+  },
+  _type == "platformSection" => {
+    eyebrow,
+    heading,
+    body,
+    bullets,
+    link {
+      label,
+      url
+    },
+    previewLabel,
+    previewBadge,
+    dashboardImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    toolsHeading,
+    tools[] {
+      _key,
+      title,
+      description,
+      icon
+    }
   }
 `;

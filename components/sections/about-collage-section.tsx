@@ -76,7 +76,7 @@ export function AboutCollageSectionComponent({ section }: AboutCollageSectionPro
           {paragraphs?.map((paragraph, index) => (
             <p
               key={index}
-              className="max-w-[480px] text-[var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]"
+              className="max-w-[480px] text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]"
             >
               {paragraph}
             </p>

@@ -44,14 +44,14 @@ export function Footer({ settings }: FooterProps) {
               )}
             </Link>
             {footer?.brandDescription ? (
-              <p className="text-[var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
+              <p className="text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
                 {footer.brandDescription}
               </p>
             ) : null}
             {footer?.ctaLabel && footer?.ctaUrl ? (
               <Link
                 href={footer.ctaUrl}
-                className="inline-flex items-center gap-[var(--space-3)] text-[var(--text-body-sm)] uppercase leading-[var(--leading-nav)] text-[var(--color-accent)] transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-[var(--space-3)] text-[length:var(--text-body-sm)] uppercase leading-[var(--leading-nav)] text-[var(--color-accent)] transition-opacity hover:opacity-80"
               >
                 {footer.ctaLabel}
                 <ArrowIcon />
@@ -70,7 +70,7 @@ export function Footer({ settings }: FooterProps) {
                       href={link.url ?? "#"}
                       target={link.openInNewTab ? "_blank" : undefined}
                       rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-                      className="text-[var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)] transition-colors hover:text-[var(--color-foreground)]"
+                      className="text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)] transition-colors hover:text-[var(--color-foreground)]"
                     >
                       {link.label}
                     </Link>
@@ -81,7 +81,7 @@ export function Footer({ settings }: FooterProps) {
           ) : null}
         </div>
 
-        <div className="flex flex-col justify-between gap-[var(--space-3)] text-[var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)] sm:flex-row">
+        <div className="flex flex-col justify-between gap-[var(--space-3)] text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)] sm:flex-row">
           <p>{footer?.bottomText}</p>
           {legalLinks.length > 0 ? (
             <div className="flex gap-[var(--space-6)]">

@@ -15,7 +15,7 @@ export default async function HomePage() {
         <h1 className="text-display-lg text-[var(--color-foreground)]">
           Content not seeded yet.
         </h1>
-        <p className="max-w-[480px] text-[var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
+        <p className="max-w-[480px] text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
           {isSanityConfigured()
             ? "The Sanity dataset has no published home page. Run `npm run seed:home` (needs SANITY_API_WRITE_TOKEN in .env.local) or publish a page with the `home` slug in the Studio."
             : "Sanity is not configured. Copy .env.example to .env.local and set the project id."}

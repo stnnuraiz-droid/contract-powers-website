@@ -56,7 +56,7 @@ export function HeroSectionComponent({ section }: HeroSectionProps) {
             </h1>
           ) : null}
           {subheading ? (
-            <p className="max-w-[506px] text-[var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground)]">
+            <p className="max-w-[506px] text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground)]">
               {subheading}
             </p>
           ) : null}
@@ -70,7 +70,7 @@ export function HeroSectionComponent({ section }: HeroSectionProps) {
             {stats.map((stat) => (
               <div key={stat._key} className="flex w-full max-w-[237px] flex-col gap-[var(--space-2)]">
                 <p className="text-stat text-[var(--color-accent)]">{stat.value}</p>
-                <p className="text-[var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground)]">
+                <p className="text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground)]">
                   {stat.label}
                 </p>
               </div>
