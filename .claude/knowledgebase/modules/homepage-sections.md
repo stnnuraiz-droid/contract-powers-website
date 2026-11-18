@@ -39,11 +39,19 @@ renderer case → seed entry in `scripts/seed-home.ts`.
 - Tablet (768–1023): hero display 48/56; collage full width; tool cards 2 cols; integrations 3 cols;
   pricing 2 cols with an odd last card spanning the row; demo photo 16:9 above the form (crop anchored at 18% from the top so the face stays in frame).
 - Header below 1024: menu toggle; Esc closes and returns focus, any link/CTA closes, items ≥ 32px.
-- Desktop (≥1024): Figma layout; container `--site-max-width` 1440 incl. 96px gutters = 1248 content.
+- Desktop (≥1024): Figma layout; container `--site-max-width` 1440 incl. gutters. Gutter 48px at
+  1024–1279, 96px from 1280 (= 1248 content at 1440).
+- Two-column rows (about, platform, security, demo) use proportional flex (`flex-[600_1_0%]` etc., or
+  `flex-[1_1_408px]` where padding would skew a 0% basis) + `min-w-0`, gap 48 → 96 from xl. They hit
+  the exact Figma widths at 1440 (600/552, 408/792, 576/576, 512/640) and shrink below it.
+  **Never use fixed `lg:w-[Npx] shrink-0` columns that sum to 1248** — that was the horizontal-scroll
+  bug at 1024–1365 (T21). Logo strip: gap 48 → 98 from xl, logos `max-w-[min(100%,237px)]`.
+- Phone headings are fluid: `--text-display-lg` clamp(24px, (100vw−48px)/11, 32px); card titles
+  clamp(16px, 8vw−8.5px, 22px); extra ≤359px overrides for plan name, price and the FAQ heading.
 
 ## Stand-in font compensations (restore when RoadRadio is installed)
 Michroma is ~25% wider than RoadRadio, so: `--text-card-title` 22/28 (Figma 28/33, audience cards),
-`--text-display-ml` 34/42 (Figma 40/48, FAQ heading). Sections 07/08/11 headings wrap one line more
+`--text-display-ml` 33/41 (Figma 40/48, FAQ heading; 34 measured 6px too wide). Sections 07/08/11 headings wrap one line more
 than Figma at desktop for the same reason — expected to resolve with the licensed font.
 
 ## Verified
@@ -52,3 +60,6 @@ than Figma at desktop for the same reason — expected to resolve with the licen
 plays; Esc/close/backdrop; focus returns), form (empty submit errors + focus, failed send message,
 mocked success + reset); mobile menu at 390/768 (open, Esc + focus return, link and CTA close and
 land on their sections, every `#anchor` has a target).
+2026-11-18 (T21) overflow scan on a production build at 19 widths (320–1920, incl. 1263/1349 = 1280/1366
+minus the Windows scrollbar): document width = viewport everywhere, and no heading/paragraph wider
+than its box (ellipsis labels excepted).

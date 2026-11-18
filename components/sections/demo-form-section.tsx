@@ -21,8 +21,9 @@ export function DemoFormSectionComponent({ section }: DemoFormSectionProps) {
 
   return (
     <section id="demo" className="scroll-mt-[24px] bg-[var(--color-surface-raised)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[72px] lg:flex-row lg:items-start lg:gap-[96px] lg:py-[80px]">
-        <div className="relative hidden aspect-[16/9] w-full md:block lg:aspect-[512/660] lg:w-[512px] lg:shrink-0">
+      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[72px] lg:flex-row lg:items-start lg:gap-[48px] lg:py-[80px] xl:gap-[96px]">
+        {/* 512 : 640 proportions (exact Figma widths at 1440), shrinking together on smaller laptops. */}
+        <div className="relative hidden aspect-[16/9] w-full min-w-0 md:block lg:aspect-[512/660] lg:flex-[512_1_0%]">
           <Image
             src={image?.asset ? urlFor(image).width(1440).url() : photoFallback}
             alt={image?.asset ? (image.alt ?? "") : "Energy professional reviewing site plans"}
@@ -31,7 +32,7 @@ export function DemoFormSectionComponent({ section }: DemoFormSectionProps) {
             className="object-cover object-[50%_18%] lg:object-center"
           />
         </div>
-        <div className="flex w-full flex-col gap-[var(--space-6)] lg:w-[640px]">
+        <div className="flex w-full min-w-0 flex-col gap-[var(--space-6)] lg:flex-[640_1_0%]">
           {section.eyebrow ? <Eyebrow>{section.eyebrow}</Eyebrow> : null}
           {section.heading ? (
             <h2 className="text-display-lg whitespace-pre-line text-[var(--color-foreground)]">{section.heading}</h2>

@@ -97,7 +97,7 @@ export function AudienceCarousel({ selectorLabel, roles, children }: AudienceCar
         className="-mx-[var(--site-gutter)] flex snap-x snap-mandatory gap-[24px] overflow-x-auto scroll-px-[var(--site-gutter)] px-[var(--site-gutter)] [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0"
       >
         {children.map((card, index) => (
-          <li key={roles[index]?.key ?? index} className="flex w-[80%] max-w-[304px] shrink-0 snap-start sm:w-[304px]">
+          <li key={roles[index]?.key ?? index} className="flex w-[86%] max-w-[304px] shrink-0 snap-start sm:w-[304px]">
             {card}
           </li>
         ))}

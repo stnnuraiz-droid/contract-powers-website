@@ -25,7 +25,7 @@ function LogoMark({ item }: { item: CustomerLogo }) {
       width={width}
       height={height}
       unoptimized
-      className="h-auto max-h-[48px] w-auto max-w-[140px] mix-blend-luminosity sm:max-h-[80px] sm:max-w-[237px]"
+      className="h-auto max-h-[48px] w-auto max-w-[min(100%,140px)] mix-blend-luminosity sm:max-h-[80px] sm:max-w-[min(100%,237px)]"
     />
   );
 
@@ -52,10 +52,11 @@ export function LogoStripSectionComponent({ section }: LogoStripSectionProps) {
       <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[var(--space-6)] px-[var(--site-gutter)] py-[56px]">
         <div aria-hidden="true" className="h-px w-full bg-[var(--color-border)]" />
         {section.caption ? <Eyebrow className="text-center">{section.caption}</Eyebrow> : null}
+        {/* Figma spacing (98px) from xl; below that the gap tightens and logos shrink to fit instead of overflowing. */}
         {logos.length > 0 ? (
-          <ul className="grid grid-cols-2 items-center justify-items-center gap-x-[24px] gap-y-[32px] lg:flex lg:min-h-[104px] lg:justify-center lg:gap-x-[98px]">
+          <ul className="grid grid-cols-2 items-center justify-items-center gap-x-[24px] gap-y-[32px] lg:flex lg:min-h-[104px] lg:justify-center lg:gap-x-[48px] xl:gap-x-[98px]">
             {logos.map((item) => (
-              <li key={item._key} className="flex items-center justify-center">
+              <li key={item._key} className="flex min-w-0 items-center justify-center">
                 <LogoMark item={item} />
               </li>
             ))}

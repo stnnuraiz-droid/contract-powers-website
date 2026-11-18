@@ -88,10 +88,10 @@
   --text-display-lg: 48px;      /* section headings */
   --leading-display-lg: 56px;
   --tracking-display-lg: -0.96px;
-  /* FAQ heading: Figma 40/48 (82:902) in RoadRadio; Michroma stand-in needs 34/42
-     so QUESTIONS? fits the 304px column — restore 40/48 with the licensed font. */
-  --text-display-ml: 34px;
-  --leading-display-ml: 42px;
+  /* FAQ heading: Figma 40/48 (82:902) in RoadRadio; Michroma stand-in needs 33/41
+     so QUESTIONS? fits the 304px column (measured 310px at 34) — restore 40/48 with the licensed font. */
+  --text-display-ml: 33px;
+  --leading-display-ml: 41px;
   --tracking-display-ml: -0.8px;
   --text-display-md: 32px;      /* sub-section headings (Figma 128:265) */
   --leading-display-md: 40px;
@@ -121,9 +121,15 @@
 
 @media (min-width: 1024px) {
   :root {
-    --site-gutter: 96px;
+    --site-gutter: 48px;          /* small laptops: 96px gutters left only 832px of content at 1024 */
     --section-padding-y: 80px;
     --section-padding-y-lg: 112px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --site-gutter: 96px;          /* Figma gutter; two-column rows reach their exact Figma widths at 1440 */
   }
 }
 
@@ -140,15 +146,30 @@
     --text-display-xl: 34px;      /* longest word (RENEWABLE) must fit 342px at 390 */
     --leading-display-xl: 40px;
     --tracking-display-xl: -0.68px;
-    --text-display-lg: 32px;
-    --leading-display-lg: 38px;
-    --tracking-display-lg: -0.64px;
+    /* Fluid so the longest word (PERSPECTIVES. ≈ 10.9em wide in Michroma) always fits the
+       column (100vw − 2×24px gutters): 32px from ~397px wide, down to ~25px at 320. */
+    --text-display-lg: clamp(24px, calc((100vw - 48px) / 11), 32px);
+    --leading-display-lg: 1.1875;
+    --tracking-display-lg: -0.02em;
+    /* Audience card titles: MANAGEMENT / DEVELOPMENT must fit the swipe card (86% of the column). */
+    --text-card-title: clamp(16px, calc(8vw - 8.5px), 22px);
+    --leading-card-title: 1.27;
     --text-display-ml: 30px;
     --leading-display-ml: 36px;
     --tracking-display-ml: -0.6px;
     --text-display-md: 26px;
     --leading-display-md: 32px;
     --tracking-display-md: -0.52px;
+  }
+}
+
+/* Very small phones (320–359). Must come after the phone block so these win. */
+@media (max-width: 359px) {
+  :root {
+    --text-plan-name: 22px;       /* ENTERPRISE / $2,200 must fit a 206px card at 320 */
+    --text-price: 40px;
+    --text-display-ml: 29px;      /* QUESTIONS? must fit 272px at 320 */
+    --leading-display-ml: 35px;
   }
 }
 

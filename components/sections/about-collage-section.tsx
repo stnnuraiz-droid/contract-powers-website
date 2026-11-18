@@ -65,8 +65,9 @@ export function AboutCollageSectionComponent({ section }: AboutCollageSectionPro
 
   return (
     <section id="about" className="bg-[var(--color-surface)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[80px] lg:flex-row lg:items-center lg:gap-[96px]">
-        <div className="flex flex-col items-start gap-[var(--space-6)] lg:w-[600px] lg:shrink-0">
+      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[80px] lg:flex-row lg:items-center lg:gap-[48px] xl:gap-[96px]">
+        {/* 600 : 552 proportions (exact Figma widths at 1440), shrinking together on smaller laptops. */}
+        <div className="flex min-w-0 flex-col items-start gap-[var(--space-6)] lg:flex-[600_1_0%]">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           {heading ? (
             <h2 className="text-display-lg whitespace-pre-line text-[var(--color-foreground)]">
@@ -86,7 +87,7 @@ export function AboutCollageSectionComponent({ section }: AboutCollageSectionPro
           ) : null}
         </div>
 
-        <div className="flex w-full flex-col gap-[var(--space-4)] lg:max-w-[552px]">
+        <div className="flex w-full min-w-0 flex-col gap-[var(--space-4)] lg:flex-[552_1_0%]">
           <CollageImage
             image={featureImage}
             fallback={{ src: teamsFallback, alt: "Team discussing contracts in an office" }}

@@ -28,7 +28,7 @@ const TOOL_ICONS: Record<PlatformToolIcon, StaticImageData> = {
 function DashboardFrame({ section }: PlatformSectionProps) {
   const image = section.dashboardImage;
   return (
-    <div className="relative w-full overflow-hidden rounded-[var(--radius-frame)] border border-[var(--color-frame-border)] bg-[var(--color-frame)] px-[14px] pb-[16px] pt-[44px] shadow-[var(--shadow-frame)] sm:px-[23px] sm:pb-[25px] sm:pt-[59px] lg:w-[792px] lg:shrink-0">
+    <div className="relative w-full overflow-hidden rounded-[var(--radius-frame)] border border-[var(--color-frame-border)] bg-[var(--color-frame)] px-[14px] pb-[16px] pt-[44px] shadow-[var(--shadow-frame)] sm:px-[23px] sm:pb-[25px] sm:pt-[59px] lg:min-w-0 lg:flex-[1_1_792px]">
       <div className="absolute inset-x-[14px] top-[16px] flex items-center justify-between gap-[var(--space-4)] font-eyebrow font-semibold sm:inset-x-[23px] sm:top-[20px]">
         {section.previewLabel ? (
           <p className="truncate whitespace-pre text-[11px] text-[var(--color-frame-label)]">{section.previewLabel}</p>
@@ -62,8 +62,9 @@ export function PlatformSectionComponent({ section }: PlatformSectionProps) {
   return (
     <section id="platform" className="bg-[var(--color-background)]">
       <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[56px] px-[var(--site-gutter)] py-[72px] lg:gap-[40px] lg:py-[88px]">
+        {/* 408 : 792 proportions (exact Figma widths at 1440), shrinking together on smaller laptops. */}
         <div className="flex flex-col gap-[48px] lg:min-h-[580px] lg:flex-row lg:items-center">
-          <div className="flex flex-col lg:w-[408px] lg:shrink-0">
+          <div className="flex min-w-0 flex-col lg:min-w-[320px] lg:flex-[1_1_408px]">
             {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             {heading ? (
               <h2 className="text-display-md mt-[24px] whitespace-pre-line text-[var(--color-foreground)] lg:mt-[34px]">

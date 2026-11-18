@@ -49,8 +49,9 @@ export function SecuritySectionComponent({ section }: SecuritySectionProps) {
   return (
     <section id="security" className="bg-[var(--color-surface)]">
       <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[72px] lg:py-[80px]">
-        <div className="flex flex-col gap-[48px] lg:flex-row lg:items-center lg:gap-[96px]">
-          <div className="flex flex-col items-start gap-[var(--space-6)] lg:w-[576px] lg:shrink-0">
+        {/* Two equal flexible columns: 576 + 96 + 576 at the 1440 frame, shrinking (never overflowing) on smaller laptops. */}
+        <div className="flex flex-col gap-[48px] lg:flex-row lg:items-center lg:gap-[48px] xl:gap-[96px]">
+          <div className="flex min-w-0 flex-col items-start gap-[var(--space-6)] lg:flex-1">
             <span className="flex size-[40px] items-center justify-center">
               <Image src={shieldIcon} alt="" width={28} height={32} />
             </span>
@@ -66,7 +67,7 @@ export function SecuritySectionComponent({ section }: SecuritySectionProps) {
           </div>
 
           {assurances && assurances.length > 0 ? (
-            <ul className="flex w-full flex-col gap-[var(--space-3)] lg:w-[576px] lg:shrink-0">
+            <ul className="flex w-full min-w-0 flex-col gap-[var(--space-3)] lg:flex-1">
               {assurances.map((item) => (
                 <li
                   key={item._key}
