@@ -1,0 +1,35 @@
+{
+  "$comment": "Agent roster for the softonoma-orchestrator pipeline on Contract Power. Created non-interactively at onboarding (owner brief mandates autonomy); regenerate with /softonoma-orchestrator:agent-team-orc if the wizard's canonical shape differs.",
+  "name": "contract-power",
+  "project": "Contract Power marketing website",
+  "repo": "stnnuraiz-droid/contract-powers-website",
+  "defaults": {
+    "teammateModel": "sonnet",
+    "maxParallel": 4
+  },
+  "roster": {
+    "research": ["context-gatherer"],
+    "planning": ["softonoma-orchestrator:planner"],
+    "implementation": [
+      "softonoma-orchestrator:frontend-dev",
+      "softonoma-orchestrator:backend-dev"
+    ],
+    "design": ["softonoma-orchestrator:ui-ux-designer"],
+    "review": [
+      "pr-reviewer",
+      "security-reviewer",
+      "quality-reviewer",
+      "softonoma-orchestrator:performance-reviewer"
+    ],
+    "qa": ["professional-qa", "softonoma-orchestrator:browser-verifier"],
+    "delivery": [
+      "softonoma-orchestrator:git-ops",
+      "softonoma-orchestrator:devops-vercel"
+    ]
+  },
+  "notes": [
+    "Project-local agents (context-gatherer, pr-reviewer, security-reviewer, quality-reviewer, professional-qa) live in .claude/agents/ and are read-only.",
+    "Reviews are off by default (WORKFLOW.md §3.7); the review/qa groups run on request or at milestones.",
+    "git-ops and devops-vercel are Haiku-tier plumbing: commits, pushes, PRs, Vercel config."
+  ]
+}
