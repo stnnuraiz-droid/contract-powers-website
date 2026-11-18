@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Archivo, Manrope, Michroma } from "next/font/google";
+
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { getSettings } from "@/lib/sanity/settings";
+
 import "./globals.css";
 
 /*
@@ -25,30 +30,35 @@ const eyebrow = Manrope({
   variable: "--font-eyebrow-face",
 });
 
-/*
- * Root layout. The reference pattern (async layout fetching Settings +
- * Navigation from Sanity, Header/Footer around children) lands with the
- * layout-shell slice of the foundation plan.
- */
-
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Contract Power",
-  description: "Contract intelligence for the people behind clean energy.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: settings?.title ?? "Contract Power",
+    description:
+      settings?.description ??
+      "Contract intelligence for the people behind clean energy.",
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getSettings();
+
   return (
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} ${eyebrow.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <Header settings={settings} />
+        <div className="site-main">{children}</div>
+        <Footer settings={settings} />
+      </body>
     </html>
   );
 }

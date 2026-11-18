@@ -1,0 +1,25 @@
+import type { PageSection } from "@/types/sections";
+
+import { HeroSectionComponent } from "./hero-section";
+
+interface SectionRendererProps {
+  sections: PageSection[];
+}
+
+function renderSection(section: PageSection) {
+  switch (section._type) {
+    case "heroSection":
+      return <HeroSectionComponent key={section._key} section={section} />;
+    default: {
+      // Exhaustiveness guard: a new section type must add its case here
+      // (the 6-step rule in .claude/rules/conventions.md).
+      const _exhaustive: never = section._type;
+      return _exhaustive;
+    }
+  }
+}
+
+/** Renders a page's sections[] in order. Unknown types fail the build, not the page. */
+export function SectionRenderer({ sections }: SectionRendererProps) {
+  return <>{sections.map((section) => renderSection(section))}</>;
+}

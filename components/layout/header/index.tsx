@@ -1,0 +1,116 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+
+import logoWhite from "@/assets/brand/contractpower-logo-white.svg";
+import { CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { PillButton } from "@/components/ui/pill-button";
+import { urlFor } from "@/lib/sanity/image";
+import { cn } from "@/lib/utils/cn";
+import type { Settings } from "@/types/settings";
+
+interface HeaderProps {
+  settings: Settings | null;
+}
+
+/**
+ * Transparent header over the hero (Figma 82:144): wordmark left; nav
+ * items, LOG IN and the Book-a-demo pill right. Collapses to the menu
+ * glyph below lg.
+ */
+export function Header({ settings }: HeaderProps) {
+  const [open, setOpen] = useState(false);
+
+  const items = settings?.navigation?.items ?? [];
+  const loginUrl = settings?.loginUrl;
+  const ctaLabel = settings?.headerCtaLabel ?? "Book a demo";
+  const ctaUrl = settings?.headerCtaUrl ?? "#demo";
+  const logo = settings?.logo;
+
+  return (
+    <header className="absolute inset-x-0 top-0 z-50">
+      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] items-center justify-between px-[var(--site-gutter)] pt-[28px] lg:pt-[40px]">
+        <Link href="/" aria-label="Contract Power — home" className="shrink-0">
+          {logo?.asset ? (
+            <Image
+              src={urlFor(logo).width(322).height(118).url()}
+              alt={logo.alt ?? "Contract Power"}
+              width={161}
+              height={59}
+              priority
+            />
+          ) : (
+            <Image src={logoWhite} alt="Contract Power" width={161} height={59} priority />
+          )}
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-[32px] lg:flex">
+          {items.map((item) => (
+            <Link
+              key={item._key}
+              href={item.url ?? "#"}
+              target={item.openInNewTab ? "_blank" : undefined}
+              rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent)]"
+            >
+              {item.label}
+            </Link>
+          ))}
+          {loginUrl ? (
+            <Link
+              href={loginUrl}
+              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent)]"
+            >
+              Log in
+            </Link>
+          ) : null}
+          <PillButton label={ctaLabel} href={ctaUrl} variant="primary" />
+        </nav>
+
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+          className="flex size-[40px] items-center justify-center text-[var(--color-foreground)] lg:hidden"
+        >
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        className={cn(
+          "mx-[var(--site-gutter)] mt-[12px] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-background)] p-[var(--space-6)] lg:hidden",
+          open ? "block" : "hidden",
+        )}
+      >
+        <nav aria-label="Main (mobile)" className="flex flex-col gap-[var(--space-4)]">
+          {items.map((item) => (
+            <Link
+              key={item._key}
+              href={item.url ?? "#"}
+              onClick={() => setOpen(false)}
+              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
+            >
+              {item.label}
+            </Link>
+          ))}
+          {loginUrl ? (
+            <Link
+              href={loginUrl}
+              onClick={() => setOpen(false)}
+              className="text-[var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
+            >
+              Log in
+            </Link>
+          ) : null}
+          <PillButton label={ctaLabel} href={ctaUrl} variant="primary" className="mt-[var(--space-2)] self-start" />
+        </nav>
+      </div>
+    </header>
+  );
+}
