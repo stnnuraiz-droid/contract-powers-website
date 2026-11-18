@@ -1,3 +1,40 @@
+### 2026-11-19 00:32 (+05) — Pre-launch review wave: security (Next 16.4.6), performance, robustness (T22–T25)
+**What**
+- Three independent reviewer agents (code, security, performance) read the whole branch; every finding
+  was checked in the source before acting. Fixed:
+  - T22: fallback photos PNG → mozjpeg JPEG (28 MB → 2.3 MB; solar poster 14.8 MB → 0.8 MB).
+  - T23: Sanity client no longer shipped to browsers (client `Header` gets plain props; `urlFor` uses
+    public env only); `photoUrl()` JPEG q85 sources for photos; `logoUrl()` sized raster logos;
+    logo strip reserves height (no CLS); CMS header/footer logos `unoptimized`.
+  - T24: **next 16.2.4 → 16.4.6** (critical audit advisories incl. image-optimizer RCE/SSRF);
+    security headers + CSP; `poweredByHeader` off; image sources limited to this Sanity project;
+    `dangerouslyAllowSVG` removed; demo-request body cap in bytes before reading; Studio link-field
+    validation; swiper removed.
+  - T25: no 500 on a page with null `sections` or an unknown section type; icon map guards; form clears
+    the previous result message; mobile nav honours "open in new tab"; no empty testimonial quote;
+    sitemap back to ISR (connection() made every crawl a live Sanity query).
+- Deferred with reasons in CARRY-OVER: Vercel WAF rate limit (SETUP §6 step 6), nodemailer/zod/sanity
+  major upgrades (advisories not reachable here), GROQ `asset->` slimming, poster quality, GTM id.
+
+**Where**
+- next.config.ts, package.json/lock, app/{layout,page,sitemap}.tsx, app/api/demo-request/route.ts,
+  lib/sanity/image.ts, lib/seo/build-page-metadata.ts, types/page.ts, components (header, footer,
+  9 sections, form, renderer), sanity/schemaTypes (link validation), assets/figma-refs (JPEGs),
+  scripts/seed-home.ts, docs/SETUP.md §6, KB modules, lessons/testing.md, rules/testing.md.
+
+**Why**
+- Launch readiness while the developer was offline (asked to keep working and decide routine calls).
+
+**Verified**
+- `tsc` (app + Studio), lint, `next build` (16.4.6) green. On `next start`: security headers present,
+  no X-Powered-By; no SVG through `/_next/image`; another project's cdn.sanity.io path → 400; hero via
+  optimizer → 200 webp 21 KB; demo API: bad JSON 400, validation 400, honeypot 200, oversize with
+  Content-Length 413, chunked 413, 4.5 KB multibyte 413 (no valid send — SMTP absent locally, confirmed
+  in the log); 19-width overflow scan clean; menu test passes; browser: 0 console errors apart from the
+  deliberately mocked 500, no broken images, FAQ toggles, form error → next invalid submit clears the
+  old message; a11y script: 1 h1, 0 heading skips, 0 unnamed controls, no targets < 24px, contrast ≥ 5.2:1.
+  `npm audit --omit=dev`: no Next advisories left.
+
 ### 2026-11-18 22:32 (+05) — Horizontal scroll on laptops fixed; headings fit at every width (T21)
 **What**
 - The page scrolled sideways at 1024–1365px (incl. 1366 laptops, which have 1349px of viewport next to

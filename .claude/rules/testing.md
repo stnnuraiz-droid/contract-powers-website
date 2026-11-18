@@ -14,6 +14,10 @@ feature. The reference stack has no unit-test runner; verification is gate + bro
 A section is verified when its rendered screenshot matches the Figma frame at 1440 px (layout, spacing,
 type, colors) and behaves at ~768 px and ~390 px; interactive states (hover, focus, accordion, tabs,
 form validation) exercised in the browser; no console errors or failed network requests.
+- Overflow scan at 19 widths (320–1920 incl. 1263/1349), not only the design widths. (why: lessons/testing.md#all-widths)
+- Every browser check first asserts the page rendered (11 sections) — never measure an error overlay. (why: lessons/testing.md#render-check)
+- After stopping a `next start` task on Windows, confirm the port is free before building. (why: lessons/testing.md#windows-orphan-server)
+- Valid demo-form submissions only with the route mocked or SMTP known absent. (why: lessons/testing.md#no-real-sends)
 
 ## Definition of done
 - Gate all-green.

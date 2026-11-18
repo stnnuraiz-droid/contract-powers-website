@@ -31,6 +31,12 @@ renderer case → seed entry in `scripts/seed-home.ts`.
 - Icons that are UI (tool cards, assurances) are code assets chosen by a CMS dropdown; logos and
   photos are CMS images. Logos render with `mix-blend-luminosity` (greyed, as in Figma).
 - Touch targets ≥ 24px; text contrast ≥ 4.5:1 (form error colour `--color-danger` = 5.2:1).
+- Sanity image URLs: photographs via `photoUrl(image, w, h?)` (JPEG q85 source for next/image),
+  logos via `logoUrl(image, w)` rendered `unoptimized` (rasters resized, SVG untouched); plain `urlFor`
+  only for the dashboard screenshot (keeps PNG alpha) and header/footer logos.
+- Fallback photos in `assets/figma-refs/` are mozjpeg JPEGs (T22, 28 MB → 2.3 MB); keep new ones < 500 KB.
+- Content may be incomplete: `page.sections` can be null, unknown `_type`s render nothing, icon
+  values outside the code maps render no icon — never assume a CMS field exists.
 
 ## Responsive adaptations (no mobile designs exist — engineering judgement, browser-verified)
 - Phone (<768): all two-column layouts stack; hero display 34/40, section display 32/38; logos 2×2;

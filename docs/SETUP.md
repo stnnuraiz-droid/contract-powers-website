@@ -44,7 +44,8 @@ npm run studio                              # Sanity Studio on http://localhost:
 **Order matters:** `main` holds only docs until the feature PR is merged, so importing earlier builds
 the wrong thing.
 0. Push the feature branch once, open the PR, and **squash-merge** it into `main` (the branch history
-   carries a since-removed Studio cache in one commit; squash keeps `main` clean).
+   carries a since-removed Studio cache and a 14.8 MB PNG later replaced by a JPEG; squash keeps `main`
+   clean). After the merge, delete the remote feature branch (GitHub offers a button) so those blobs go too.
 1. vercel.com → **Add New → Project** → import `stnnuraiz-droid/contract-powers-website`.
    Framework: Next.js (auto). Root directory: repository root. Build command / output: defaults.
 2. **Environment variables** (Production + Preview). Enter the values yourself in the Vercel UI;
@@ -67,9 +68,14 @@ the wrong thing.
    `https://<production-domain>/api/revalidate`, dataset `production`, triggers create/update/delete,
    filter `_type in ["page","settings","navigation","footer"]`, projection
    `{_type, "slug": slug.current}`, HTTP POST, secret = the same `SANITY_REVALIDATE_SECRET`.
-6. **Check**: open the site, view source → canonical/og:url show the production domain;
-   `/robots.txt` and `/sitemap.xml` load; publish a small text change in Studio and reload twice;
-   submit the demo form once with a real address and confirm the email arrives.
-7. **Studio hosting** (optional, as softonoma-v2 does): `npx sanity login`, then
+6. **Rate limit the demo form** (Vercel → project → Firewall → Add rule): name `demo-request-limit`,
+   if *Request Path* equals `/api/demo-request` → *Rate Limit* 5 requests / 60 s per IP → action
+   Deny (429). The code has a honeypot but no rate limit; this stops scripted inbox flooding.
+7. **Check**: open the site, view source → canonical/og:url show the production domain;
+   `/robots.txt` and `/sitemap.xml` load; `curl -I https://<domain>/` shows the security headers
+   (Content-Security-Policy, X-Frame-Options DENY, no X-Powered-By); publish a small text change in
+   Studio and reload twice; submit the demo form once with a real address and confirm the email
+   arrives; run Lighthouse (mobile + desktop) on the production URL.
+8. **Studio hosting** (optional, as softonoma-v2 does): `npx sanity login`, then
    `npm run deploy -w contract-power-studio` and choose a hostname → `https://<name>.sanity.studio`.
    Until then content is edited locally with `npm run studio` (http://localhost:3333).
