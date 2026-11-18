@@ -3,55 +3,113 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Contract Power design tokens — dark theme ("Secundo" scheme, Figma frame 82:134).
- * Placeholder values: exact values are extracted from Figma during the design-system
- * milestone. Token STRUCTURE mirrors the softonoma-v2 reference (names, not values).
- * Rule: components never hardcode colors — always var(--token).
+ * Contract Power design tokens — dark theme ("Secundo" scheme).
+ * Values measured from Figma file MQPM2fsJqL9F4pYTBGpCAl, frame 82:134
+ * (hero 82:135, about 82:223, footer 82:921). Components never hardcode
+ * colors — always var(--token). Section-specific surfaces are verified
+ * per-section as each lands (`docs/figma-analysis.md` has the node map).
  */
 :root {
-  /* Surfaces */
-  --color-background: #0e1b1e;
-  --color-surface: #132428;
-  --color-surface-elevated: #1a2f34;
-  --color-surface-inverse: #f4f3ec;
+  /* Surfaces (Figma: outline-button/base #1d262e · about/footer panel #2c363f) */
+  --color-background: #1d262e;
+  --color-surface: #2c363f;
+  --color-surface-deep: #141b21;
+  --color-surface-inverse: #ffffff;
 
-  /* Text */
-  --color-foreground: #f4f3ec;
-  --color-foreground-muted: #a8b5b2;
-  --color-foreground-inverse: #0e1b1e;
+  /* Text (Figma: white · muted #b9c3ca · on-accent #1d262e) */
+  --color-foreground: #ffffff;
+  --color-foreground-muted: #b9c3ca;
+  --color-foreground-inverse: #1d262e;
 
-  /* Brand */
-  --color-accent: #37d6c3;
-  --color-accent-foreground: #0e1b1e;
-  --color-border: rgba(244, 243, 236, 0.12);
+  /* Brand (Figma: teal #19d7cd on pill buttons, eyebrows, stat numbers) */
+  --color-accent: #19d7cd;
+  --color-accent-foreground: #1d262e;
 
-  /* Radius */
+  /* Lines (Figma: hairline/divider + outline-button border #46555f) */
+  --color-border: #46555f;
+
+  /* Scrim for photography (Figma overlay base rgb(5 13 9)) */
+  --color-scrim: 5 13 9;
+
+  /* Radius (Figma variables: --cp-radius-0/8/999) */
   --radius-card: 8px;
   --radius-pill: 999px;
 
-  /* Layout */
+  /* Spacing scale (Figma variables: --cp-space-0/8/12/16/24/32) */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layout (Figma: 1440 canvas, 96px gutters, 1248 content) */
   --site-max-width: 1248px;
   --site-gutter: 24px;
-  --section-padding-y: 80px;
-  --section-padding-y-lg: 112px;
+  --section-padding-y: 64px;
+  --section-padding-y-lg: 80px;
+
+  /* Type scale (Figma: size/line-height/tracking) */
+  --text-display-xl: 64px;      /* hero */
+  --leading-display-xl: 72px;
+  --tracking-display-xl: -1.28px;
+  --text-display-lg: 48px;      /* section headings */
+  --leading-display-lg: 56px;
+  --tracking-display-lg: -0.96px;
+  --text-stat: 28px;            /* stat numbers */
+  --leading-stat: 33px;
+  --tracking-stat: -0.42px;
+  --text-body: 16px;
+  --leading-body: 26px;
+  --text-body-sm: 14px;
+  --leading-body-sm: 22px;
+  --text-nav: 13px;
+  --leading-nav: 20px;
+  --text-eyebrow: 12px;
+  --leading-eyebrow: 18px;
+  --tracking-eyebrow: 0.36px;
 }
 
 @media (min-width: 1024px) {
   :root {
     --site-gutter: 96px;
+    --section-padding-y: 80px;
+    --section-padding-y-lg: 112px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-display-xl: 40px;
+    --leading-display-xl: 46px;
+    --tracking-display-xl: -0.8px;
+    --text-display-lg: 32px;
+    --leading-display-lg: 38px;
+    --tracking-display-lg: -0.64px;
   }
 }
 
 @theme inline {
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
-  --font-sans: var(--font-sans-base, ui-sans-serif, system-ui, sans-serif);
+  /*
+   * Fonts. Figma specifies RoadRadio (display) and Acumin Pro Wide (body) —
+   * both licensed, files not yet provided (flagged to the lead). Free
+   * stand-ins load via next/font in app/layout.tsx behind these variables,
+   * so the licensed swap is a one-file change:
+   *   display: RoadRadio → Michroma   ·   sans: Acumin Pro Wide → Archivo
+   *   eyebrow: Manrope (as designed, free)
+   */
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-eyebrow: var(--font-eyebrow-face), var(--font-sans-face), sans-serif;
 }
 
 body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -63,4 +121,38 @@ body {
 .section-padding-lg {
   padding-top: var(--section-padding-y-lg);
   padding-bottom: var(--section-padding-y-lg);
+}
+
+/* Display headings (RoadRadio in design: uppercase, tight tracking) */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display-xl);
+  text-transform: uppercase;
+}
+
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: var(--leading-display-lg);
+  letter-spacing: var(--tracking-display-lg);
+  text-transform: uppercase;
+}
+
+.text-stat {
+  font-family: var(--font-display);
+  font-size: var(--text-stat);
+  line-height: var(--leading-stat);
+  letter-spacing: var(--tracking-stat);
+  text-transform: uppercase;
+}
+
+.text-eyebrow {
+  font-family: var(--font-eyebrow);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 600;
 }
