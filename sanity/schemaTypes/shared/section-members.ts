@@ -15,4 +15,5 @@ export const pageBuilderSectionTypes = [
   { type: "securitySection" },
   { type: "pricingSection" },
   { type: "faqSection" },
+  { type: "demoFormSection" },
 ];

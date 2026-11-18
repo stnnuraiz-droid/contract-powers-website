@@ -129,7 +129,25 @@ export type PageSection =
   | TestimonialSection
   | SecuritySection
   | PricingSection
-  | FaqSection;
+  | FaqSection
+  | DemoFormSection;
+
+/** 11 / Demo invitation + Form (Figma 82:910). */
+export interface DemoFormSection extends SectionBase {
+  _type: "demoFormSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  image?: SanityImage;
+  nameLabel?: string;
+  namePlaceholder?: string;
+  emailLabel?: string;
+  emailPlaceholder?: string;
+  companyLabel?: string;
+  companyPlaceholder?: string;
+  submitLabel?: string;
+  successMessage?: string;
+}
 
 export interface FaqItem {
   _key: string;

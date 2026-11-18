@@ -196,5 +196,24 @@ export const SECTION_FIELDS = groq`
       question,
       answer
     }
+  },
+  _type == "demoFormSection" => {
+    eyebrow,
+    heading,
+    intro,
+    image {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    nameLabel,
+    namePlaceholder,
+    emailLabel,
+    emailPlaceholder,
+    companyLabel,
+    companyPlaceholder,
+    submitLabel,
+    successMessage
   }
 `;

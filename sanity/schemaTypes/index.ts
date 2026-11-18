@@ -5,6 +5,7 @@ import { navigation } from "./navigation";
 import { page } from "./page";
 import { aboutCollageSection } from "./sections/about-collage-section";
 import { audienceSection } from "./sections/audience-section";
+import { demoFormSection } from "./sections/demo-form-section";
 import { faqSection } from "./sections/faq-section";
 import { heroSection } from "./sections/hero-section";
 import { logoStripSection } from "./sections/logo-strip-section";
@@ -38,4 +39,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   securitySection,
   pricingSection,
   faqSection,
+  demoFormSection,
 ];

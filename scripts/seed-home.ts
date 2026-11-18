@@ -115,6 +115,7 @@ async function run() {
       logo: await uploadImage(`assets/figma-refs/integrations/${file}`, name),
     })),
   );
+  const demoPhoto = await uploadImage("assets/figma-refs/demo/energy-team.png", "Energy professional reviewing site plans");
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -418,6 +419,22 @@ async function run() {
             answer: "A 14-day trial of the Base plan with up to 10 contracts. No credit card required.",
           },
         ],
+      },
+      {
+        _key: "demo",
+        _type: "demoFormSection",
+        eyebrow: "YOUR NEXT STEP IS CLEAR",
+        heading: "See what clarity\nlooks like for\nyour portfolio.",
+        intro: "Tell us a little about your team. Explore how ContractPower can fit the way you work.",
+        image: demoPhoto,
+        nameLabel: "Your name",
+        namePlaceholder: "Full name",
+        emailLabel: "Work email",
+        emailPlaceholder: "you@company.com",
+        companyLabel: "Company",
+        companyPlaceholder: "Company name",
+        submitLabel: "Request a demo",
+        successMessage: "Thanks — we have your request and will be in touch shortly.",
       },
     ],
   });
