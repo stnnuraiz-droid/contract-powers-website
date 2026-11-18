@@ -39,3 +39,30 @@ npm run dev -- -p $(cat .worktree-port)    # in a worktree; the port file is cre
 npx tsc --noEmit && npm run lint && npm run build   # the gate — must be green
 npm run studio                              # Sanity Studio on http://localhost:3333
 ```
+
+## 6. Deploy to Vercel (production)
+1. vercel.com → **Add New → Project** → import `stnnuraiz-droid/contract-powers-website`.
+   Framework: Next.js (auto). Root directory: repository root. Build command / output: defaults.
+2. **Environment variables** (Production + Preview). Enter the values yourself in the Vercel UI;
+   never paste them into chat, commits or tickets:
+   | Key | Value source |
+   |---|---|
+   | `NEXT_PUBLIC_SANITY_PROJECT_ID` | `od3wdv7x` |
+   | `NEXT_PUBLIC_SANITY_DATASET` | `production` |
+   | `NEXT_PUBLIC_SITE_URL` | the production URL, e.g. `https://<project>.vercel.app` (no trailing slash; never localhost) |
+   | `SANITY_REVALIDATE_SECRET` | a new random string (also used in the Sanity webhook below) |
+   | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASSWORD` | the sending mailbox (from the lead) |
+   | `CONTACT_EMAIL_RECIPIENT` / `CONTACT_EMAIL_FROM_NAME` | where demo requests go / sender name |
+   `SANITY_API_WRITE_TOKEN` is **not** needed on Vercel (seeding is a local script).
+3. **Deploy**. Production deploys from `main`, so the PR must be merged first; branch pushes create
+   Preview deployments (noindex by design).
+4. **Sanity CORS** (sanity.io/manage → project → API → CORS origins): add the production URL
+   (no credentials needed for the public site; add `http://localhost:3333` with credentials for the
+   local Studio if it is not there yet).
+5. **Sanity webhook** (API → Webhooks → Create): name `vercel-revalidate`, URL
+   `https://<production-domain>/api/revalidate`, dataset `production`, triggers create/update/delete,
+   filter `_type in ["page","settings","navigation","footer"]`, projection
+   `{_type, "slug": slug.current}`, HTTP POST, secret = the same `SANITY_REVALIDATE_SECRET`.
+6. **Check**: open the site, view source → canonical/og:url show the production domain;
+   `/robots.txt` and `/sitemap.xml` load; publish a small text change in Studio and reload twice;
+   submit the demo form once with a real address and confirm the email arrives.

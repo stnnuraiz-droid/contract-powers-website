@@ -1,3 +1,45 @@
+### 2026-11-18 20:41 (+05) — Homepage built end to end: 11 sections, SEO, revalidation, demo form, QA pass
+**What**
+- Design tokens from Figma dark frame 82:134; Sanity base (schemas, fetchers, section registry); header,
+  footer and all 11 homepage sections as CMS-driven page-builder sections (T3–T16).
+- SEO: metadata/canonical/OG/Twitter from the CMS, sitemap, robots, brand-mark icon, Organization +
+  FAQPage JSON-LD; `/api/revalidate` Sanity webhook; `/api/demo-request` with Zod + nodemailer (T17).
+- QA pass on a production build: tablet layout fixes, ≥24px touch targets, error-text contrast (T18).
+- Sanity dataset `production`: seeded with `npm run seed:home` (settings, navigation, footer,
+  page-home + images). Test-only edits (a marker in the pricing footnote, a temporary YouTube URL on
+  the video section) were made to verify revalidation and the video dialog, then removed/re-seeded.
+- **Not done (deliberately):** no push yet (push once per feature); email delivery not tested (no SMTP
+  credentials); FAQ answers 2–5 and the stand-in fonts await the lead.
+
+**Where**
+- Branch `feature/project-foundation` (worktree, port 3604), commits 72dd16a…04cae65 (local only).
+- KB: modules/homepage-sections.md, modules/cms-seo-forms.md; plan moved to plans/done/.
+
+**Why**
+- Owner brief: build the dark-theme Contract Power site from Figma on the softonoma-v2 patterns,
+  deployable to Vercel within 48–72 h.
+
+**Wrong turns (kept for the next person)**
+- `text-[var(--text-*)]` was parsed by Tailwind as a colour and overrode muted/teal text site-wide;
+  fixed with the `length:` hint (T9). Writing that class name in a `.claude` rule then broke the CSS
+  build — Tailwind scans prose; `@source not` now excludes `.claude/` and `docs/`.
+- `git add -A sanity` swept Sanity Studio's runtime/Vite cache into e1d47d0 (≈440k lines); untracked
+  in 29adafd. History not rewritten (brief) — the PR should be squash-merged.
+- First revalidation test failed: the re-render read the old query result from Sanity's API CDN.
+  Measured, then switched the client to `useCdn: false`; fresh on the first request in 2/2 runs.
+- One `next build` failed only because `next start` was serving the same `.next`; rebuilt clean with
+  the server stopped (same tree as 04cae65).
+
+**Verified**
+- Gate (`tsc` root + studio, `eslint`, `next build`) green per commit. On `next build` + `next start`
+  with simulated Vercel production env: head tags correct, 0 localhost in head/robots/sitemap,
+  `/icon.svg` 200, revalidate 401 unsigned/forged and 200 signed, publish → webhook → fresh on first
+  request; 0 console errors and no horizontal overflow at 1440/768/390; carousel, FAQ (click +
+  keyboard), video dialog (real embed plays, Esc/close/backdrop), form flows (validation, failed send,
+  mocked success); a11y DOM checks clean (1 h1, no heading skips, all images/buttons/links/inputs
+  named, contrast ≥ 5.2:1). Lighthouse could not run (DevTools MCP closed its tab 3×) — run on the
+  Vercel preview.
+
 ### 2026-11-18 16:15 (+05) — Project onboarded to the Softonoma AI workflow
 **What**
 - Scaffolded the app on the reference stack (Next 16.2.4 / React 19.2.4 / TS strict / Tailwind 4 / Sanity 5 Studio workspace, exact softonoma-v2 versions) with env templates and dark-theme token structure.

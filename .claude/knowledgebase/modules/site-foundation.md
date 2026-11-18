@@ -6,10 +6,11 @@
 - **Configs**: `tsconfig.json` (strict, `@/*` → `./*`, excludes `sanity/`), `eslint.config.mjs`
   (flat, next core-web-vitals + ts), `next.config.ts` (images: `cdn.sanity.io`, SVG with strict CSP),
   `postcss.config.mjs`.
-- **Tokens**: `app/globals.css` — dark-theme placeholders (`--color-*`, `--radius-card/pill`,
+- **Tokens**: `app/globals.css` — measured from Figma dark frame 82:134 (`--color-*`, `--radius-*`,
   `--site-max-width` 1440 (box incl. gutters → 1248 content), `--site-gutter` 24→96@lg, `--section-padding-y*`), `.section-padding*`
-  utilities, `@custom-variant dark`. **Exact Figma values still to be extracted** (design-system
-  feature).
+  utilities, `@custom-variant dark`, type scale (`.text-display-xl/lg/ml/md`, `.text-card-title`, `.text-stat`,
+  `.text-eyebrow`). `@source not` excludes `.claude/` and `docs/` from Tailwind scanning (prose class
+  names once broke the CSS build). Fonts: Michroma/Archivo/Manrope stand-ins behind `--font-*-face`.
 - **Components**: `components/layout/site-container.tsx` (`<SiteContainer>`); `lib/utils/cn.ts`.
 - **App**: minimal `app/layout.tsx` (metadata, revalidate 60) + placeholder `app/page.tsx`;
   `constants/home-page.ts` (`HOME_PAGE_SLUG = "home"`).

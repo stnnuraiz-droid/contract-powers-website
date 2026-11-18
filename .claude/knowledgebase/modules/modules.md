@@ -13,8 +13,5 @@ everything an agent needs to build or extend it **without re-deriving context**.
 | Module | Doc | Notes |
 |--------|-----|-------|
 | site-foundation | [site-foundation.md](site-foundation.md) | Scaffold, tokens, layout shell, quality gate |
-| design-system | — (lands with the design-system feature) | Tokens, type scale, UI primitives, header/footer |
-| cms | — (lands with the Sanity base feature) | Schemas, fetchers, queries, section registry |
-| sections | — (one doc per batch as sections land) | The 12 homepage sections |
-| forms-email | — (lands with the demo-form feature) | /api/demo-request, Zod, nodemailer |
-| seo | — (lands with the SEO feature) | Metadata builders, sitemap, robots, JSON-LD |
+| homepage-sections | [homepage-sections.md](homepage-sections.md) | The 11 sections, 6-step rule, responsive adaptations, stand-in font compensations |
+| cms-seo-forms | [cms-seo-forms.md](cms-seo-forms.md) | Sanity data flow + seed, revalidate webhook, SEO, demo form/email |
