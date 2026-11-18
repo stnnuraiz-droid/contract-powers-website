@@ -61,7 +61,7 @@ export function AudienceCarousel({ selectorLabel, roles, children }: AudienceCar
                 onClick={() => select(index)}
                 aria-pressed={active === index}
                 className={cn(
-                  "cursor-pointer whitespace-pre text-left text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] transition-colors hover:text-[var(--color-accent)]",
+                  "min-h-[24px] cursor-pointer whitespace-pre text-left text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] transition-colors hover:text-[var(--color-accent)]",
                   active === index ? "text-[var(--color-accent)]" : "text-[var(--color-foreground-muted)]",
                 )}
               >

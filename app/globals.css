@@ -43,7 +43,7 @@
 
   /* Demo invitation panel (Figma 82:910) + form error text */
   --color-surface-raised: #34454e;
-  --color-danger: #ff8a80;
+  --color-danger: #ffa39a;      /* 5.2:1 on --color-surface-raised (WCAG AA for 13px text) */
 
   /* Testimonial card (Figma 101:481) */
   --color-quote-card: #26383e;
@@ -124,6 +124,14 @@
     --site-gutter: 96px;
     --section-padding-y: 80px;
     --section-padding-y-lg: 112px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --text-display-xl: 48px;      /* tablet: the 64px hero crowds a 720px column */
+    --leading-display-xl: 56px;
+    --tracking-display-xl: -0.96px;
   }
 }
 

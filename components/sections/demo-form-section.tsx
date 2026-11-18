@@ -22,9 +22,9 @@ export function DemoFormSectionComponent({ section }: DemoFormSectionProps) {
   return (
     <section id="demo" className="scroll-mt-[24px] bg-[var(--color-surface-raised)]">
       <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[72px] lg:flex-row lg:items-start lg:gap-[96px] lg:py-[80px]">
-        <div className="relative hidden aspect-[512/660] w-full md:block lg:w-[512px] lg:shrink-0">
+        <div className="relative hidden aspect-[16/9] w-full md:block lg:aspect-[512/660] lg:w-[512px] lg:shrink-0">
           <Image
-            src={image?.asset ? urlFor(image).width(1024).height(1320).fit("crop").url() : photoFallback}
+            src={image?.asset ? urlFor(image).width(1440).url() : photoFallback}
             alt={image?.asset ? (image.alt ?? "") : "Energy professional reviewing site plans"}
             fill
             sizes="(min-width: 1024px) 512px, 100vw"

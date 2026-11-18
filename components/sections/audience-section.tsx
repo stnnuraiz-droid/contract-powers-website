@@ -40,7 +40,7 @@ function AudienceTile({ card, index }: { card: AudienceCard; index: number }) {
           </p>
         ) : null}
         {card.link?.label && card.link?.url ? (
-          <Link href={card.link.url} className="group flex items-center justify-between gap-[var(--space-4)] text-[var(--color-accent)]">
+          <Link href={card.link.url} className="group flex min-h-[24px] items-center justify-between gap-[var(--space-4)] text-[var(--color-accent)]">
             <span className="text-eyebrow">{card.link.label}</span>
             <ArrowIcon className="mr-[4px] transition-transform group-hover:translate-x-[4px]" />
           </Link>

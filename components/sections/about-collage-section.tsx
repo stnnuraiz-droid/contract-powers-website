@@ -86,7 +86,7 @@ export function AboutCollageSectionComponent({ section }: AboutCollageSectionPro
           ) : null}
         </div>
 
-        <div className="flex w-full max-w-[552px] flex-col gap-[var(--space-4)]">
+        <div className="flex w-full flex-col gap-[var(--space-4)] lg:max-w-[552px]">
           <CollageImage
             image={featureImage}
             fallback={{ src: teamsFallback, alt: "Team discussing contracts in an office" }}

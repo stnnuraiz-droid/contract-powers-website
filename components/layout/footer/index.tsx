@@ -51,7 +51,7 @@ export function Footer({ settings }: FooterProps) {
             {footer?.ctaLabel && footer?.ctaUrl ? (
               <Link
                 href={footer.ctaUrl}
-                className="inline-flex items-center gap-[var(--space-3)] text-[length:var(--text-body-sm)] uppercase leading-[var(--leading-nav)] text-[var(--color-accent)] transition-opacity hover:opacity-80"
+                className="inline-flex min-h-[24px] items-center gap-[var(--space-3)] text-[length:var(--text-body-sm)] uppercase leading-[var(--leading-nav)] text-[var(--color-accent)] transition-opacity hover:opacity-80"
               >
                 {footer.ctaLabel}
                 <ArrowIcon />
@@ -62,7 +62,7 @@ export function Footer({ settings }: FooterProps) {
           {columns.length > 0 ? (
             <div className="flex flex-1 flex-wrap gap-[48px] lg:gap-[64px]">
               {columns.map((column) => (
-                <div key={column._key} className="flex w-[160px] flex-col gap-[var(--space-3)] lg:w-[192px]">
+                <div key={column._key} className="flex w-[160px] flex-col items-start gap-[10px] lg:w-[192px]">
                   <p className="text-eyebrow text-[var(--color-accent)]">{column.heading}</p>
                   {(column.links ?? []).map((link) => (
                     <Link
@@ -70,7 +70,7 @@ export function Footer({ settings }: FooterProps) {
                       href={link.url ?? "#"}
                       target={link.openInNewTab ? "_blank" : undefined}
                       rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-                      className="text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)] transition-colors hover:text-[var(--color-foreground)]"
+                      className="inline-flex min-h-[24px] items-center text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)] transition-colors hover:text-[var(--color-foreground)]"
                     >
                       {link.label}
                     </Link>
@@ -89,7 +89,7 @@ export function Footer({ settings }: FooterProps) {
                 <Link
                   key={link._key}
                   href={link.url ?? "#"}
-                  className="transition-colors hover:text-[var(--color-foreground)]"
+                  className="inline-flex min-h-[24px] items-center transition-colors hover:text-[var(--color-foreground)]"
                 >
                   {link.label}
                 </Link>

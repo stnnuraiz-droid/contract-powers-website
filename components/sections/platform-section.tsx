@@ -88,7 +88,7 @@ export function PlatformSectionComponent({ section }: PlatformSectionProps) {
             {link?.label && link?.url ? (
               <Link
                 href={link.url}
-                className="group mt-[40px] flex items-center justify-between gap-[var(--space-4)] lg:mt-[52px]"
+                className="group mt-[40px] flex min-h-[24px] items-center justify-between gap-[var(--space-4)] lg:mt-[52px]"
               >
                 <span className="text-eyebrow text-[var(--color-accent)]">{link.label}</span>
                 <Image src={arrowLong} alt="" width={18} height={18} className="mr-[12px] transition-transform group-hover:translate-x-[4px]" />

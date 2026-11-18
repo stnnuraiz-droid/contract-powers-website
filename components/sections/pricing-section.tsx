@@ -72,7 +72,7 @@ export function PricingSectionComponent({ section }: PricingSectionProps) {
           </p>
         ) : null}
         {plans.length > 0 ? (
-          <div className="grid grid-cols-1 gap-[var(--space-6)] md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-[var(--space-6)] md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
             {plans.map((plan) => (
               <PricingCard key={plan._key} plan={plan} />
             ))}
