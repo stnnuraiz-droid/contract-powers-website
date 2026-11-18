@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import assetFallback from "@/assets/figma-refs/audience/asset-management.png";
-import legalFallback from "@/assets/figma-refs/audience/legal-finance.png";
-import mnaFallback from "@/assets/figma-refs/audience/mna-development.png";
+import assetFallback from "@/assets/figma-refs/audience/asset-management.jpg";
+import legalFallback from "@/assets/figma-refs/audience/legal-finance.jpg";
+import mnaFallback from "@/assets/figma-refs/audience/mna-development.jpg";
 import { ArrowIcon } from "@/components/ui/icons";
 import { urlFor } from "@/lib/sanity/image";
 import type { AudienceCard, AudienceSection } from "@/types/sections";

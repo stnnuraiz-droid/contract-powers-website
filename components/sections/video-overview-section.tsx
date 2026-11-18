@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import posterFallback from "@/assets/figma-refs/video/solar-poster.png";
+import posterFallback from "@/assets/figma-refs/video/solar-poster.jpg";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { VideoDialogButton } from "@/components/ui/video-dialog-button";
 import { urlFor } from "@/lib/sanity/image";

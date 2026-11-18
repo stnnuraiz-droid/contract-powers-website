@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import photoFallback from "@/assets/figma-refs/demo/energy-team.png";
+import photoFallback from "@/assets/figma-refs/demo/energy-team.jpg";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { urlFor } from "@/lib/sanity/image";
 import type { DemoFormSection } from "@/types/sections";

@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-import solarFallback from "@/assets/figma-refs/about/solar.png";
-import teamsFallback from "@/assets/figma-refs/about/teams.png";
-import windFallback from "@/assets/figma-refs/about/wind.png";
+import solarFallback from "@/assets/figma-refs/about/solar.jpg";
+import teamsFallback from "@/assets/figma-refs/about/teams.jpg";
+import windFallback from "@/assets/figma-refs/about/wind.jpg";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
 import { urlFor } from "@/lib/sanity/image";

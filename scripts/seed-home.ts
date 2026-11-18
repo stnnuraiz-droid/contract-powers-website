@@ -62,15 +62,15 @@ async function run() {
     "Aerial view of wind turbines and solar fields",
   );
   const aboutTeams = await uploadImage(
-    "assets/figma-refs/about/teams.png",
+    "assets/figma-refs/about/teams.jpg",
     "Team discussing contracts in an office",
   );
   const aboutSolar = await uploadImage(
-    "assets/figma-refs/about/solar.png",
+    "assets/figma-refs/about/solar.jpg",
     "Solar panel field in low sun",
   );
   const aboutWind = await uploadImage(
-    "assets/figma-refs/about/wind.png",
+    "assets/figma-refs/about/wind.jpg",
     "Wind turbines on a coastal ridge",
   );
   const customerLogos = await Promise.all(
@@ -91,13 +91,13 @@ async function run() {
     "Contract Power executive compliance dashboard",
   );
   const videoPoster = await uploadImage(
-    "assets/figma-refs/video/solar-poster.png",
+    "assets/figma-refs/video/solar-poster.jpg",
     "Rows of solar panels seen from above",
   );
   const audiencePhotos = {
-    asset: await uploadImage("assets/figma-refs/audience/asset-management.png", "Technician checking a solar array on a tablet at sunset"),
-    mna: await uploadImage("assets/figma-refs/audience/mna-development.png", "Development team reviewing a wind farm model"),
-    legal: await uploadImage("assets/figma-refs/audience/legal-finance.png", "Reviewing contract documents with a calculator"),
+    asset: await uploadImage("assets/figma-refs/audience/asset-management.jpg", "Technician checking a solar array on a tablet at sunset"),
+    mna: await uploadImage("assets/figma-refs/audience/mna-development.jpg", "Development team reviewing a wind farm model"),
+    legal: await uploadImage("assets/figma-refs/audience/legal-finance.jpg", "Reviewing contract documents with a calculator"),
   };
   const edfLogo = await uploadImage("assets/figma-refs/logos/edf.png", "EDF");
   const integrationLogos = await Promise.all(
@@ -115,7 +115,7 @@ async function run() {
       logo: await uploadImage(`assets/figma-refs/integrations/${file}`, name),
     })),
   );
-  const demoPhoto = await uploadImage("assets/figma-refs/demo/energy-team.png", "Energy professional reviewing site plans");
+  const demoPhoto = await uploadImage("assets/figma-refs/demo/energy-team.jpg", "Energy professional reviewing site plans");
   console.log("Images ready.");
 
   const tx = client.transaction();
