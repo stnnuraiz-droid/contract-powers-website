@@ -3,6 +3,7 @@ import { Archivo, Manrope, Michroma } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { urlFor } from "@/lib/sanity/image";
 import { getSettings } from "@/lib/sanity/settings";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
@@ -58,6 +59,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const settings = await getSettings();
+  // The header is a client component: hand it only plain values, never the settings document.
+  const headerLogo = settings?.logo?.asset
+    ? { src: urlFor(settings.logo).width(322).height(118).url(), alt: settings.logo.alt ?? "Contract Power" }
+    : null;
 
   return (
     <html
@@ -65,7 +70,13 @@ export default async function RootLayout({
       className={`${display.variable} ${sans.variable} ${eyebrow.variable}`}
     >
       <body>
-        <Header settings={settings} />
+        <Header
+          items={settings?.navigation?.items ?? []}
+          loginUrl={settings?.loginUrl}
+          ctaLabel={settings?.headerCtaLabel ?? "Book a demo"}
+          ctaUrl={settings?.headerCtaUrl ?? "#demo"}
+          logo={headerLogo}
+        />
         <div className="site-main">{children}</div>
         <Footer settings={settings} />
       </body>

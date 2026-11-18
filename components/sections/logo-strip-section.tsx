@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { getImageAspectRatio, urlFor } from "@/lib/sanity/image";
+import { getImageAspectRatio, logoUrl } from "@/lib/sanity/image";
 import type { CustomerLogo, LogoStripSection } from "@/types/sections";
 
 interface LogoStripSectionProps {
@@ -18,14 +18,16 @@ function LogoMark({ item }: { item: CustomerLogo }) {
   const width = Math.round(Math.min(SLOT_WIDTH, SLOT_HEIGHT * ratio));
   const height = Math.round(width / ratio);
 
+  // Fixed box height (not h-auto) reserves the row's space before a lazy logo loads (no layout shift);
+  // object-contain keeps wide logos in proportion when max-w narrows them.
   const image = (
     <Image
-      src={urlFor(item.logo).url()}
+      src={logoUrl(item.logo, 480)}
       alt={item.name ?? ""}
       width={width}
       height={height}
       unoptimized
-      className="h-auto max-h-[48px] w-auto max-w-[min(100%,140px)] mix-blend-luminosity sm:max-h-[80px] sm:max-w-[min(100%,237px)]"
+      className="h-[48px] w-auto max-w-[min(100%,140px)] object-contain mix-blend-luminosity sm:h-[80px] sm:max-w-[min(100%,237px)]"
     />
   );
 

@@ -7,20 +7,27 @@ import { useEffect, useRef, useState } from "react";
 import logoWhite from "@/assets/brand/contractpower-logo-white.svg";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { PillButton } from "@/components/ui/pill-button";
-import { urlFor } from "@/lib/sanity/image";
 import { cn } from "@/lib/utils/cn";
-import type { Settings } from "@/types/settings";
+import type { NavigationItem } from "@/types/settings";
 
-interface HeaderProps {
-  settings: Settings | null;
+export interface HeaderProps {
+  items: NavigationItem[];
+  loginUrl?: string;
+  ctaLabel: string;
+  ctaUrl: string;
+  /** Resolved on the server (app/layout.tsx); null → bundled white wordmark. */
+  logo: { src: string; alt: string } | null;
 }
 
 /**
  * Transparent header over the hero (Figma 82:144): wordmark left; nav
  * items, LOG IN and the Book-a-demo pill right. Collapses to the menu
  * glyph below lg.
+ *
+ * A client component (menu state), so it takes only plain, pre-resolved
+ * props: no Sanity code or full settings document reaches the browser.
  */
-export function Header({ settings }: HeaderProps) {
+export function Header({ items, loginUrl, ctaLabel, ctaUrl, logo }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -36,23 +43,19 @@ export function Header({ settings }: HeaderProps) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const items = settings?.navigation?.items ?? [];
-  const loginUrl = settings?.loginUrl;
-  const ctaLabel = settings?.headerCtaLabel ?? "Book a demo";
-  const ctaUrl = settings?.headerCtaUrl ?? "#demo";
-  const logo = settings?.logo;
-
   return (
     <header className="absolute inset-x-0 top-0 z-50">
       <div className="mx-auto flex w-full max-w-[var(--site-max-width)] items-center justify-between px-[var(--site-gutter)] pt-[28px] lg:pt-[40px]">
         <Link href="/" aria-label="Contract Power — home" className="shrink-0">
-          {logo?.asset ? (
+          {logo ? (
             <Image
-              src={urlFor(logo).width(322).height(118).url()}
-              alt={logo.alt ?? "Contract Power"}
+              src={logo.src}
+              alt={logo.alt}
               width={161}
               height={59}
               priority
+              // Already sized by the Sanity CDN; also keeps SVG logos away from the image optimizer.
+              unoptimized
             />
           ) : (
             <Image src={logoWhite} alt="Contract Power" width={161} height={59} priority />

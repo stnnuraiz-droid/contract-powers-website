@@ -3,7 +3,7 @@ import Image from "next/image";
 import posterFallback from "@/assets/figma-refs/video/solar-poster.jpg";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { VideoDialogButton } from "@/components/ui/video-dialog-button";
-import { urlFor } from "@/lib/sanity/image";
+import { photoUrl } from "@/lib/sanity/image";
 import type { VideoOverviewSection } from "@/types/sections";
 
 interface VideoOverviewSectionProps {
@@ -23,7 +23,7 @@ export function VideoOverviewSectionComponent({ section }: VideoOverviewSectionP
     <section id="overview" className="bg-[var(--color-background)]">
       <div className="relative overflow-hidden">
         <Image
-          src={poster?.asset ? urlFor(poster).width(2880).height(1200).fit("crop").url() : posterFallback}
+          src={poster?.asset ? photoUrl(poster, 2400, 1000) : posterFallback}
           alt=""
           fill
           sizes="100vw"

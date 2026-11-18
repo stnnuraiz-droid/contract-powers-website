@@ -5,7 +5,7 @@ import teamsFallback from "@/assets/figma-refs/about/teams.jpg";
 import windFallback from "@/assets/figma-refs/about/wind.jpg";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
-import { urlFor } from "@/lib/sanity/image";
+import { photoUrl } from "@/lib/sanity/image";
 import type { AboutCollageSection } from "@/types/sections";
 import type { SanityImage } from "@/types/sanity";
 
@@ -35,7 +35,7 @@ function CollageImage({
 }) {
   return image?.asset ? (
     <Image
-      src={urlFor(image).width(width * 2).height(height * 2).fit("crop").url()}
+      src={photoUrl(image, width * 2, height * 2)}
       alt={image.alt ?? ""}
       width={width}
       height={height}

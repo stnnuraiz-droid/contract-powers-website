@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { getImageAspectRatio, urlFor } from "@/lib/sanity/image";
+import { getImageAspectRatio, logoUrl } from "@/lib/sanity/image";
 import type { TestimonialSection } from "@/types/sections";
 
 interface TestimonialSectionProps {
@@ -72,7 +72,7 @@ export function TestimonialSectionComponent({ section }: TestimonialSectionProps
 
             {companyLogo?.asset ? (
               <Image
-                src={urlFor(companyLogo).url()}
+                src={logoUrl(companyLogo, 480)}
                 alt={companyLogo.alt ?? ""}
                 width={Math.round(65 * logoRatio)}
                 height={65}

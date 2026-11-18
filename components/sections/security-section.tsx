@@ -7,7 +7,7 @@ import iconSso from "@/assets/icons/assurance-sso.svg";
 import shieldIcon from "@/assets/icons/shield.svg";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
-import { getImageAspectRatio, urlFor } from "@/lib/sanity/image";
+import { getImageAspectRatio, logoUrl } from "@/lib/sanity/image";
 import type { AssuranceIcon, Integration, SecuritySection } from "@/types/sections";
 
 interface SecuritySectionProps {
@@ -29,7 +29,7 @@ function IntegrationTile({ item }: { item: Integration }) {
     <li className="flex h-[84px] items-center gap-[var(--space-3)] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-background)] p-[var(--space-4)]">
       <span className="flex size-[40px] shrink-0 items-center justify-center">
         {item.logo?.asset ? (
-          <Image src={urlFor(item.logo).url()} alt="" width={width} height={height} unoptimized className="max-h-[36px] w-auto max-w-[37px]" />
+          <Image src={logoUrl(item.logo, 80)} alt="" width={width} height={height} unoptimized className="max-h-[36px] w-auto max-w-[37px]" />
         ) : null}
       </span>
       <span className="text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground)]">

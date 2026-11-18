@@ -5,7 +5,7 @@ import assetFallback from "@/assets/figma-refs/audience/asset-management.jpg";
 import legalFallback from "@/assets/figma-refs/audience/legal-finance.jpg";
 import mnaFallback from "@/assets/figma-refs/audience/mna-development.jpg";
 import { ArrowIcon } from "@/components/ui/icons";
-import { urlFor } from "@/lib/sanity/image";
+import { photoUrl } from "@/lib/sanity/image";
 import type { AudienceCard, AudienceSection } from "@/types/sections";
 
 import { AudienceCarousel } from "./audience-carousel";
@@ -23,7 +23,7 @@ function AudienceTile({ card, index }: { card: AudienceCard; index: number }) {
     <article className="flex w-full flex-col bg-[var(--color-background)]">
       <div className="relative h-[240px] w-full">
         <Image
-          src={image?.asset ? urlFor(image).width(608).height(480).fit("crop").url() : FALLBACK_PHOTOS[index % 3]}
+          src={image?.asset ? photoUrl(image, 608, 480) : FALLBACK_PHOTOS[index % 3]}
           alt={image?.asset ? (image.alt ?? "") : ""}
           fill
           sizes="304px"

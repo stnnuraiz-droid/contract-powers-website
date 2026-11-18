@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import photoFallback from "@/assets/figma-refs/demo/energy-team.jpg";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { urlFor } from "@/lib/sanity/image";
+import { photoUrl } from "@/lib/sanity/image";
 import type { DemoFormSection } from "@/types/sections";
 
 import { DemoRequestForm } from "./demo-request-form";
@@ -25,7 +25,7 @@ export function DemoFormSectionComponent({ section }: DemoFormSectionProps) {
         {/* 512 : 640 proportions (exact Figma widths at 1440), shrinking together on smaller laptops. */}
         <div className="relative hidden aspect-[16/9] w-full min-w-0 md:block lg:aspect-[512/660] lg:flex-[512_1_0%]">
           <Image
-            src={image?.asset ? urlFor(image).width(1440).url() : photoFallback}
+            src={image?.asset ? photoUrl(image, 1440) : photoFallback}
             alt={image?.asset ? (image.alt ?? "") : "Energy professional reviewing site plans"}
             fill
             sizes="(min-width: 1024px) 512px, 100vw"

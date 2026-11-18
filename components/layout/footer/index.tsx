@@ -38,6 +38,7 @@ export function Footer({ settings }: FooterProps) {
                   alt={logo.alt ?? "Contract Power"}
                   width={161}
                   height={59}
+                  unoptimized
                 />
               ) : (
                 <Image src={logoWhite} alt="Contract Power" width={161} height={59} />

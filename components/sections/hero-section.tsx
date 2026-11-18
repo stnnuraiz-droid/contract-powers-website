@@ -3,7 +3,7 @@ import Image from "next/image";
 import heroFallback from "@/assets/figma-refs/hero/hero-full.png";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
-import { urlFor } from "@/lib/sanity/image";
+import { photoUrl } from "@/lib/sanity/image";
 import type { HeroSection } from "@/types/sections";
 
 interface HeroSectionProps {
@@ -24,7 +24,7 @@ export function HeroSectionComponent({ section }: HeroSectionProps) {
     <section className="relative flex min-h-[680px] flex-col justify-end overflow-hidden lg:min-h-[820px]">
       {image?.asset ? (
         <Image
-          src={urlFor(image).width(2160).height(1230).fit("crop").url()}
+          src={photoUrl(image, 2160, 1230)}
           alt={image.alt ?? ""}
           fill
           priority
