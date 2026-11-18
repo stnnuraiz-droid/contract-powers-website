@@ -1,3 +1,27 @@
+### 2026-11-18 22:32 (+05) — Horizontal scroll on laptops fixed; headings fit at every width (T21)
+**What**
+- The page scrolled sideways at 1024–1365px (incl. 1366 laptops, which have 1349px of viewport next to
+  the Windows scrollbar): platform (408 + 792) and security (576 + 576) used fixed `shrink-0` columns
+  that only fit 1248px of content. Rows now use proportional flex columns (exact Figma widths at 1440)
+  and the same was applied to about and demo, which did not overflow but squeezed (collage 136px,
+  form 224px at 1024). Gutter 48px at 1024–1279 (96px from 1280). Logo strip shrinks instead of overflowing.
+- Words wider than their box: fluid phone display-lg and card-title sizes, FAQ heading 34 → 33px,
+  ≤359px overrides (plan name, price, FAQ heading), platform text column ≥ 320px, audience cards 86%.
+
+**Where**
+- app/globals.css; components/sections/{about-collage,platform,security,demo-form,logo-strip}-section.tsx,
+  audience-carousel.tsx; KB homepage-sections.md.
+
+**Why**
+- Reported by the developer in the browser. Earlier QA only measured 1440/768/390, so 1024–1365 was
+  never checked. The scan now covers 19 widths and also flags text wider than its own box.
+
+**Verified**
+- `npm run lint`, `tsc --noEmit`, `next build` green; on `next start`: document width = viewport at
+  320/360/375/390/414/600/768/820/1007/1024/1100/1180/1263/1280/1349/1366/1440/1536/1920, no text
+  overflow; column widths at 1440 = Figma (600/552, 408/792, 576/576, 512/640); screenshots at
+  1024/1280/390/320; mobile menu test passes at 390/768.
+
 ### 2026-11-18 20:50 (+05) — Advisor review follow-ups: mobile menu, tablet re-check, deploy order
 **What**
 - Mobile menu: Esc closes and returns focus; the CTA now closes it (it stayed open); items ≥ 32px.
