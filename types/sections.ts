@@ -46,4 +46,18 @@ export interface AboutCollageSection extends SectionBase {
   collageCaption?: string;
 }
 
-export type PageSection = HeroSection | AboutCollageSection;
+export interface CustomerLogo {
+  _key: string;
+  name?: string;
+  logo?: SanityImage;
+  url?: string;
+}
+
+/** 03 / Trusted energy companies (Figma 82:237). */
+export interface LogoStripSection extends SectionBase {
+  _type: "logoStripSection";
+  caption?: string;
+  logos?: CustomerLogo[];
+}
+
+export type PageSection = HeroSection | AboutCollageSection | LogoStripSection;

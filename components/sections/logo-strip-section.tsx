@@ -1,0 +1,67 @@
+import Image from "next/image";
+
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { getImageAspectRatio, urlFor } from "@/lib/sanity/image";
+import type { CustomerLogo, LogoStripSection } from "@/types/sections";
+
+interface LogoStripSectionProps {
+  section: LogoStripSection;
+}
+
+/** Figma logo slot: 237 × 80 max; each logo keeps its own aspect ratio. */
+const SLOT_WIDTH = 237;
+const SLOT_HEIGHT = 80;
+
+function LogoMark({ item }: { item: CustomerLogo }) {
+  if (!item.logo?.asset) return null;
+  const ratio = getImageAspectRatio(item.logo) ?? SLOT_WIDTH / SLOT_HEIGHT;
+  const width = Math.round(Math.min(SLOT_WIDTH, SLOT_HEIGHT * ratio));
+  const height = Math.round(width / ratio);
+
+  const image = (
+    <Image
+      src={urlFor(item.logo).url()}
+      alt={item.name ?? ""}
+      width={width}
+      height={height}
+      unoptimized
+      className="h-auto max-h-[56px] w-auto max-w-[160px] mix-blend-luminosity sm:max-h-[80px] sm:max-w-[237px]"
+    />
+  );
+
+  return item.url ? (
+    <a href={item.url} target="_blank" rel="noopener noreferrer" className="opacity-90 transition-opacity hover:opacity-100">
+      {image}
+    </a>
+  ) : (
+    image
+  );
+}
+
+/**
+ * 03 / Trusted energy companies (Figma 82:237): hairline, centred teal
+ * caption, and a row of customer logos greyed by a luminosity blend
+ * against the surface background (as in Figma).
+ */
+export function LogoStripSectionComponent({ section }: LogoStripSectionProps) {
+  const logos = section.logos?.filter((item) => item.logo?.asset) ?? [];
+  if (!section.caption && logos.length === 0) return null;
+
+  return (
+    <section aria-label={section.caption ?? "Customers"} className="bg-[var(--color-surface)]">
+      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[var(--space-6)] px-[var(--site-gutter)] py-[56px]">
+        <div aria-hidden="true" className="h-px w-full bg-[var(--color-border)]" />
+        {section.caption ? <Eyebrow className="text-center">{section.caption}</Eyebrow> : null}
+        {logos.length > 0 ? (
+          <ul className="flex flex-wrap items-center justify-center gap-x-[48px] gap-y-[32px] lg:min-h-[104px] lg:flex-nowrap lg:gap-x-[98px]">
+            {logos.map((item) => (
+              <li key={item._key} className="flex items-center justify-center">
+                <LogoMark item={item} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}

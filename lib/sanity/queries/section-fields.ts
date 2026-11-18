@@ -52,5 +52,19 @@ export const SECTION_FIELDS = groq`
       crop
     },
     collageCaption
+  },
+  _type == "logoStripSection" => {
+    caption,
+    logos[] {
+      _key,
+      name,
+      url,
+      logo {
+        asset->,
+        alt,
+        hotspot,
+        crop
+      }
+    }
   }
 `;

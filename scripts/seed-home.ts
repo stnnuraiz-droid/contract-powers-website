@@ -73,6 +73,19 @@ async function run() {
     "assets/figma-refs/about/wind.png",
     "Wind turbines on a coastal ridge",
   );
+  const customerLogos = await Promise.all(
+    [
+      { key: "arevon", name: "Arevon", file: "arevon.svg" },
+      { key: "madison", name: "Madison Energy Infrastructure", file: "madison-energy.png" },
+      { key: "catalyze", name: "Catalyze", file: "catalyze.png" },
+      { key: "envision", name: "Envision", file: "envision.png" },
+    ].map(async ({ key, name, file }) => ({
+      _key: key,
+      _type: "customerLogo",
+      name,
+      logo: await uploadImage(`assets/figma-refs/logos/${file}`, name),
+    })),
+  );
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -192,6 +205,12 @@ async function run() {
           { ...aboutWind, _key: "wind" },
         ],
         collageCaption: "ONE WORKSPACE. EVERY ENERGY AGREEMENT.",
+      },
+      {
+        _key: "customers",
+        _type: "logoStripSection",
+        caption: "SUPPORTING THE TEAMS MOVING CLEAN ENERGY FORWARD",
+        logos: customerLogos,
       },
     ],
   });
