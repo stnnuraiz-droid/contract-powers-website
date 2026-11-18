@@ -45,11 +45,13 @@ export function TestimonialSectionComponent({ section }: TestimonialSectionProps
 
           <div className="flex flex-col gap-[40px] lg:flex-row lg:items-center lg:justify-between">
             <div className="flex max-w-[576px] flex-col gap-[28px]">
-              <blockquote>
-                <p className="font-display text-[20px] uppercase leading-[30px] text-[var(--color-foreground)] sm:text-[24px] sm:leading-[34px]">
-                  &ldquo;{quote}&rdquo;
-                </p>
-              </blockquote>
+              {quote ? (
+                <blockquote>
+                  <p className="font-display text-[20px] uppercase leading-[30px] text-[var(--color-foreground)] sm:text-[24px] sm:leading-[34px]">
+                    &ldquo;{quote}&rdquo;
+                  </p>
+                </blockquote>
+              ) : null}
               {authorName ? (
                 <figcaption className="flex items-start gap-[var(--space-4)]">
                   {initials ? (

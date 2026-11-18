@@ -117,6 +117,8 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl, logo }: HeaderProps)
             <Link
               key={item._key}
               href={item.url ?? "#"}
+              target={item.openInNewTab ? "_blank" : undefined}
+              rel={item.openInNewTab ? "noopener noreferrer" : undefined}
               className="flex min-h-[32px] items-center text-[length:var(--text-nav)] uppercase leading-[var(--leading-nav)] text-[var(--color-foreground)]"
             >
               {item.label}

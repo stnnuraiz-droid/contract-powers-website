@@ -14,6 +14,7 @@ export interface Page extends SanityDocument {
   title: string;
   slug: SanitySlug;
   seo?: PageSEO;
-  sections: PageSection[];
+  /** GROQ returns null (not []) when the page has no sections field — always guard. */
+  sections: PageSection[] | null;
   publishedAt?: string;
 }

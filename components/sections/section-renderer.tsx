@@ -43,13 +43,19 @@ function renderSection(section: PageSection) {
     default: {
       // Exhaustiveness guard: a new section type must add its case here
       // (the 6-step rule in .claude/rules/conventions.md).
+      // At runtime an unknown _type (content ahead of the frontend, or a removed
+      // type) is skipped instead of crashing the page.
       const _exhaustive: never = section;
-      return _exhaustive;
+      void _exhaustive;
+      return null;
     }
   }
 }
 
-/** Renders a page's sections[] in order. Unknown types fail the build, not the page. */
+/**
+ * Renders a page's sections[] in order. A section type missing from the
+ * switch fails the type check; an unknown type in content renders nothing.
+ */
 export function SectionRenderer({ sections }: SectionRendererProps) {
   return <>{sections.map((section) => renderSection(section))}</>;
 }

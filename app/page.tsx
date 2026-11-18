@@ -30,7 +30,7 @@ export default async function HomePage() {
     getSettings(),
   ]);
 
-  if (!page || page.sections.length === 0) {
+  if (!page?.sections?.length) {
     return (
       <main className="section-padding-lg mx-auto flex min-h-[60vh] w-full max-w-[var(--site-max-width)] flex-col justify-center gap-[var(--space-4)] px-[var(--site-gutter)]">
         <p className="text-eyebrow text-[var(--color-accent)]">Contract Power</p>

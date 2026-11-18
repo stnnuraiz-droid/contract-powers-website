@@ -15,7 +15,7 @@ interface BuildPageMetadataOptions {
 /** Share image: the page's SEO image, else the hero photograph. */
 function pickShareImage(page: Page): SanityImage | undefined {
   if (page.seo?.ogImage?.asset) return page.seo.ogImage;
-  const hero = page.sections.find((section) => section._type === "heroSection");
+  const hero = (page.sections ?? []).find((section) => section._type === "heroSection");
   return hero?._type === "heroSection" && hero.backgroundImage?.asset ? hero.backgroundImage : undefined;
 }
 

@@ -110,7 +110,7 @@ export function PlatformSectionComponent({ section }: PlatformSectionProps) {
               {tools.map((tool) => (
                 <li key={tool._key} className="flex flex-col gap-[var(--space-3)] border-t border-[var(--color-border)] pt-[13px]">
                   <div className="flex items-center gap-[11px]">
-                    {tool.icon ? (
+                    {tool.icon && TOOL_ICONS[tool.icon] ? (
                       <Image src={TOOL_ICONS[tool.icon]} alt="" width={21} height={21} className="shrink-0" />
                     ) : null}
                     <h3 className="text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground)]">

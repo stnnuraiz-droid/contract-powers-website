@@ -44,6 +44,9 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Clear the previous attempt's result so it never sits next to new field errors.
+    setStatus("idle");
+    setMessage("");
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 

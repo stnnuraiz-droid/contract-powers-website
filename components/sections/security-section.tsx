@@ -74,7 +74,7 @@ export function SecuritySectionComponent({ section }: SecuritySectionProps) {
                   className="flex min-h-[96px] items-center gap-[var(--space-4)] rounded-[var(--radius-quote-card)] border border-[var(--color-assurance-card-border)] bg-[var(--color-assurance-card)] px-[20px] py-[18px]"
                 >
                   <span className="flex size-[48px] shrink-0 items-center justify-center rounded-[var(--radius-icon-tile)] border border-[var(--color-icon-tile-border)] bg-[var(--color-icon-tile)]">
-                    {item.icon ? <Image src={ASSURANCE_ICONS[item.icon]} alt="" width={24} height={24} /> : null}
+                    {item.icon && ASSURANCE_ICONS[item.icon] ? <Image src={ASSURANCE_ICONS[item.icon]} alt="" width={24} height={24} /> : null}
                   </span>
                   <span className="flex flex-col gap-[4px] text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)]">
                     <span className="text-[var(--color-foreground)]">{item.title}</span>
