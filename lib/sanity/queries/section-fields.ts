@@ -29,5 +29,28 @@ export const SECTION_FIELDS = groq`
       hotspot,
       crop
     }
+  },
+  _type == "aboutCollageSection" => {
+    eyebrow,
+    heading,
+    paragraphs,
+    cta {
+      label,
+      url
+    },
+    featureImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    supportingImages[] {
+      _key,
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    collageCaption
   }
 `;

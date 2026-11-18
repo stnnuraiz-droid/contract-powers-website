@@ -34,4 +34,16 @@ export interface HeroSection extends SectionBase {
   backgroundImage?: SanityImage;
 }
 
-export type PageSection = HeroSection;
+/** 02 / About + Image collage (Figma 82:223). */
+export interface AboutCollageSection extends SectionBase {
+  _type: "aboutCollageSection";
+  eyebrow?: string;
+  heading?: string;
+  paragraphs?: string[];
+  cta?: SectionCta;
+  featureImage?: SanityImage;
+  supportingImages?: (SanityImage & { _key: string })[];
+  collageCaption?: string;
+}
+
+export type PageSection = HeroSection | AboutCollageSection;

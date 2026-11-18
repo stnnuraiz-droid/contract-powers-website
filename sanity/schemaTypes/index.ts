@@ -3,6 +3,7 @@ import type { SchemaTypeDefinition } from "sanity";
 import { footer } from "./footer";
 import { navigation } from "./navigation";
 import { page } from "./page";
+import { aboutCollageSection } from "./sections/about-collage-section";
 import { heroSection } from "./sections/hero-section";
 import { settings } from "./settings";
 
@@ -20,4 +21,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   footer,
   // Page-builder sections
   heroSection,
+  aboutCollageSection,
 ];

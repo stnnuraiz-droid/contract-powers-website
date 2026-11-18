@@ -61,6 +61,18 @@ async function run() {
     "assets/figma-refs/hero/hero-full.png",
     "Aerial view of wind turbines and solar fields",
   );
+  const aboutTeams = await uploadImage(
+    "assets/figma-refs/about/teams.png",
+    "Team discussing contracts in an office",
+  );
+  const aboutSolar = await uploadImage(
+    "assets/figma-refs/about/solar.png",
+    "Solar panel field in low sun",
+  );
+  const aboutWind = await uploadImage(
+    "assets/figma-refs/about/wind.png",
+    "Wind turbines on a coastal ridge",
+  );
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -163,6 +175,23 @@ async function run() {
           { _key: "trial", _type: "stat", value: "14 DAYS", label: "Base plan trial" },
         ],
         backgroundImage: heroPhoto,
+      },
+      {
+        _key: "about",
+        _type: "aboutCollageSection",
+        eyebrow: "PURPOSE-BUILT FOR ENERGY",
+        heading: "Built for the\npeople behind\nclean energy.",
+        paragraphs: [
+          "Your portfolio runs on agreements. ContractPower brings the important language, obligations and risks into a workflow your team can actually use.",
+          "For asset managers, deal teams, legal and finance—working across solar, wind and storage.",
+        ],
+        cta: { label: "Explore ContractPower", url: "#platform" },
+        featureImage: aboutTeams,
+        supportingImages: [
+          { ...aboutSolar, _key: "solar" },
+          { ...aboutWind, _key: "wind" },
+        ],
+        collageCaption: "ONE WORKSPACE. EVERY ENERGY AGREEMENT.",
       },
     ],
   });

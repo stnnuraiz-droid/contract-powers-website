@@ -1,5 +1,6 @@
 import type { PageSection } from "@/types/sections";
 
+import { AboutCollageSectionComponent } from "./about-collage-section";
 import { HeroSectionComponent } from "./hero-section";
 
 interface SectionRendererProps {
@@ -10,10 +11,12 @@ function renderSection(section: PageSection) {
   switch (section._type) {
     case "heroSection":
       return <HeroSectionComponent key={section._key} section={section} />;
+    case "aboutCollageSection":
+      return <AboutCollageSectionComponent key={section._key} section={section} />;
     default: {
       // Exhaustiveness guard: a new section type must add its case here
       // (the 6-step rule in .claude/rules/conventions.md).
-      const _exhaustive: never = section._type;
+      const _exhaustive: never = section;
       return _exhaustive;
     }
   }
