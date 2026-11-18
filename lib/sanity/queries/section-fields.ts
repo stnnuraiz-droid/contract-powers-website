@@ -129,5 +129,19 @@ export const SECTION_FIELDS = groq`
         crop
       }
     }
+  },
+  _type == "testimonialSection" => {
+    heading,
+    label,
+    quote,
+    authorName,
+    authorRole,
+    authorInitials,
+    companyLogo {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    }
   }
 `;

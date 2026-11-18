@@ -11,4 +11,5 @@ export const pageBuilderSectionTypes = [
   { type: "platformSection" },
   { type: "videoOverviewSection" },
   { type: "audienceSection" },
+  { type: "testimonialSection" },
 ];

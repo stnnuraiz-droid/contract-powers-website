@@ -5,6 +5,7 @@ import { AudienceSectionComponent } from "./audience-section";
 import { HeroSectionComponent } from "./hero-section";
 import { LogoStripSectionComponent } from "./logo-strip-section";
 import { PlatformSectionComponent } from "./platform-section";
+import { TestimonialSectionComponent } from "./testimonial-section";
 import { VideoOverviewSectionComponent } from "./video-overview-section";
 
 interface SectionRendererProps {
@@ -25,6 +26,8 @@ function renderSection(section: PageSection) {
       return <VideoOverviewSectionComponent key={section._key} section={section} />;
     case "audienceSection":
       return <AudienceSectionComponent key={section._key} section={section} />;
+    case "testimonialSection":
+      return <TestimonialSectionComponent key={section._key} section={section} />;
     default: {
       // Exhaustiveness guard: a new section type must add its case here
       // (the 6-step rule in .claude/rules/conventions.md).

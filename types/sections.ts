@@ -125,4 +125,17 @@ export type PageSection =
   | LogoStripSection
   | PlatformSection
   | VideoOverviewSection
-  | AudienceSection;
+  | AudienceSection
+  | TestimonialSection;
+
+/** 07 / Full-width customer testimonial (Figma 101:261). */
+export interface TestimonialSection extends SectionBase {
+  _type: "testimonialSection";
+  heading?: string;
+  label?: string;
+  quote?: string;
+  authorName?: string;
+  authorRole?: string;
+  authorInitials?: string;
+  companyLogo?: SanityImage;
+}

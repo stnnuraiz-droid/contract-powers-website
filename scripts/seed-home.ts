@@ -99,6 +99,7 @@ async function run() {
     mna: await uploadImage("assets/figma-refs/audience/mna-development.png", "Development team reviewing a wind farm model"),
     legal: await uploadImage("assets/figma-refs/audience/legal-finance.png", "Reviewing contract documents with a calculator"),
   };
+  const edfLogo = await uploadImage("assets/figma-refs/logos/edf.png", "EDF");
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -293,6 +294,17 @@ async function run() {
             image: audiencePhotos.legal,
           },
         ],
+      },
+      {
+        _key: "testimonial",
+        _type: "testimonialSection",
+        heading: "Clarity matters.\nSo do the teams\nbehind every project.",
+        label: "CUSTOMER PERSPECTIVE",
+        quote: "What used to take days of searching through documents now takes minutes.",
+        authorName: "Jerome Le Hir",
+        authorRole: "Sr. Director, Asset Optimization\nStrategic Initiatives · EDF Power Solutions",
+        authorInitials: "JL",
+        companyLogo: edfLogo,
       },
     ],
   });
