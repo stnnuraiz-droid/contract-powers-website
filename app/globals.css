@@ -43,7 +43,7 @@
   --space-8: 32px;
 
   /* Layout (Figma: 1440 canvas, 96px gutters, 1248 content) */
-  --site-max-width: 1248px;
+  --site-max-width: 1440px;     /* box incl. gutters: 1440 − 2×96 = 1248 content (Figma) */
   --site-gutter: 24px;
   --section-padding-y: 64px;
   --section-padding-y-lg: 80px;
@@ -79,9 +79,9 @@
 
 @media (max-width: 767px) {
   :root {
-    --text-display-xl: 40px;
-    --leading-display-xl: 46px;
-    --tracking-display-xl: -0.8px;
+    --text-display-xl: 34px;      /* longest word (RENEWABLE) must fit 342px at 390 */
+    --leading-display-xl: 40px;
+    --tracking-display-xl: -0.68px;
     --text-display-lg: 32px;
     --leading-display-lg: 38px;
     --tracking-display-lg: -0.64px;

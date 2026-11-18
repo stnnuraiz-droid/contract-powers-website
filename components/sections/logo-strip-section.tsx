@@ -25,7 +25,7 @@ function LogoMark({ item }: { item: CustomerLogo }) {
       width={width}
       height={height}
       unoptimized
-      className="h-auto max-h-[56px] w-auto max-w-[160px] mix-blend-luminosity sm:max-h-[80px] sm:max-w-[237px]"
+      className="h-auto max-h-[48px] w-auto max-w-[140px] mix-blend-luminosity sm:max-h-[80px] sm:max-w-[237px]"
     />
   );
 
@@ -53,7 +53,7 @@ export function LogoStripSectionComponent({ section }: LogoStripSectionProps) {
         <div aria-hidden="true" className="h-px w-full bg-[var(--color-border)]" />
         {section.caption ? <Eyebrow className="text-center">{section.caption}</Eyebrow> : null}
         {logos.length > 0 ? (
-          <ul className="flex flex-wrap items-center justify-center gap-x-[48px] gap-y-[32px] lg:min-h-[104px] lg:flex-nowrap lg:gap-x-[98px]">
+          <ul className="grid grid-cols-2 items-center justify-items-center gap-x-[24px] gap-y-[32px] lg:flex lg:min-h-[104px] lg:justify-center lg:gap-x-[98px]">
             {logos.map((item) => (
               <li key={item._key} className="flex items-center justify-center">
                 <LogoMark item={item} />

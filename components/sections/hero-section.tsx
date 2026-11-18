@@ -48,7 +48,7 @@ export function HeroSectionComponent({ section }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] pb-[56px] pt-[160px] lg:gap-[64px]">
-        <div className="flex max-w-[704px] flex-col items-start gap-[var(--space-6)]">
+        <div className="flex flex-col items-start gap-[var(--space-6)]">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           {heading ? (
             <h1 className="text-display-xl whitespace-pre-line text-[var(--color-foreground)]">

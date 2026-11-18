@@ -17,7 +17,7 @@ Figma is the visual source of truth: dark "Secundo" scheme, frame `82:134`
 - New design values enter `globals.css` first (with the Figma value they came from), then get used.
 
 ## Layout
-- Content width `--site-max-width` (1248 px) inside `<SiteContainer>`; section rhythm via
+- Container `--site-max-width` (1440 px box incl. 96 px gutters = 1248 px content) inside `<SiteContainer>`; section rhythm via
   `.section-padding` / `.section-padding-lg`; the Figma desktop canvas is 1440 px with 96 px gutters.
 
 ## Type & components

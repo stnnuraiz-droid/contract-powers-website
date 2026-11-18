@@ -7,7 +7,7 @@
   (flat, next core-web-vitals + ts), `next.config.ts` (images: `cdn.sanity.io`, SVG with strict CSP),
   `postcss.config.mjs`.
 - **Tokens**: `app/globals.css` — dark-theme placeholders (`--color-*`, `--radius-card/pill`,
-  `--site-max-width` 1248, `--site-gutter` 24→96@lg, `--section-padding-y*`), `.section-padding*`
+  `--site-max-width` 1440 (box incl. gutters → 1248 content), `--site-gutter` 24→96@lg, `--section-padding-y*`), `.section-padding*`
   utilities, `@custom-variant dark`. **Exact Figma values still to be extracted** (design-system
   feature).
 - **Components**: `components/layout/site-container.tsx` (`<SiteContainer>`); `lib/utils/cn.ts`.
