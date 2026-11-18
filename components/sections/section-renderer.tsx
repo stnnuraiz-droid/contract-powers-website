@@ -2,6 +2,7 @@ import type { PageSection } from "@/types/sections";
 
 import { AboutCollageSectionComponent } from "./about-collage-section";
 import { AudienceSectionComponent } from "./audience-section";
+import { FaqSectionComponent } from "./faq-section";
 import { HeroSectionComponent } from "./hero-section";
 import { LogoStripSectionComponent } from "./logo-strip-section";
 import { PlatformSectionComponent } from "./platform-section";
@@ -34,6 +35,8 @@ function renderSection(section: PageSection) {
       return <SecuritySectionComponent key={section._key} section={section} />;
     case "pricingSection":
       return <PricingSectionComponent key={section._key} section={section} />;
+    case "faqSection":
+      return <FaqSectionComponent key={section._key} section={section} />;
     default: {
       // Exhaustiveness guard: a new section type must add its case here
       // (the 6-step rule in .claude/rules/conventions.md).

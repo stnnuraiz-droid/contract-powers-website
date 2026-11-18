@@ -186,5 +186,15 @@ export const SECTION_FIELDS = groq`
       highlighted
     },
     footnote
+  },
+  _type == "faqSection" => {
+    eyebrow,
+    heading,
+    intro,
+    items[] {
+      _key,
+      question,
+      answer
+    }
   }
 `;

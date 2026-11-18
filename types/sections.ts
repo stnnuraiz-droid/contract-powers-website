@@ -128,7 +128,23 @@ export type PageSection =
   | AudienceSection
   | TestimonialSection
   | SecuritySection
-  | PricingSection;
+  | PricingSection
+  | FaqSection;
+
+export interface FaqItem {
+  _key: string;
+  question?: string;
+  answer?: string;
+}
+
+/** 10 / Frequently asked questions (Figma 82:898). */
+export interface FaqSection extends SectionBase {
+  _type: "faqSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  items?: FaqItem[];
+}
 
 export interface PricingPlan {
   _key: string;

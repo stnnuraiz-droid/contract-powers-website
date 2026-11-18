@@ -14,4 +14,5 @@ export const pageBuilderSectionTypes = [
   { type: "testimonialSection" },
   { type: "securitySection" },
   { type: "pricingSection" },
+  { type: "faqSection" },
 ];

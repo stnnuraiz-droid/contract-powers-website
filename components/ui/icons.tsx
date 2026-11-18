@@ -24,6 +24,16 @@ export function ArrowIcon({ className }: IconProps) {
   );
 }
 
+/** Plus / minus glyph (Figma Icon / plus, Icon / minus — 20px box). Inherits `currentColor`. */
+export function PlusMinusIcon({ open, className }: IconProps & { open: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={cn("size-[20px]", className)}>
+      <path d="M4.17 10H15.83" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      {open ? null : <path d="M10 4.17V15.83" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />}
+    </svg>
+  );
+}
+
 /** Two-line menu glyph (Figma Icon / menu). Inherits `currentColor`. */
 export function MenuIcon({ className }: IconProps) {
   return (

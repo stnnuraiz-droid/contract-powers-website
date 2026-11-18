@@ -378,6 +378,47 @@ async function run() {
         ],
         footnote: "14-day Base trial · Up to 10 contracts · No credit card required",
       },
+      {
+        _key: "faq",
+        _type: "faqSection",
+        eyebrow: "A LITTLE MORE CLARITY",
+        heading: "Questions?\nStart here.",
+        intro: "A few things to know before bringing in your agreements.",
+        // Only the first answer exists in Figma; the others restate facts from
+        // elsewhere on the page and are flagged to the lead for approval.
+        items: [
+          {
+            _key: "contracts",
+            _type: "faqItem",
+            question: "Which contracts can I upload?",
+            answer: "Bring in renewable-energy agreements such as PPAs, LGIAs, O&M and battery storage agreements.",
+          },
+          {
+            _key: "sources",
+            _type: "faqItem",
+            question: "Are answers linked to the source?",
+            answer: "Yes. Every answer is cited, so you can jump straight to the clause it came from.",
+          },
+          {
+            _key: "training",
+            _type: "faqItem",
+            question: "Is my data used to train AI?",
+            answer: "No. Your contract data is never used to train AI models.",
+          },
+          {
+            _key: "obligations",
+            _type: "faqItem",
+            question: "Can I track obligations and reminders?",
+            answer: "Yes. Obligations get owners and reminders, and the compliance dashboard shows what is overdue and what is coming up.",
+          },
+          {
+            _key: "trial",
+            _type: "faqItem",
+            question: "What is included in the trial?",
+            answer: "A 14-day trial of the Base plan with up to 10 contracts. No credit card required.",
+          },
+        ],
+      },
     ],
   });
 
