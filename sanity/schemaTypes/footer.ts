@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { safeLink } from "./shared/link-validation";
+
 const footerLink = defineArrayMember({
   type: "object",
   name: "footerLink",
@@ -14,7 +16,7 @@ const footerLink = defineArrayMember({
       name: "url",
       title: "URL",
       type: "string",
-      validation: (rule) => rule.required(),
+      validation: (rule) => safeLink(rule.required()),
     }),
     defineField({
       name: "openInNewTab",
@@ -56,6 +58,7 @@ export const footer = defineType({
       name: "ctaUrl",
       title: "CTA URL",
       type: "string",
+      validation: (rule) => safeLink(rule),
     }),
     defineField({
       name: "columns",

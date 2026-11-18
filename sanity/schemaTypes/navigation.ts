@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { safeLink } from "./shared/link-validation";
+
 /** Singleton: the header navigation (fixed document id `navigation`). */
 export const navigation = defineType({
   name: "navigation",
@@ -32,7 +34,7 @@ export const navigation = defineType({
               title: "URL",
               type: "string",
               description: "#anchor for on-page sections (e.g. #pricing), path or full URL otherwise.",
-              validation: (rule) => rule.required(),
+              validation: (rule) => safeLink(rule.required()),
             }),
             defineField({
               name: "openInNewTab",

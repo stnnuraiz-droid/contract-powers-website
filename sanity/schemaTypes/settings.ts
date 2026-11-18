@@ -1,5 +1,7 @@
 import { defineField, defineType } from "sanity";
 
+import { safeLink } from "./shared/link-validation";
+
 /** Singleton: site-wide settings (fixed document id `settings`, created by the seed). */
 export const settings = defineType({
   name: "settings",
@@ -44,12 +46,14 @@ export const settings = defineType({
       name: "headerCtaUrl",
       title: "Header CTA URL",
       type: "string",
+      validation: (rule) => safeLink(rule),
     }),
     defineField({
       name: "loginUrl",
       title: "Log in URL",
       type: "string",
       description: "Where the LOG IN nav item points (the app's sign-in page).",
+      validation: (rule) => safeLink(rule),
     }),
     defineField({
       name: "googleTagManagerId",
