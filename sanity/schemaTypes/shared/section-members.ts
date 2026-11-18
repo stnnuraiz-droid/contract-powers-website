@@ -12,4 +12,5 @@ export const pageBuilderSectionTypes = [
   { type: "videoOverviewSection" },
   { type: "audienceSection" },
   { type: "testimonialSection" },
+  { type: "securitySection" },
 ];

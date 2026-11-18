@@ -143,5 +143,30 @@ export const SECTION_FIELDS = groq`
       hotspot,
       crop
     }
+  },
+  _type == "securitySection" => {
+    heading,
+    body,
+    cta {
+      label,
+      url
+    },
+    assurances[] {
+      _key,
+      title,
+      description,
+      icon
+    },
+    integrationsLabel,
+    integrations[] {
+      _key,
+      name,
+      logo {
+        asset->,
+        alt,
+        hotspot,
+        crop
+      }
+    }
   }
 `;

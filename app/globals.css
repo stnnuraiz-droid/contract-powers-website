@@ -46,6 +46,13 @@
   --color-quote-card-border: #3c555b;
   --radius-quote-card: 16px;
 
+  /* Security assurance cards (Figma 109:261) */
+  --color-assurance-card: #202d35;
+  --color-assurance-card-border: #42545e;
+  --color-icon-tile: #24484d;
+  --color-icon-tile-border: #326269;
+  --radius-icon-tile: 12px;
+
   /* Video band (Figma 105:261: strip #121b22, poster overlay same at 65%) */
   --color-band: 18 27 34;
   --color-foreground-caption: #dee8ed;

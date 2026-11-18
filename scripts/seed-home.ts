@@ -100,6 +100,21 @@ async function run() {
     legal: await uploadImage("assets/figma-refs/audience/legal-finance.png", "Reviewing contract documents with a calculator"),
   };
   const edfLogo = await uploadImage("assets/figma-refs/logos/edf.png", "EDF");
+  const integrationLogos = await Promise.all(
+    [
+      { key: "google-drive", name: "Google Drive", file: "google-drive.svg" },
+      { key: "sharepoint", name: "SharePoint", file: "sharepoint.svg" },
+      { key: "box", name: "Box", file: "box.svg" },
+      { key: "outlook", name: "Outlook", file: "outlook.svg" },
+      { key: "sso", name: "SSO / SAML", file: "sso-saml.svg" },
+      { key: "api", name: "REST API", file: "rest-api.png" },
+    ].map(async ({ key, name, file }) => ({
+      _key: key,
+      _type: "integration",
+      name,
+      logo: await uploadImage(`assets/figma-refs/integrations/${file}`, name),
+    })),
+  );
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -305,6 +320,21 @@ async function run() {
         authorRole: "Sr. Director, Asset Optimization\nStrategic Initiatives · EDF Power Solutions",
         authorInitials: "JL",
         companyLogo: edfLogo,
+      },
+      {
+        _key: "security",
+        _type: "securitySection",
+        heading: "Your contracts.\nYour control.",
+        body: "Sensitive agreements deserve a controlled workflow. Your contract data is never used to train AI models.",
+        cta: { label: "Explore security", url: "#demo" },
+        assurances: [
+          { _key: "soc2", _type: "assurance", title: "SOC 2 Type II", description: "Independent security controls.", icon: "soc2" },
+          { _key: "training", _type: "assurance", title: "No data training", description: "Your documents stay your business.", icon: "noTraining" },
+          { _key: "roles", _type: "assurance", title: "Role-based access", description: "Give your team appropriate permissions.", icon: "roles" },
+          { _key: "sso", _type: "assurance", title: "Enterprise SSO / SAML", description: "Connect your organization’s identity provider.", icon: "sso" },
+        ],
+        integrationsLabel: "FITS THE WAY YOUR TEAM WORKS.",
+        integrations: integrationLogos,
       },
     ],
   });

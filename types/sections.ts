@@ -126,7 +126,34 @@ export type PageSection =
   | PlatformSection
   | VideoOverviewSection
   | AudienceSection
-  | TestimonialSection;
+  | TestimonialSection
+  | SecuritySection;
+
+export type AssuranceIcon = "soc2" | "noTraining" | "roles" | "sso";
+
+export interface Assurance {
+  _key: string;
+  title?: string;
+  description?: string;
+  icon?: AssuranceIcon;
+}
+
+export interface Integration {
+  _key: string;
+  name?: string;
+  logo?: SanityImage;
+}
+
+/** 08 / Security + Integrations (Figma 82:781). */
+export interface SecuritySection extends SectionBase {
+  _type: "securitySection";
+  heading?: string;
+  body?: string;
+  cta?: SectionCta;
+  assurances?: Assurance[];
+  integrationsLabel?: string;
+  integrations?: Integration[];
+}
 
 /** 07 / Full-width customer testimonial (Figma 101:261). */
 export interface TestimonialSection extends SectionBase {
