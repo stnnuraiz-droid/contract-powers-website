@@ -75,6 +75,10 @@
   --text-display-md: 32px;      /* sub-section headings (Figma 128:265) */
   --leading-display-md: 40px;
   --tracking-display-md: -0.64px;
+  /* Card titles: Figma 28/33 in RoadRadio. The Michroma stand-in is ~25% wider,
+     so DEVELOPMENT overflows a 256px card — restore 28/33 with the licensed font. */
+  --text-card-title: 22px;
+  --leading-card-title: 28px;
   --text-stat: 28px;            /* stat numbers */
   --leading-stat: 33px;
   --tracking-stat: -0.42px;
@@ -168,6 +172,14 @@ body {
   font-size: var(--text-display-md);
   line-height: var(--leading-display-md);
   letter-spacing: var(--tracking-display-md);
+  text-transform: uppercase;
+}
+
+.text-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-card-title);
+  line-height: var(--leading-card-title);
+  letter-spacing: var(--tracking-stat);
   text-transform: uppercase;
 }
 

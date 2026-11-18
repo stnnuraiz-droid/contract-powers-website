@@ -10,4 +10,5 @@ export const pageBuilderSectionTypes = [
   { type: "logoStripSection" },
   { type: "platformSection" },
   { type: "videoOverviewSection" },
+  { type: "audienceSection" },
 ];

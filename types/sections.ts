@@ -102,9 +102,27 @@ export interface VideoOverviewSection extends SectionBase {
   steps?: WorkflowStep[];
 }
 
+export interface AudienceCard {
+  _key: string;
+  role?: string;
+  title?: string;
+  description?: string;
+  link?: SectionCta;
+  image?: SanityImage;
+}
+
+/** 06 / Audience workflow cards (Figma 82:537). */
+export interface AudienceSection extends SectionBase {
+  _type: "audienceSection";
+  heading?: string;
+  selectorLabel?: string;
+  cards?: AudienceCard[];
+}
+
 export type PageSection =
   | HeroSection
   | AboutCollageSection
   | LogoStripSection
   | PlatformSection
-  | VideoOverviewSection;
+  | VideoOverviewSection
+  | AudienceSection;

@@ -4,6 +4,7 @@ import { footer } from "./footer";
 import { navigation } from "./navigation";
 import { page } from "./page";
 import { aboutCollageSection } from "./sections/about-collage-section";
+import { audienceSection } from "./sections/audience-section";
 import { heroSection } from "./sections/hero-section";
 import { logoStripSection } from "./sections/logo-strip-section";
 import { platformSection } from "./sections/platform-section";
@@ -28,4 +29,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   logoStripSection,
   platformSection,
   videoOverviewSection,
+  audienceSection,
 ];

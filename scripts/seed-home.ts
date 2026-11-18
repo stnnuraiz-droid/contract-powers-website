@@ -94,6 +94,11 @@ async function run() {
     "assets/figma-refs/video/solar-poster.png",
     "Rows of solar panels seen from above",
   );
+  const audiencePhotos = {
+    asset: await uploadImage("assets/figma-refs/audience/asset-management.png", "Technician checking a solar array on a tablet at sunset"),
+    mna: await uploadImage("assets/figma-refs/audience/mna-development.png", "Development team reviewing a wind farm model"),
+    legal: await uploadImage("assets/figma-refs/audience/legal-finance.png", "Reviewing contract documents with a calculator"),
+  };
   console.log("Images ready.");
 
   const tx = client.transaction();
@@ -252,6 +257,41 @@ async function run() {
           { _key: "upload", _type: "workflowStep", label: "01 / UPLOAD", description: "Bring your agreements into one workspace." },
           { _key: "ask", _type: "workflowStep", label: "02 / ASK", description: "Get answers connected to the source." },
           { _key: "act", _type: "workflowStep", label: "03 / ACT", description: "Assign obligations and keep the work moving." },
+        ],
+      },
+      {
+        _key: "audience",
+        _type: "audienceSection",
+        heading: "One portfolio.\nMany perspectives.",
+        selectorLabel: "BUILT FOR YOUR ROLE",
+        cards: [
+          {
+            _key: "asset-management",
+            _type: "audienceCard",
+            role: "Asset Management",
+            title: "Asset\nmanagement",
+            description: "Stay ahead of the obligations behind operating assets.",
+            link: { label: "Explore the workflow", url: "#demo" },
+            image: audiencePhotos.asset,
+          },
+          {
+            _key: "mna-development",
+            _type: "audienceCard",
+            role: "M&A / Development",
+            title: "M&A /\ndevelopment",
+            description: "Bring contract questions into focus before the next deal decision.",
+            link: { label: "Explore the workflow", url: "#demo" },
+            image: audiencePhotos.mna,
+          },
+          {
+            _key: "legal-finance",
+            _type: "audienceCard",
+            role: "Legal & Finance",
+            title: "Legal &\nfinance",
+            description: "Review the terms behind commercial and investment decisions.",
+            link: { label: "Explore the workflow", url: "#demo" },
+            image: audiencePhotos.legal,
+          },
         ],
       },
     ],

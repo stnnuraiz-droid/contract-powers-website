@@ -109,5 +109,25 @@ export const SECTION_FIELDS = groq`
       label,
       description
     }
+  },
+  _type == "audienceSection" => {
+    heading,
+    selectorLabel,
+    cards[] {
+      _key,
+      role,
+      title,
+      description,
+      link {
+        label,
+        url
+      },
+      image {
+        asset->,
+        alt,
+        hotspot,
+        crop
+      }
+    }
   }
 `;
