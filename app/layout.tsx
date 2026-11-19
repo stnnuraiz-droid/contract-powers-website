@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist_Mono, Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -12,7 +12,8 @@ import "./globals.css";
 /*
  * "Live Line" type system (.claude/knowledgebase/research/redesign/design-spec.md §3.2):
  * Archivo (variable, width axis — set semi-expanded for display, echoing the
- * logo's wide wordmark), Inter for text/UI, Geist Mono for labels and citations.
+ * logo's wide wordmark) and Inter for everything else — text, UI, labels and
+ * figures. (A mono face for labels was dropped: the team found it "robotic".)
  */
 const display = Archivo({
   subsets: ["latin"],
@@ -24,13 +25,6 @@ const display = Archivo({
 const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans-face",
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono-face",
   display: "swap",
 });
 
@@ -64,7 +58,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable}`}
     >
       <body>
         <a href="#main" className="skip-link">

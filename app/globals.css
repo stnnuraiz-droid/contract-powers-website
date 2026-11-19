@@ -176,7 +176,8 @@
 @theme inline {
   --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", monospace;
+  /* Labels, chips, figures and citations use the clean sans (the mono face read as "robotic"). */
+  --font-mono: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
 
   --color-night-0: var(--night-0);
   --color-night-1: var(--night-1);
@@ -408,18 +409,18 @@ section[id],
 .t-label,
 .t-micro {
   font-family: var(--font-mono);
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
 }
 .t-label {
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 .t-micro {
   font-size: 11px;
   line-height: 14px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 .tabular {
   font-variant-numeric: tabular-nums;
