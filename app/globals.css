@@ -1163,6 +1163,98 @@ section[id],
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
+/* Hero chat card — simple, friendly product moment (v2). */
+.hero-chat {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgb(10 15 24 / 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    0 30px 60px -20px rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(46 230 197 / 0.08),
+    0 0 48px -12px rgb(46 230 197 / 0.35);
+}
+.hero-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-chat-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: var(--on-current);
+  background: linear-gradient(135deg, var(--current), var(--spark));
+}
+.hero-chat-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+.hero-chat-name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.hero-chat-live {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.hero-chat-q {
+  margin: 16px 0 0 auto;
+  width: fit-content;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 14px 14px 4px 14px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-1);
+}
+.hero-chat-a {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px 14px 14px 4px;
+  background: linear-gradient(180deg, rgb(46 230 197 / 0.12), rgb(46 230 197 / 0.05));
+  border: 1px solid rgb(46 230 197 / 0.22);
+}
+.hero-chat-a p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--text-1);
+}
+.hero-chat-a strong {
+  font-weight: 600;
+  color: var(--current-hi);
+}
+.hero-chat-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(5 8 14 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-1);
+}
+.hero-chat-cite svg {
+  color: var(--current);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-card-line {
     animation: rise-in 400ms var(--ease-out) both;

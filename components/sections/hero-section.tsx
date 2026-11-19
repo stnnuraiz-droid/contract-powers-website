@@ -2,6 +2,7 @@ import heroPhoto from "@/assets/photos/hero-renewable-golden-hour.jpg";
 import { ButtonLink } from "@/components/ui/button";
 import { CountUp } from "@/components/ui/count-up";
 import { GradedPhoto } from "@/components/ui/graded-photo";
+import { SparkIcon } from "@/components/ui/icons";
 import type { HeroSection, SectionCta } from "@/types/sections";
 
 interface HeroSectionProps {
@@ -78,35 +79,51 @@ export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
               ))}
             </dl>
           ) : null}
-          <p className="fig-caption absolute bottom-full right-0 mb-[16px] hidden lg:block xl:hidden">FIG. 01 — Transmission corridor, night</p>
         </div>
       </div>
     </section>
   );
 }
 
-/** The cited answer — the product proven in one glance (fictional, illustrative data). */
+/**
+ * The product in one glance (fictional, illustrative data): a simple chat — the
+ * user's question, ContractPower's answer, and the clause it came from.
+ */
 function AnswerCard() {
   return (
-    <div className="hero-card enter glass absolute bottom-0 right-0 hidden w-[368px] rounded-[12px] p-[20px] xl:block 2xl:w-[400px]" style={{ ["--i" as string]: 4 }}>
-      <span aria-hidden="true" className="node absolute -bottom-[5px] -left-[5px]" />
-      <div className="flex items-center justify-between">
-        <p className="t-micro text-[var(--text-2)]">Ask · Portfolio</p>
-        <span className="chip chip-current">Cited</span>
+    <div className="hero-chat enter absolute bottom-0 right-0 hidden w-[372px] xl:block 2xl:w-[404px]" style={{ ["--i" as string]: 4 }}>
+      <div className="hero-chat-head">
+        <span className="hero-chat-avatar" aria-hidden="true">
+          <SparkIcon />
+        </span>
+        <span className="hero-chat-name">ContractPower AI</span>
+        <span className="hero-chat-live">
+          <span className="node node-sm" aria-hidden="true" /> Online
+        </span>
       </div>
-      <p className="hero-card-line mt-[14px] text-[14px] font-medium leading-[20px] text-[var(--text-1)]" style={{ ["--l" as string]: 0 }}>
-        Is buyer-directed curtailment compensated after Year 3?
+
+      <p className="hero-chat-q hero-card-line" style={{ ["--l" as string]: 0 }}>
+        Is curtailment compensated after Year&nbsp;3?
       </p>
-      <p className="hero-card-line t-body-s mt-[8px] text-[var(--text-2)]" style={{ ["--l" as string]: 1 }}>
-        Yes — up to 500 MWh per contract year at the PPA price. Curtailment beyond the cap is uncompensated.
-      </p>
-      <p className="hero-card-line mt-[12px] font-mono text-[12px] leading-[16px] text-[var(--current)]" style={{ ["--l" as string]: 2 }}>
-        Sunridge PPA § 8.4(b) · <span className="whitespace-nowrap">p. 31 →</span>
-      </p>
-      <div className="mt-[14px] flex items-center justify-between border-t border-[var(--line-2)] pt-[12px]">
-        <p className="t-micro text-[var(--text-2)]">Answered from 3 agreements</p>
-        <p className="fig-caption">FIG. 01</p>
+
+      <div className="hero-chat-a hero-card-line" style={{ ["--l" as string]: 1 }}>
+        <p>
+          Yes — up to <strong>500 MWh</strong> a year at the PPA price. Anything beyond that cap isn&apos;t compensated.
+        </p>
+        <span className="hero-chat-cite">
+          <DocIcon />
+          Sunridge PPA · § 8.4(b) · p. 31
+        </span>
       </div>
     </div>
+  );
+}
+
+function DocIcon() {
+  return (
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11.5 2.75H5.75a1.5 1.5 0 0 0-1.5 1.5v11.5a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V7l-4.25-4.25Z" />
+      <path d="M11.5 2.75V7h4.25M7.5 11h5M7.5 14h3.5" />
+    </svg>
   );
 }
