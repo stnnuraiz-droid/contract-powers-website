@@ -20,9 +20,9 @@ interface AudienceSectionProps {
  * ignored on purpose: the live site shares the CMS and still shows the old assets.
  */
 const PHOTOS = [
-  { src: roleAssetManagement, exposure: 0.85, position: "85% 20%" },
-  { src: roleMnaDevelopment, exposure: 0.8, position: "45% 25%" },
-  { src: roleLegalFinance, exposure: 0.55, position: "50% 50%" },
+  { src: roleAssetManagement, exposure: 0.95, position: "85% 20%" },
+  { src: roleMnaDevelopment, exposure: 0.95, position: "45% 25%" },
+  { src: roleLegalFinance, exposure: 0.85, position: "50% 50%" },
 ] as const;
 
 /** Illustrative telemetry per role (design-spec §5.7, code-owned micro-copy). */

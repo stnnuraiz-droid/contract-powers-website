@@ -27,7 +27,7 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
     <section id="overview" className="spine wf relative bg-[var(--night-0)]">
       {/* Band photo: top-down panel rows, graded, uniform scrim + fades into the page. */}
       <div aria-hidden="true" className="wf-media">
-        <GradedPhoto src={solarRows} exposure={0.75} sizes="100vw" quality={70} position="50% 50%">
+        <GradedPhoto src={solarRows} exposure={0.85} sizes="100vw" quality={70} position="50% 50%">
           <div className="photo-layer wf-scrim" />
         </GradedPhoto>
       </div>
@@ -47,7 +47,7 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
                 caption={playCaption}
                 tag="FIG. 05 — Substation"
                 poster={
-                  <GradedPhoto src={substation} exposure={0.8} sizes="(min-width: 1280px) 506px, 100vw" position="35% 40%" quality={75}>
+                  <GradedPhoto src={substation} exposure={1} sizes="(min-width: 1280px) 506px, 100vw" position="35% 40%" quality={75}>
                     <div className="photo-layer vid-scrim" />
                   </GradedPhoto>
                 }

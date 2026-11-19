@@ -746,20 +746,25 @@ section[id],
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #9cc9d1; /* duotone highlight */
+  background: var(--night-0);
 }
+/*
+ * Cinematic colour grade (v2 — the team found the monochrome duotone flat and
+ * meaningless): real colour, a touch of contrast and saturation, and a cool
+ * night-blue wash in the shadows so photos from different shoots sit together
+ * on the dark page.
+ */
 .photo > img,
 .photo .photo-img {
-  filter: grayscale(1) contrast(1.12) brightness(var(--exposure, 0.8));
-  mix-blend-mode: multiply;
+  filter: saturate(1.12) contrast(1.06) brightness(var(--exposure, 1));
 }
 .photo::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: #07111a; /* duotone shadow floor */
-  mix-blend-mode: lighten;
+  background: linear-gradient(180deg, rgb(10 30 48 / 0.18), rgb(5 8 14 / 0.12));
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 .photo > .photo-layer {
@@ -1078,9 +1083,9 @@ section[id],
 }
 .hero-scrim {
   background:
-    linear-gradient(180deg, rgb(5 8 14 / 0.55) 0, transparent 160px),
-    linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.6) 14%, transparent 34%),
-    linear-gradient(90deg, rgb(5 8 14 / 0.92) 0%, rgb(5 8 14 / 0.8) 38%, rgb(5 8 14 / 0.35) 62%, rgb(5 8 14 / 0.12) 100%);
+    linear-gradient(180deg, rgb(5 8 14 / 0.6) 0, transparent 180px),
+    linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.72) 16%, transparent 38%),
+    linear-gradient(90deg, rgb(5 8 14 / 0.86) 0%, rgb(5 8 14 / 0.66) 34%, rgb(5 8 14 / 0.18) 58%, transparent 78%);
 }
 @media (max-width: 767px) {
   .hero-scrim {
@@ -1088,13 +1093,9 @@ section[id],
       linear-gradient(180deg, rgb(5 8 14 / 0.55) 0, transparent 160px),
       linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.9) 48%, rgb(5 8 14 / 0.25) 78%);
   }
-  /* Portrait crop: bring the big tower into the top of the frame (pre-mirror ≈ 22%).
-     The traced wires are authored for the centred crop, so they're hidden here. */
+  /* Portrait crop: keep the turbines, sun and towers in frame. */
   .hero-photo .photo-img {
-    object-position: 22% 50% !important;
-  }
-  .hero-wires {
-    display: none;
+    object-position: 70% 50% !important;
   }
 }
 /* Mirrored SVG: mask in local space (right = screen-left) keeps lines clear of the text column. */

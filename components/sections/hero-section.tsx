@@ -1,4 +1,4 @@
-import heroPhoto from "@/assets/photos/grid-night.jpg";
+import heroPhoto from "@/assets/photos/hero-renewable-golden-hour.jpg";
 import { ButtonLink } from "@/components/ui/button";
 import { CountUp } from "@/components/ui/count-up";
 import { GradedPhoto } from "@/components/ui/graded-photo";
@@ -10,25 +10,9 @@ interface HeroSectionProps {
   siteCta?: SectionCta;
 }
 
-/*
- * Traced wires — paths authored in the photo's own pixel space (viewBox 2400×1600,
- * same 3:2 aspect as the asset) and measured from the image itself, so
- * `preserveAspectRatio="… slice"` keeps them on the real conductors at every
- * viewport, exactly like `object-fit: cover`. The art direction mirrors the photo
- * (big tower to the right); the SVG lives inside the mirrored wrapper.
- */
-const WIRES = [
-  // Shield wire leaving the big tower's arm
-  "M950 565 L1865 0",
-  // Two conductors sweeping down from the big tower
-  "M628 650 L637 700 L661 750 L687 800 L715 850 L743 900 L773 950 L806 1000 L839 1050 L873 1100 L911 1150 L949 1200 L990 1250 L1035 1300 L1070 1350",
-  "M680 600 L707 650 L738 700 L769 750 L801 800 L833 850 L866 900 L900 950 L935 1000 L969 1050 L1005 1100 L1042 1150 L1079 1200 L1116 1250 L1157 1300 L1194 1350",
-  // Far span across the smaller towers
-  "M1400 997 L1500 978 L1600 963 L1700 950 L1800 937 L1900 921 L2000 908 L2100 895 L2200 870 L2300 848 L2400 834",
-];
-
 /**
- * Hero (design-spec §5.2): the grid at night comes alive, and a cited answer
+ * Hero (design-spec §5.2, v2 imagery): a golden-hour renewable landscape — solar,
+ * wind, battery storage and transmission in one frame — with a cited answer that
  * proves the product at a glance. The photo is the LCP element: opaque from the
  * first frame, never faded; only the supporting elements stagger in.
  */
@@ -37,25 +21,9 @@ export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
 
   return (
     <section className="hero relative isolate flex min-h-[clamp(720px,100svh,980px)] flex-col justify-end overflow-hidden bg-[var(--night-0)]">
-      {/* Media: Ken Burns on the outer wrapper, mirror on the inner one — image and wires move together. */}
+      {/* Media: a golden-hour renewable landscape — solar, wind, battery storage and the grid in one frame. */}
       <div aria-hidden="true" className="hero-media absolute inset-0">
-        <div className="hero-flip absolute inset-0">
-          <GradedPhoto src={heroPhoto} exposure={2.3} sizes="100vw" priority quality={70} position="50% 50%" className="hero-photo">
-            {/* Energy light (screen) */}
-            <div className="photo-layer hero-energy" />
-          </GradedPhoto>
-          <svg className="hero-wires absolute inset-0 z-[5] h-full w-full" viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid slice">
-            <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-              {WIRES.map((d, i) => (
-                <g key={i}>
-                  <path d={d} pathLength={1000} className="wire-glow" />
-                  <path d={d} pathLength={1000} className="wire-core" />
-                  {i > 0 ? <path d={d} pathLength={1000} className="wire-packet" style={{ ["--packet-delay" as string]: `${-1.2 * i}s` }} /> : null}
-                </g>
-              ))}
-            </g>
-          </svg>
-        </div>
+        <GradedPhoto src={heroPhoto} exposure={1} sizes="100vw" priority quality={80} position="62% 50%" className="hero-photo" />
       </div>
       {/* Placement scrim (not mirrored): text column left, bottom fade into the logos strip, top under the header. */}
       <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0 z-[6]" />

@@ -1,6 +1,6 @@
 import featurePhoto from "@/assets/photos/offshore-technicians.jpg";
 import solarPhoto from "@/assets/photos/solar-aerial.jpg";
-import windPhoto from "@/assets/photos/wind-ridge.jpg";
+import windPhoto from "@/assets/photos/turbine-sunset.jpg";
 import { TextLink } from "@/components/ui/button";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { SectionLabel } from "@/components/ui/section-label";
@@ -19,7 +19,7 @@ const TILES = [
     key: "feature",
     src: featurePhoto,
     alt: "Technicians inspecting cable terminations on an offshore wind turbine platform",
-    exposure: 0.8,
+    exposure: 1,
     position: "45% 50%",
     sizes: "(min-width: 1280px) 372px, (min-width: 1024px) 280px, (min-width: 768px) 428px, 100vw",
     type: "O&M",
@@ -29,7 +29,7 @@ const TILES = [
     key: "solar",
     src: solarPhoto,
     alt: "Aerial view of a utility-scale solar farm in a valley",
-    exposure: 0.8,
+    exposure: 1,
     position: "60% 60%",
     sizes: "(min-width: 1280px) 216px, (min-width: 1024px) 170px, (min-width: 768px) 252px, 50vw",
     type: "Solar",
@@ -39,8 +39,8 @@ const TILES = [
     key: "wind",
     src: windPhoto,
     alt: "Wind turbines on a ridgeline at dusk",
-    exposure: 0.9,
-    position: "50% 55%",
+    exposure: 1.05,
+    position: "52% 60%",
     sizes: "(min-width: 1280px) 216px, (min-width: 1024px) 170px, (min-width: 768px) 252px, 50vw",
     type: "Wind",
     ext: "Onshore",

@@ -60,7 +60,7 @@ export function TestimonialSectionComponent({ section, number }: TestimonialSect
       <div aria-hidden="true" className="tst-media">
         {/* Photo + traced SVG share one wrapper so they crop together (left −36%, width 136% hides the vent). */}
         <div className="tst-crop">
-          <GradedPhoto src={offshoreDusk} exposure={0.8} sizes="(min-width: 1024px) 136vw, 280vw" position="50% 50%" quality={70}>
+          <GradedPhoto src={offshoreDusk} exposure={1} sizes="(min-width: 1024px) 136vw, 280vw" position="50% 50%" quality={70}>
             <div className="photo-layer tst-energy" />
           </GradedPhoto>
           <svg className="tst-svg" viewBox="0 0 2400 1802" preserveAspectRatio="xMidYMid slice" focusable="false">

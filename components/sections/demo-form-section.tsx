@@ -25,7 +25,7 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
         <div className="demo-panel">
           <div className="demo-visual">
             {/* Substation at dusk: the equipment fills the upper frame, the copy sits on the dark lower half. */}
-            <GradedPhoto src={substationPhoto} exposure={1.05} sizes="(min-width: 1024px) 624px, 100vw" position="38% 35%" />
+            <GradedPhoto src={substationPhoto} exposure={1} sizes="(min-width: 1024px) 624px, 100vw" position="38% 35%" />
             <div aria-hidden="true" className="demo-scrim" />
             <p className="demo-fig fig-caption">FIG. 07 — Substation, dusk</p>
             <div className="demo-copy">
