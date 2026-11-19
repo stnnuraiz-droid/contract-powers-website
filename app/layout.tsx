@@ -1,35 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Manrope, Michroma } from "next/font/google";
+import { Archivo, Geist_Mono, Inter } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { urlFor } from "@/lib/sanity/image";
+import { Spotlight } from "@/components/ui/spotlight";
 import { getSettings } from "@/lib/sanity/settings";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
 import "./globals.css";
 
 /*
- * Fonts: free stand-ins for the licensed faces in Figma, wired behind CSS
- * variables so the licensed swap (RoadRadio, Acumin Pro Wide — flagged to
- * the lead) only touches this file. See app/globals.css @theme block.
+ * "Live Line" type system (.claude/knowledgebase/research/redesign/design-spec.md §3.2):
+ * Archivo (variable, width axis — set semi-expanded for display, echoing the
+ * logo's wide wordmark), Inter for text/UI, Geist Mono for labels and citations.
  */
-const display = Michroma({
-  weight: "400",
+const display = Archivo({
   subsets: ["latin"],
+  axes: ["wdth"],
   variable: "--font-display-face",
+  display: "swap",
 });
 
-const sans = Archivo({
+const sans = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-sans-face",
+  display: "swap",
 });
 
-const eyebrow = Manrope({
+const mono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-eyebrow-face",
+  weight: ["400", "500"],
+  variable: "--font-mono-face",
+  display: "swap",
 });
 
 export const revalidate = 60;
@@ -49,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1d262e",
+  themeColor: "#05080e",
   colorScheme: "dark",
 };
 
@@ -59,26 +61,26 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const settings = await getSettings();
-  // The header is a client component: hand it only plain values, never the settings document.
-  const headerLogo = settings?.logo?.asset
-    ? { src: urlFor(settings.logo).width(322).height(118).url(), alt: settings.logo.alt ?? "Contract Power" }
-    : null;
-
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${eyebrow.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Header
           items={settings?.navigation?.items ?? []}
           loginUrl={settings?.loginUrl}
           ctaLabel={settings?.headerCtaLabel ?? "Book a demo"}
           ctaUrl={settings?.headerCtaUrl ?? "#demo"}
-          logo={headerLogo}
         />
-        <div className="site-main">{children}</div>
+        <div className="site-main" id="main">
+          {children}
+        </div>
         <Footer settings={settings} />
+        <Spotlight />
       </body>
     </html>
   );

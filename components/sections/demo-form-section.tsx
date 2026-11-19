@@ -1,59 +1,60 @@
-import Image from "next/image";
-
-import photoFallback from "@/assets/figma-refs/demo/energy-team.jpg";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { photoUrl } from "@/lib/sanity/image";
+import turbinePhoto from "@/assets/photos/turbine-sunset.jpg";
+import { GradedPhoto } from "@/components/ui/graded-photo";
+import { SectionLabel } from "@/components/ui/section-label";
 import type { DemoFormSection } from "@/types/sections";
 
 import { DemoRequestForm } from "./demo-request-form";
 
 interface DemoFormSectionProps {
   section: DemoFormSection;
+  number?: number;
 }
 
 /**
- * 11 / Demo invitation + Form (Figma 82:910): photograph beside the
- * enquiry column (eyebrow, heading, intro, form). Anchor #demo is the
- * target of every "Book a demo" CTA.
+ * §09 Demo (design-spec §5.12): a two-panel frame, graded photograph with the
+ * pitch on the left and the form on the right. Anchor #demo is the target of
+ * every "Book a demo" CTA. The section label sits above the frame so its node
+ * can stay on the page spine.
  */
-export function DemoFormSectionComponent({ section }: DemoFormSectionProps) {
-  const image = section.image;
-
+export function DemoFormSectionComponent({ section, number }: DemoFormSectionProps) {
   return (
-    <section id="demo" className="scroll-mt-[24px] bg-[var(--color-surface-raised)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[72px] lg:flex-row lg:items-start lg:gap-[48px] lg:py-[80px] xl:gap-[96px]">
-        {/* 512 : 640 proportions (exact Figma widths at 1440), shrinking together on smaller laptops. */}
-        <div className="relative hidden aspect-[16/9] w-full min-w-0 md:block lg:aspect-[512/660] lg:flex-[512_1_0%]">
-          <Image
-            src={image?.asset ? photoUrl(image, 1440) : photoFallback}
-            alt={image?.asset ? (image.alt ?? "") : "Energy professional reviewing site plans"}
-            fill
-            sizes="(min-width: 1024px) 512px, 100vw"
-            className="object-cover object-[50%_18%] lg:object-center"
-          />
-        </div>
-        <div className="flex w-full min-w-0 flex-col gap-[var(--space-6)] lg:flex-[640_1_0%]">
-          {section.eyebrow ? <Eyebrow>{section.eyebrow}</Eyebrow> : null}
-          {section.heading ? (
-            <h2 className="text-display-lg whitespace-pre-line text-[var(--color-foreground)]">{section.heading}</h2>
-          ) : null}
-          {section.intro ? (
-            <p className="text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
-              {section.intro}
+    <section id="demo" aria-labelledby="demo-heading" className="spine demo section-y">
+      <div className="container-x">
+        <SectionLabel number={number} text={section.eyebrow} />
+
+        <div className="demo-panel">
+          <div className="demo-visual">
+            <GradedPhoto src={turbinePhoto} exposure={1.15} sizes="(min-width: 1024px) 624px, 100vw" position="50% 50%" />
+            <div aria-hidden="true" className="demo-scrim" />
+            <p className="demo-fig glass">
+              <span aria-hidden="true" className="node node-sm" />
+              <span className="fig-caption">FIG. 07 — Wind, dusk</span>
             </p>
-          ) : null}
-          <DemoRequestForm
-            labels={{
-              nameLabel: section.nameLabel ?? "Your name",
-              namePlaceholder: section.namePlaceholder ?? "Full name",
-              emailLabel: section.emailLabel ?? "Work email",
-              emailPlaceholder: section.emailPlaceholder ?? "you@company.com",
-              companyLabel: section.companyLabel ?? "Company",
-              companyPlaceholder: section.companyPlaceholder ?? "Company name",
-              submitLabel: section.submitLabel ?? "Request a demo",
-              successMessage: section.successMessage ?? "Thanks — we have your request and will be in touch shortly.",
-            }}
-          />
+            <div className="demo-copy">
+              {section.heading ? (
+                <h2 id="demo-heading" className="t-display-l cms-lines demo-h2 text-[var(--text-1)]">
+                  {section.heading}
+                </h2>
+              ) : null}
+              {section.intro ? <p className="t-lead demo-intro text-[var(--text-2)]">{section.intro}</p> : null}
+            </div>
+          </div>
+
+          <div className="demo-formcol">
+            <p className="t-micro text-[var(--text-3)]">Request a demo</p>
+            <DemoRequestForm
+              labels={{
+                nameLabel: section.nameLabel ?? "Your name",
+                namePlaceholder: section.namePlaceholder ?? "Full name",
+                emailLabel: section.emailLabel ?? "Work email",
+                emailPlaceholder: section.emailPlaceholder ?? "you@company.com",
+                companyLabel: section.companyLabel ?? "Company",
+                companyPlaceholder: section.companyPlaceholder ?? "Company name",
+                submitLabel: section.submitLabel ?? "Request a demo",
+                successMessage: section.successMessage ?? "Thanks — we have your request and will be in touch shortly.",
+              }}
+            />
+          </div>
         </div>
       </div>
     </section>

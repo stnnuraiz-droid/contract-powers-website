@@ -86,10 +86,8 @@ async function run() {
       logo: await uploadImage(`assets/figma-refs/logos/${file}`, name),
     })),
   );
-  const dashboard = await uploadImage(
-    "assets/figma-refs/platform/compliance-dashboard.png",
-    "Contract Power executive compliance dashboard",
-  );
+  // No dashboard image: the client's real dashboard is confidential, and the Platform
+  // section now renders an illustrative HTML product view (components/sections/product/).
   const videoPoster = await uploadImage(
     "assets/figma-refs/video/solar-poster.jpg",
     "Rows of solar panels seen from above",
@@ -251,8 +249,7 @@ async function run() {
         bullets: ["Portfolio and period filters", "Retrospective + forward risk"],
         link: { label: "Explore obligation tracking", url: "#demo" },
         previewLabel: "CONTRACT POWER   /   EXECUTIVE COMPLIANCE",
-        previewBadge: "REAL DASHBOARD",
-        dashboardImage: dashboard,
+        previewBadge: "PRODUCT PREVIEW",
         toolsHeading: "More clarity across your workflow.",
         tools: [
           { _key: "files", _type: "platformTool", title: "File Manager", description: "Keep agreements organized by project.", icon: "fileManager" },

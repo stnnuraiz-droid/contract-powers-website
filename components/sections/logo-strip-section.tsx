@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { getImageAspectRatio, logoUrl } from "@/lib/sanity/image";
 import type { CustomerLogo, LogoStripSection } from "@/types/sections";
 
@@ -8,18 +7,19 @@ interface LogoStripSectionProps {
   section: LogoStripSection;
 }
 
-/** Figma logo slot: 237 × 80 max; each logo keeps its own aspect ratio. */
-const SLOT_WIDTH = 237;
-const SLOT_HEIGHT = 80;
+/**
+ * Optical sizing (design-spec §5.3): h = √(3400 / aspect), clamped 20–36px, so
+ * a wide wordmark and a compact mark carry the same visual weight.
+ */
+function opticalSize(aspect: number) {
+  const height = Math.max(20, Math.min(36, Math.sqrt(3400 / aspect)));
+  return { height: Math.round(height), width: Math.round(height * aspect) };
+}
 
-function LogoMark({ item }: { item: CustomerLogo }) {
+function LogoCell({ item }: { item: CustomerLogo }) {
   if (!item.logo?.asset) return null;
-  const ratio = getImageAspectRatio(item.logo) ?? SLOT_WIDTH / SLOT_HEIGHT;
-  const width = Math.round(Math.min(SLOT_WIDTH, SLOT_HEIGHT * ratio));
-  const height = Math.round(width / ratio);
-
-  // Fixed box height (not h-auto) reserves the row's space before a lazy logo loads (no layout shift);
-  // object-contain keeps wide logos in proportion when max-w narrows them.
+  const aspect = getImageAspectRatio(item.logo) ?? 3;
+  const { width, height } = opticalSize(aspect);
   const image = (
     <Image
       src={logoUrl(item.logo, 480)}
@@ -27,43 +27,52 @@ function LogoMark({ item }: { item: CustomerLogo }) {
       width={width}
       height={height}
       unoptimized
-      className="h-[48px] w-auto max-w-[min(100%,140px)] object-contain mix-blend-luminosity sm:h-[80px] sm:max-w-[min(100%,237px)]"
+      className="client-logo max-w-full object-contain"
+      style={{ height, width: "auto" }}
     />
   );
 
-  return item.url ? (
-    <a href={item.url} target="_blank" rel="noopener noreferrer" className="opacity-90 transition-opacity hover:opacity-100">
-      {image}
-    </a>
-  ) : (
-    image
+  return (
+    <li className="logo-cell relative flex min-h-[80px] items-center justify-center px-[16px] md:min-h-[88px] lg:min-h-[120px]">
+      {item.url ? (
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center rounded-[4px]">
+          {image}
+        </a>
+      ) : (
+        image
+      )}
+    </li>
   );
 }
 
 /**
- * 03 / Trusted energy companies (Figma 82:237): hairline, centred teal
- * caption, and a row of customer logos greyed by a luminosity blend
- * against the surface background (as in Figma).
+ * Client logos (design-spec §5.3): a static hairline grid — four logos don't
+ * earn a marquee. Logos render as one monochrome white at 56% and lift to full
+ * on hover. The top rule continues the hero's live line (one packet).
  */
 export function LogoStripSectionComponent({ section }: LogoStripSectionProps) {
   const logos = section.logos?.filter((item) => item.logo?.asset) ?? [];
-  if (!section.caption && logos.length === 0) return null;
+  if (logos.length === 0) return null;
 
   return (
-    <section aria-label={section.caption ?? "Customers"} className="bg-[var(--color-surface)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[var(--space-6)] px-[var(--site-gutter)] py-[56px]">
-        <div aria-hidden="true" className="h-px w-full bg-[var(--color-border)]" />
-        {section.caption ? <Eyebrow className="text-center">{section.caption}</Eyebrow> : null}
-        {/* Figma spacing (98px) from xl; below that the gap tightens and logos shrink to fit instead of overflowing. */}
-        {logos.length > 0 ? (
-          <ul className="grid grid-cols-2 items-center justify-items-center gap-x-[24px] gap-y-[32px] lg:flex lg:min-h-[104px] lg:justify-center lg:gap-x-[48px] xl:gap-x-[98px]">
+    <section aria-label={section.caption ?? "Customers"} className="spine relative bg-[var(--night-0)]">
+      <div className="container-x">
+        <div
+          className="logo-row relative grid border-y border-[var(--line-1)] lg:grid-cols-[1.3fr_repeat(var(--n),minmax(0,1fr))]"
+          style={{ ["--n" as string]: logos.length }}
+        >
+          <span aria-hidden="true" className="packet-h" style={{ top: "-1px", ["--packet-dur" as string]: "6s", ["--packet-delay" as string]: "3s" }} />
+          {section.caption ? (
+            <p className="t-micro flex items-center border-b border-[var(--line-1)] py-[20px] text-[var(--text-3)] lg:max-w-[260px] lg:border-b-0 lg:py-0 lg:pr-[24px]">
+              {section.caption}
+            </p>
+          ) : null}
+          <ul className="grid grid-cols-2 md:grid-cols-4 lg:contents">
             {logos.map((item) => (
-              <li key={item._key} className="flex min-w-0 items-center justify-center">
-                <LogoMark item={item} />
-              </li>
+              <LogoCell key={item._key} item={item} />
             ))}
           </ul>
-        ) : null}
+        </div>
       </div>
     </section>
   );

@@ -1,48 +1,108 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import assetFallback from "@/assets/figma-refs/audience/asset-management.jpg";
-import legalFallback from "@/assets/figma-refs/audience/legal-finance.jpg";
-import mnaFallback from "@/assets/figma-refs/audience/mna-development.jpg";
+import roleAssetManagement from "@/assets/photos/role-asset-management.jpg";
+import roleLegalFinance from "@/assets/photos/role-legal-finance.jpg";
+import roleMnaDevelopment from "@/assets/photos/role-mna-development.jpg";
+import { GradedPhoto } from "@/components/ui/graded-photo";
 import { ArrowIcon } from "@/components/ui/icons";
-import { photoUrl } from "@/lib/sanity/image";
+import { SectionLabel } from "@/components/ui/section-label";
 import type { AudienceCard, AudienceSection } from "@/types/sections";
 
-import { AudienceCarousel } from "./audience-carousel";
+import { AudienceTabs } from "./audience-tabs";
 
 interface AudienceSectionProps {
   section: AudienceSection;
+  number?: number;
 }
 
-const FALLBACK_PHOTOS = [assetFallback, mnaFallback, legalFallback];
+/**
+ * Local art-directed photos by card order (design-spec §5.0). CMS card images are
+ * ignored on purpose: the live site shares the CMS and still shows the old assets.
+ */
+const PHOTOS = [
+  { src: roleAssetManagement, exposure: 0.85, position: "50% 30%" },
+  { src: roleMnaDevelopment, exposure: 0.8, position: "40% 40%" },
+  { src: roleLegalFinance, exposure: 0.78, position: "50% 50%" },
+] as const;
 
-/** CP02 / Audience Tile (Figma 37:93): photograph over a copy block. */
-function AudienceTile({ card, index }: { card: AudienceCard; index: number }) {
-  const image = card.image;
-  return (
-    <article className="flex w-full flex-col bg-[var(--color-background)]">
-      <div className="relative h-[240px] w-full">
-        <Image
-          src={image?.asset ? photoUrl(image, 608, 480) : FALLBACK_PHOTOS[index % 3]}
-          alt={image?.asset ? (image.alt ?? "") : ""}
-          fill
-          sizes="304px"
-          className="object-cover"
-        />
+/** Illustrative telemetry per role (design-spec §5.7, code-owned micro-copy). */
+function Telemetry({ index }: { index: number }) {
+  if (index === 0) {
+    return (
+      <div aria-hidden="true" className="aud-tele glass">
+        <p className="aud-tele-label t-micro">Next 30 days</p>
+        <p className="aud-tele-value">
+          <b>23</b> obligations
+        </p>
+        <div className="aud-bars">
+          {[38, 54, 30, 68, 46, 100].map((height, i) => (
+            <i key={i} style={{ height: `${height}%` }} data-now={i === 5 ? "" : undefined} />
+          ))}
+        </div>
       </div>
-      <div className="flex flex-1 flex-col gap-[var(--space-4)] p-[var(--space-6)] lg:max-[1365px]:px-[20px]">
-        {card.title ? (
-          <h3 className="text-card-title whitespace-pre-line text-[var(--color-foreground)]">{card.title}</h3>
-        ) : null}
-        {card.description ? (
-          <p className="text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)]">
-            {card.description}
+    );
+  }
+  if (index === 1) {
+    return (
+      <div aria-hidden="true" className="aud-tele glass">
+        <p className="aud-tele-label t-micro">Data room</p>
+        <p className="aud-tele-value">
+          <b>96</b> / 100 PDFs reviewed
+        </p>
+        <div className="aud-progress">
+          <i style={{ width: "96%" }} />
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden="true" className="aud-tele glass">
+      <p className="aud-tele-label t-micro">Risk matrix</p>
+      <p className="aud-tele-value">
+        <b>3</b> high · <b>7</b> medium
+      </p>
+      <div className="aud-dots">
+        {Array.from({ length: 10 }, (_, i) => (
+          <i key={i} data-level={i < 3 ? "high" : "medium"} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AudienceCardView({ card, index }: { card: AudienceCard; index: number }) {
+  const photo = PHOTOS[index % PHOTOS.length];
+  const indexLabel = String(index + 1).padStart(2, "0");
+
+  return (
+    <article className="aud-card" data-spotlight>
+      <div aria-hidden="true" className="aud-media">
+        <GradedPhoto src={photo.src} exposure={photo.exposure} position={photo.position} sizes="(min-width: 1024px) 34vw, 100vw" className="aud-photo" quality={75}>
+          <div className="photo-layer aud-scrim" />
+        </GradedPhoto>
+        <span className="aud-edge" />
+      </div>
+
+      <div className="aud-top">
+        {card.role ? (
+          <p aria-hidden="true" className="aud-role glass t-micro">
+            {indexLabel} — {card.role}
           </p>
         ) : null}
+        <Telemetry index={index} />
+      </div>
+
+      <div className="aud-body">
+        {card.title ? <h3 className="t-title-l cms-lines aud-title">{card.title}</h3> : null}
+        {card.description ? <p className="t-body aud-desc">{card.description}</p> : null}
         {card.link?.label && card.link?.url ? (
-          <Link href={card.link.url} className="group flex min-h-[24px] items-center justify-between gap-[var(--space-4)] text-[var(--color-accent)]">
-            <span className="text-eyebrow">{card.link.label}</span>
-            <ArrowIcon className="mr-[4px] transition-transform group-hover:translate-x-[4px]" />
+          <Link
+            href={card.link.url}
+            className="link-arrow aud-link"
+            aria-label={card.title ? `${card.link.label}: ${card.title.replace(/\s*\n\s*/g, " ")}` : undefined}
+          >
+            <span>{card.link.label}</span>
+            <ArrowIcon />
           </Link>
         ) : null}
       </div>
@@ -51,27 +111,32 @@ function AudienceTile({ card, index }: { card: AudienceCard; index: number }) {
 }
 
 /**
- * 06 / Audience workflow cards (Figma 82:537): heading, then the role
- * selector beside the card track (interactive part in AudienceCarousel).
+ * §04 Audience (design-spec §5.7): three photo cards, one per role. Each card is
+ * a single stretched link; telemetry chips are always visible (touch parity).
+ * Stacked at 390, tabs at 768–1023 (island), three-up from 1024.
  */
-export function AudienceSectionComponent({ section }: AudienceSectionProps) {
+export function AudienceSectionComponent({ section, number }: AudienceSectionProps) {
   const cards = section.cards ?? [];
 
   return (
-    <section id="solutions" className="bg-[var(--color-surface)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] overflow-hidden px-[var(--site-gutter)] py-[72px] lg:py-[80px]">
-        {section.heading ? (
-          <h2 className="text-display-lg whitespace-pre-line text-[var(--color-foreground)]">{section.heading}</h2>
-        ) : null}
+    <section id="solutions" className="spine relative bg-[var(--night-0)]">
+      <div className="container-x section-y">
+        <div className="grid-12 items-end gap-y-[24px]" data-reveal>
+          <div className="col-span-full lg:col-span-6">
+            <SectionLabel number={number} text={section.selectorLabel} />
+            {section.heading ? <h2 className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]">{section.heading}</h2> : null}
+          </div>
+          <p className="t-lead col-span-full text-[var(--text-2)] lg:col-span-5 lg:col-start-8">One workspace, three ways in.</p>
+        </div>
+
         {cards.length > 0 ? (
-          <AudienceCarousel
-            selectorLabel={section.selectorLabel}
-            roles={cards.map((card) => ({ key: card._key, label: card.role ?? "" }))}
-          >
-            {cards.map((card, index) => (
-              <AudienceTile key={card._key} card={card} index={index} />
-            ))}
-          </AudienceCarousel>
+          <div className="mt-[48px] lg:mt-[64px]">
+            <AudienceTabs label={section.selectorLabel} roles={cards.map((card) => ({ key: card._key, label: card.role ?? "" }))}>
+              {cards.map((card, index) => (
+                <AudienceCardView key={card._key} card={card} index={index} />
+              ))}
+            </AudienceTabs>
+          </div>
         ) : null}
       </div>
     </section>

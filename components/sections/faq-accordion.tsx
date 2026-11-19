@@ -1,8 +1,4 @@
-"use client";
-
-import { useId, useState } from "react";
-
-import { PlusMinusIcon } from "@/components/ui/icons";
+import { PlusIcon } from "@/components/ui/icons";
 import type { FaqItem } from "@/types/sections";
 
 interface FaqAccordionProps {
@@ -10,47 +6,29 @@ interface FaqAccordionProps {
 }
 
 /**
- * CP02 / FAQ Row list (Figma 34:110). One row open at a time, the first
- * open by default (as designed). WAI-ARIA accordion: each question is a
- * button with aria-expanded controlling its answer region.
+ * FAQ list (design-spec §5.11). Native `<details name="faq">`: the shared name
+ * makes it an exclusive accordion with no JavaScript, and the browser handles
+ * keyboard, find-in-page and expanded-by-default for the first question. Pure
+ * markup, so it stays a Server Component; the height animation is CSS-only.
  */
 export function FaqAccordion({ items }: FaqAccordionProps) {
-  const [openKey, setOpenKey] = useState<string | null>(items[0]?._key ?? null);
-  const baseId = useId();
-
   return (
-    <ul className="flex w-full flex-col gap-[var(--space-3)]">
-      {items.map((item) => {
-        const open = openKey === item._key;
-        const buttonId = `${baseId}-${item._key}-q`;
-        const panelId = `${baseId}-${item._key}-a`;
-        return (
-          <li key={item._key} className="border border-[var(--color-border)]">
-            <h3>
-              <button
-                id={buttonId}
-                type="button"
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => setOpenKey(open ? null : item._key)}
-                className="flex w-full cursor-pointer items-center gap-[var(--space-6)] p-[var(--space-6)] text-left text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-              >
-                <span className="flex-1">{item.question}</span>
-                <PlusMinusIcon open={open} className="shrink-0" />
-              </button>
-            </h3>
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={buttonId}
-              hidden={!open}
-              className="-mt-[8px] px-[var(--space-6)] pb-[var(--space-6)] text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]"
-            >
-              {item.answer}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="faq-list" data-reveal>
+      {items.map((item, i) => (
+        <details key={item._key} name="faq" className="faq-item" open={i === 0}>
+          <summary className="faq-summary">
+            <span className="faq-index t-micro">
+              <span aria-hidden="true" className="node faq-dot" />
+              <span>{String(i + 1).padStart(2, "0")}</span>
+            </span>
+            <span className="t-title-m faq-question">{item.question}</span>
+            <span aria-hidden="true" className="faq-toggle">
+              <PlusIcon />
+            </span>
+          </summary>
+          <div className="faq-answer t-body">{item.answer}</div>
+        </details>
+      ))}
+    </div>
   );
 }

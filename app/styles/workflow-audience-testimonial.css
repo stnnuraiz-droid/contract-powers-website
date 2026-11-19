@@ -1,0 +1,1128 @@
+/* Section styles — workflow-audience-testimonial (design-spec §5.6–§5.8). Uses tokens/keyframes from app/globals.css.
+ *
+ * Specificity note: this file is @imported ABOVE globals.css's own rules, so on a tie the global rule wins.
+ * Anything that overlaps a global class (type classes, [data-spotlight] > *, :focus-visible) uses two classes.
+ */
+
+/* ═══════════════════════ §03 Workflow band ═══════════════════════ */
+
+.wf-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+/* Uniform .82 scrim + 160px fades into the page at top and bottom (spec §5.0). */
+.wf-media .wf-scrim {
+  background:
+    linear-gradient(180deg, var(--night-0) 0, transparent 160px, transparent calc(100% - 160px), var(--night-0) 100%),
+    rgb(5 8 14 / 0.82);
+}
+.wf-fig {
+  position: absolute;
+  right: var(--margin);
+  bottom: 40px;
+  margin: 0;
+}
+
+/* ── Video card ── */
+
+.vid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vid-card {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line-3);
+  background: var(--surface-1);
+}
+@media (min-width: 1280px) {
+  .vid-card {
+    aspect-ratio: 506 / 316;
+  }
+}
+.vid-card:has(.vid-hit:focus-visible) {
+  outline: 2px solid var(--spark);
+  outline-offset: 3px;
+}
+.vid-poster {
+  position: absolute;
+  inset: 0;
+}
+/* Poster scrim: uniform .35 + a radial .55 pooling behind the play control. */
+.vid-poster .vid-scrim {
+  background:
+    radial-gradient(60% 60% at 50% 50%, rgb(5 8 14 / 0.55), transparent 100%),
+    rgb(5 8 14 / 0.35);
+}
+.vid-card .vid-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.vid-card button.vid-hit {
+  cursor: pointer;
+}
+.vid-card .vid-hit:focus-visible {
+  outline: none;
+}
+.vid-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+/* 96px conic flow ring, masked to 1px. */
+.vid-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--arc), var(--current), var(--spark), var(--arc));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
+}
+.vid-disc {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--text-1);
+  color: var(--night-0);
+  box-shadow: 0 0 0 8px rgb(238 242 246 / 0.08);
+}
+.vid-disc svg {
+  width: 20px;
+  height: 20px;
+  translate: 1px 0; /* optical centring of the triangle */
+}
+.vid-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--text-2);
+}
+.vid-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 0;
+}
+
+.vid-dialog {
+  margin: auto;
+  width: min(1100px, 92vw);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  overflow: visible;
+}
+.vid-dialog::backdrop {
+  background: rgb(5 8 14 / 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.vid-dialog .vid-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--line-3);
+  background: var(--surface-1);
+  color: var(--text-1);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-std),
+    border-color 160ms var(--ease-std);
+}
+.vid-dialog .vid-close:hover {
+  background: var(--surface-2);
+  border-color: rgb(255 255 255 / 0.28);
+}
+.vid-dialog .vid-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line-3);
+  background: #000;
+}
+body:has(.vid-dialog[open]) {
+  overflow: hidden;
+}
+
+/* ── Steps on one live bus ── */
+
+.wf-flow {
+  position: relative;
+  margin-top: 72px;
+}
+@media (min-width: 768px) {
+  .wf-flow {
+    margin-top: 96px;
+  }
+}
+@media (min-width: 1280px) {
+  .wf-flow {
+    margin-top: 120px;
+  }
+}
+
+/* Bus: vertical (x 0) below 1024, horizontal from 1024. Query container so the packet can travel its full length. */
+.wf-bus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-2);
+  container-type: size;
+}
+.wf-bus::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--flow-v);
+  box-shadow: 0 0 8px rgb(46 230 197 / 0.35);
+  transform-origin: top;
+}
+.wf-bus .packet-h {
+  display: none;
+  --packet-travel: 100cqw;
+}
+.wf-bus .packet-v {
+  --packet-travel: 100cqh;
+}
+.wf-bus .wf-chevron {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .wf-bus {
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .wf-bus::after {
+    background: var(--flow);
+    transform-origin: left;
+  }
+  .wf-bus .packet-h {
+    display: block;
+  }
+  .wf-bus .packet-v {
+    display: none;
+  }
+  .wf-bus .wf-chevron {
+    display: block;
+    position: absolute;
+    right: -2px;
+    top: -5px;
+    color: var(--current);
+    opacity: 0.7;
+  }
+}
+
+.wf-steps {
+  position: relative;
+  display: grid;
+  gap: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wf-step {
+  position: relative;
+  padding-left: 32px;
+}
+.wf-steps .wf-node {
+  position: absolute;
+  left: -3.5px;
+  top: 3.5px;
+  z-index: 2;
+}
+.wf-step .wf-step-label {
+  margin: 0;
+  color: var(--current);
+}
+.wf-step .wf-step-desc {
+  margin: 12px 0 0;
+  max-width: 340px;
+  color: var(--text-1);
+  text-wrap: balance;
+}
+@media (min-width: 1024px) {
+  .wf-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .wf-step {
+    padding: 32px 0 0;
+  }
+  .wf-steps .wf-node {
+    left: 0;
+    top: -3.5px;
+  }
+  .wf-step .wf-step-desc {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+/* ── Glass vignettes (fictional product UI, illustrative only) ── */
+
+.wf-vig {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  height: 148px;
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-2);
+}
+@media (min-width: 1024px) {
+  .wf-vig {
+    max-width: 400px;
+  }
+}
+
+/* 01 — files */
+.wf-files {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wf-file {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 30px;
+  border-top: 1px solid var(--line-1);
+}
+.wf-file:first-child {
+  border-top: 0;
+}
+.wf-file > svg {
+  color: var(--text-2);
+}
+.wf-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-1);
+}
+.wf-file-pp {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.wf-file-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 68px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.wf-file-state svg {
+  width: 12px;
+  height: 12px;
+}
+.wf-file-state.wf-ok {
+  color: var(--ok);
+}
+.wf-file-active {
+  align-content: center;
+  row-gap: 6px;
+  min-height: 40px;
+}
+.wf-progress {
+  grid-column: 1 / -1;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line-3);
+  overflow: hidden;
+}
+.wf-progress > span {
+  display: block;
+  width: 72%;
+  height: 100%;
+  background: var(--current);
+}
+@container (max-width: 320px) {
+  .wf-file {
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+  }
+  .wf-file-pp {
+    display: none;
+  }
+}
+
+/* 02 — ask */
+.wf-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid var(--line-3);
+  color: var(--text-1);
+}
+.wf-field svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--current);
+}
+.wf-field span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wf-answer {
+  margin: 0;
+  color: var(--text-1);
+}
+.wf-cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.wf-cite {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid rgb(46 230 197 / 0.3);
+  background: rgb(46 230 197 / 0.12);
+  color: var(--current);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* 03 — act */
+.wf-ob {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wf-ob-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-1);
+}
+.wf-ob-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.wf-ob-owner {
+  color: var(--text-2);
+  margin-right: auto;
+}
+.wf-avatar {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line-3);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 9px;
+  line-height: 1;
+}
+.wf-reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+  color: var(--text-1);
+}
+.wf-reminder svg {
+  width: 14px;
+  height: 14px;
+  color: var(--current);
+}
+.wf-toggle {
+  position: relative;
+  margin-left: auto;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--current);
+}
+.wf-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--on-current);
+}
+
+/* ═══════════════════════ §04 Audience ═══════════════════════ */
+
+.aud-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  .aud-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+}
+
+/* Tabs (768–1023, island) */
+.aud-tablist {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  height: 40px;
+  margin-bottom: 16px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-1);
+}
+.aud-tablist .aud-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease-std),
+    background-color 160ms var(--ease-std);
+}
+.aud-tablist .aud-tab:hover {
+  color: var(--text-1);
+}
+.aud-tablist .aud-tab:focus-visible {
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.aud-tablist .aud-tab[data-selected="true"] {
+  background: var(--surface-3);
+  color: var(--text-1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.aud-tablist .aud-tab .aud-tab-node {
+  display: none;
+}
+.aud-tablist .aud-tab[data-selected="true"] .aud-tab-node {
+  display: inline-block;
+}
+
+/* Card — the whole card is one link (stretched ::after on the CTA). */
+.aud-card {
+  --aud-h: 440px;
+  position: relative;
+  container-type: inline-size;
+  container-name: aud;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: var(--aud-h);
+  border-radius: 16px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-1);
+}
+@media (min-width: 1024px) {
+  .aud-card {
+    --aud-h: 480px;
+  }
+}
+@media (min-width: 1280px) {
+  .aud-card {
+    --aud-h: 520px;
+  }
+}
+@media (min-width: 1440px) {
+  .aud-card {
+    --aud-h: 560px;
+  }
+}
+/* Spotlight layers sit above the photo, below the text. */
+.aud-card[data-spotlight]::before,
+.aud-card[data-spotlight]::after {
+  z-index: 2;
+}
+.aud-card:has(.aud-link:focus-visible) {
+  outline: 2px solid var(--spark);
+  outline-offset: 3px;
+}
+
+.aud-card > .aud-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.aud-media .aud-photo {
+  transform-origin: 50% 50%;
+}
+.aud-media .aud-scrim {
+  background: linear-gradient(180deg, rgb(5 8 14 / 0.15) 0%, rgb(5 8 14 / 0.35) 40%, rgb(5 8 14 / 0.92) 72%, var(--night-0) 100%);
+}
+/* 1px flow edge: draws left→right on hover / focus. */
+.aud-media .aud-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 4;
+  height: 1px;
+  background: var(--flow);
+  transform-origin: left;
+  scale: 0 1;
+}
+.aud-card:focus-within .aud-edge {
+  scale: 1 1;
+}
+@media (hover: hover) {
+  .aud-card:hover .aud-edge {
+    scale: 1 1;
+  }
+}
+
+/* Top row: role chip + telemetry. Side by side only when the card is wide enough. */
+.aud-card > .aud-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+@container aud (min-width: 392px) {
+  .aud-card > .aud-top {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .aud-top .aud-tele {
+    margin-left: auto;
+  }
+}
+.aud-top .aud-role {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+.aud-top .aud-tele {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 176px;
+  padding: 12px;
+  border-radius: 8px;
+}
+.aud-tele .aud-tele-label {
+  margin: 0;
+  color: var(--text-2);
+}
+.aud-tele .aud-tele-value {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.aud-tele .aud-tele-value b {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+.aud-tele .aud-bars,
+.aud-tele .aud-progress,
+.aud-tele .aud-dots {
+  height: 16px;
+  margin-top: 6px;
+}
+.aud-tele .aud-bars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+}
+.aud-tele .aud-bars i {
+  display: block;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.22);
+}
+.aud-tele .aud-bars i[data-now] {
+  background: var(--current);
+}
+.aud-tele .aud-progress {
+  position: relative;
+}
+.aud-tele .aud-progress::before,
+.aud-tele .aud-progress i {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 4px;
+  translate: 0 -50%;
+  border-radius: 2px;
+}
+.aud-tele .aud-progress::before {
+  right: 0;
+  background: var(--line-3);
+}
+.aud-tele .aud-progress i {
+  background: var(--current);
+}
+.aud-tele .aud-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.aud-tele .aud-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.aud-tele .aud-dots i[data-level="high"] {
+  background: var(--high);
+}
+.aud-tele .aud-dots i[data-level="medium"] {
+  background: var(--medium);
+}
+
+/* Bottom block (in flow, so the card stays a flex column; children lift above the spotlight). */
+.aud-card > .aud-body {
+  position: static;
+  z-index: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+}
+@media (min-width: 1280px) {
+  .aud-card > .aud-body {
+    padding: 28px;
+  }
+}
+.aud-body > :not(.aud-link) {
+  position: relative;
+  z-index: 3;
+}
+.aud-body .aud-title {
+  margin: 0;
+  color: var(--text-1);
+}
+.aud-body .aud-desc {
+  margin: 12px 0 0;
+  max-width: 44ch;
+  color: var(--text-2);
+}
+.aud-body .aud-link {
+  margin-top: 20px;
+}
+.aud-body .aud-link > span {
+  position: relative;
+  z-index: 3;
+}
+.aud-body .aud-link:focus-visible {
+  outline: none;
+}
+.aud-body .aud-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 16px;
+}
+
+/* ═══════════════════════ §05 Testimonial ═══════════════════════ */
+
+.tst {
+  --aviation: #ff5a4e; /* the only red on the page: aviation lights (spec §5.8) */
+  display: flex;
+  flex-direction: column;
+  min-height: 760px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tst {
+    min-height: 700px;
+  }
+}
+@media (min-width: 1440px) {
+  .tst {
+    min-height: 800px;
+  }
+}
+.tst-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+/* Photo + traced SVG share this wrapper: left −36% / width 136% crops the vent object out of frame. */
+.tst-crop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -36%;
+  width: 136%;
+}
+.tst-crop .tst-energy {
+  background: radial-gradient(40% 24% at 62% 46%, rgb(46 230 197 / 0.14), transparent 70%);
+  mix-blend-mode: screen;
+}
+.tst-crop .tst-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+/* Placement scrim sits above the traced line but below the spine (z 4) and the content. */
+.tst-media .tst-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(5 8 14 / 0.7), transparent 60%),
+    linear-gradient(180deg, var(--night-0) 0%, rgb(5 8 14 / 0.55) 22%, rgb(5 8 14 / 0.2) 45%, rgb(5 8 14 / 0.75) 62%, var(--night-0) 100%);
+}
+
+.tst-svg .tst-cable-core {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.45;
+}
+.tst-svg .tst-cable-glow {
+  stroke-width: 6;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.1;
+}
+.tst-svg .tst-packet {
+  stroke: var(--current-hi);
+  stroke-width: 2.4;
+  stroke-dasharray: 26 1000;
+  stroke-dashoffset: 26;
+  opacity: 0;
+}
+.tst-svg .tst-lights {
+  opacity: 0.6; /* static, un-blinked state */
+}
+.tst-svg .tst-light {
+  stroke: var(--aviation);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.tst-svg .tst-light-halo {
+  stroke: var(--aviation);
+  stroke-width: 9;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.22;
+}
+
+.tst-inner {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 56px;
+  padding-block: var(--band-y);
+}
+@media (min-width: 1024px) {
+  .tst-top {
+    max-width: 50%;
+  }
+  .tst-quote {
+    max-width: 75%;
+  }
+}
+.tst-quote {
+  margin: 0;
+}
+.tst-quote .tst-mark {
+  display: block;
+  width: 32px;
+  height: 24px;
+  color: var(--current);
+}
+.tst-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 40px;
+}
+.tst-person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tst-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px rgb(46 230 197 / 0.4);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+}
+.tst-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+.tst-who .tst-name {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-1);
+}
+.tst-who .tst-role {
+  color: var(--text-2);
+  white-space: pre-line; /* CMS role breaks are honoured at every width */
+}
+.tst-author .tst-divider {
+  flex: none;
+  width: 1px;
+  height: 32px;
+  background: var(--line-3);
+}
+.tst-author .tst-logo {
+  flex: none;
+  width: auto;
+  height: 36px;
+  filter: brightness(0) invert(1);
+  opacity: 0.72;
+}
+@media (max-width: 639px) {
+  .tst-author .tst-person {
+    flex-basis: 100%;
+  }
+  .tst-author .tst-divider {
+    display: none;
+  }
+}
+.tst-inner .tst-fig {
+  position: absolute;
+  right: var(--margin);
+  bottom: 24px;
+  margin: 0;
+}
+
+/* ═══════════════════════ Motion (all inside no-preference) ═══════════════════════ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Play ring + control */
+  .vid-ring {
+    animation: spin 8s linear infinite;
+  }
+  .vid-disc {
+    transition: scale 200ms var(--ease-out);
+  }
+  .vid-card:hover .vid-disc {
+    scale: 1.05;
+  }
+  .vid-dialog[open] {
+    animation: fade-in 240ms var(--ease-out) both;
+  }
+  .vid-dialog[open]::backdrop {
+    animation: fade-in 240ms var(--ease-out) both;
+  }
+
+  /* Workflow: the nodes light in sequence, synced to the 4.8s packet (0 / 33 / 66% of the cycle). */
+  .wf-node-0::after {
+    animation: wf-lit-0 4.8s linear infinite;
+  }
+  .wf-node-1::after {
+    animation: wf-lit-1 4.8s linear infinite;
+  }
+  .wf-node-2::after {
+    animation: wf-lit-2 4.8s linear infinite;
+  }
+
+  /* Audience hover: photo scale + flow edge */
+  .aud-media .aud-photo {
+    transition: scale 700ms var(--ease-out);
+  }
+  .aud-media .aud-edge {
+    transition: scale 480ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .aud-card:hover .aud-photo {
+      scale: 1.04;
+    }
+  }
+
+  /* Testimonial: aviation lights blink in sync; one packet along the export cable every 6s. */
+  .tst-svg .tst-lights {
+    animation: tst-blink 2s linear infinite;
+  }
+  .tst-svg .tst-packet {
+    opacity: 1;
+    animation: tst-packet 6s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .wf-bus::after {
+      animation: energize-y linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    @media (min-width: 1024px) {
+      .wf-bus::after {
+        animation-name: energize-x;
+      }
+    }
+  }
+}
+
+@keyframes wf-lit-0 {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes wf-lit-1 {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  37%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes wf-lit-2 {
+  0%,
+  65% {
+    opacity: 0;
+  }
+  70%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tst-blink {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  26%,
+  100% {
+    opacity: 0.12;
+  }
+}
+@keyframes tst-packet {
+  from {
+    stroke-dashoffset: 26;
+  }
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+/* Lead fix: give the card its own stacking context so the z:-1 photo layer paints above the card background. */
+.aud-list .aud-card,
+.aud-card {
+  isolation: isolate;
+}

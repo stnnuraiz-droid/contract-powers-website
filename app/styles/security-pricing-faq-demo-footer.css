@@ -1,0 +1,1343 @@
+/*
+ * Section styles — security · pricing · faq · demo · footer (design-spec §5.9–§5.13).
+ * Uses tokens, type classes and keyframes from app/globals.css.
+ *
+ * NOTE: this file is @import-ed at the top of globals.css, so its rules sit
+ * BEFORE the globals' own rules in the cascade. Every selector here is therefore
+ * prefixed with its section class (.sec / .price / .faq / .demo / .foot) to win
+ * on specificity instead of relying on source order.
+ *
+ * Motion: transform-family properties, opacity and short-path stroke-dashoffset
+ * only, always inside prefers-reduced-motion: no-preference. Without it (or
+ * without scroll timelines) everything is drawn fully energized and static.
+ */
+
+/* ═════════════════════ §06 Security + Integrations ═════════════════════ */
+
+.sec {
+  background: var(--night-0);
+}
+
+.sec .sec-top {
+  row-gap: 56px;
+}
+
+/* Pitch: stacked on phones, two columns 1024–1279, one column beside the cards ≥1280. */
+.sec .sec-intro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.sec .sec-h2 {
+  margin-top: 24px;
+}
+.sec .sec-intro-body {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+.sec .sec-intro-body p {
+  max-width: 440px;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sec .sec-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+  .sec .sec-intro > .section-label {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1280px) {
+  .sec .sec-intro {
+    grid-column: 1 / span 6; /* heading may use the full six columns; the lead stays 440 wide */
+  }
+  .sec .sec-assure {
+    grid-column: 7 / -1;
+  }
+}
+
+/* Assurance cards: 2×2 */
+.sec .sec-assure {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .sec .sec-assure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+}
+@media (min-width: 1280px) {
+  .sec .sec-assure {
+    grid-column: 7 / -1;
+  }
+}
+.sec .sec-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 168px;
+  padding: 24px;
+}
+@media (min-width: 1280px) {
+  .sec .sec-card {
+    min-height: 184px;
+  }
+}
+.sec .sec-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sec .sec-card-title {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+/* Integrations */
+.sec .sec-integrations {
+  margin-top: 72px;
+}
+@media (min-width: 768px) {
+  .sec .sec-integrations {
+    margin-top: 96px;
+  }
+}
+@media (min-width: 1280px) {
+  .sec .sec-integrations {
+    margin-top: 128px;
+  }
+}
+.sec .sec-int-label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--text-2);
+  text-align: center;
+}
+.sec .sec-int-label::before,
+.sec .sec-int-label::after {
+  content: "";
+  flex: 1 1 0;
+  min-width: 16px;
+  height: 1px;
+  background: var(--line-1);
+}
+.sec .sec-int-label > span {
+  text-wrap: balance;
+}
+
+.sec .sec-hub {
+  margin-top: 40px;
+  display: grid;
+  justify-items: center;
+}
+
+/* Hub card (all widths) */
+.sec .sec-hub-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 88px;
+  border-radius: 12px;
+}
+.sec .sec-hub-logo {
+  width: 131px;
+  height: 48px;
+  max-width: 76%;
+  object-fit: contain;
+}
+.sec .sec-hub-node {
+  display: none;
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+}
+.sec .sec-hub-node-l {
+  left: -4.5px;
+}
+.sec .sec-hub-node-r {
+  right: -4.5px;
+}
+
+/* Below 1024: hub on top, a stem into a horizontal bus, then the tiles hang from it. */
+.sec .sec-hub-lines {
+  display: none;
+}
+.sec .sec-hub-stem {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: var(--line-2);
+}
+.sec .sec-tiles {
+  width: 100%;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--line-2);
+}
+.sec .sec-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  box-shadow: var(--e1-shadow);
+}
+.sec .sec-tile .t-ui {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-1);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sec .sec-tile-logo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+@media (min-width: 768px) {
+  .sec .sec-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 16px;
+  }
+  .sec .sec-tile {
+    height: 64px;
+  }
+  /* 1px drop from the bus to each tile */
+  .sec .sec-tile::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -17px;
+    width: 1px;
+    height: 16px;
+    background: var(--line-2);
+  }
+}
+
+/* ≥1024: the two-sided hub. One 1248×264 design space, everything in percentages. */
+@media (min-width: 1024px) {
+  .sec .sec-hub:not(.sec-hub-plain) {
+    position: relative;
+    display: block;
+    aspect-ratio: 1248 / 264;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-hub-lines {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-hub-card {
+    position: absolute;
+    left: 41.186%;
+    top: 33.333%;
+    width: 17.628%;
+    height: 33.333%;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-hub-node {
+    display: block;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-hub-stem {
+    display: none;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-tiles {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    border: 0;
+    pointer-events: none;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-tile {
+    position: absolute;
+    top: var(--top);
+    width: 16.026%;
+    height: 24.242%;
+    padding: 0 12px;
+    pointer-events: auto;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-tile::before {
+    display: none;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-tile[data-side="l"] {
+    left: 0;
+  }
+  .sec .sec-hub:not(.sec-hub-plain) .sec-tile[data-side="r"] {
+    right: 0;
+  }
+  .sec .sec-hub-plain .sec-tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .sec .sec-hub:not(.sec-hub-plain) .sec-tile {
+    padding: 0 16px;
+  }
+}
+
+/* Connectors */
+.sec .sec-hub-wire {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.sec .sec-hub-end {
+  fill: var(--night-0);
+  stroke: var(--line-3);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.sec .sec-hub-packet {
+  fill: none;
+  stroke: var(--current-hi);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 100;
+  stroke-dashoffset: 7;
+  opacity: 0;
+}
+@keyframes sec-hub-flow {
+  from {
+    stroke-dashoffset: 7;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sec .sec-hub-packet {
+    opacity: 0.9;
+    animation: sec-hub-flow 3.2s linear infinite;
+    animation-delay: calc(var(--i, 0) * 0.4s);
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Cards rise in a 60ms-ish stagger along the shared scroll range. */
+    .sec .sec-assure > li[data-reveal] {
+      animation-range: entry calc(10% + var(--i, 0) * 5%) entry calc(60% + var(--i, 0) * 5%);
+    }
+  }
+}
+
+/* ═════════════════════════════ §07 Pricing ═════════════════════════════ */
+
+.price {
+  background: var(--night-1);
+}
+.price .price-head {
+  row-gap: 24px;
+  align-items: end;
+}
+.price .price-head-left {
+  grid-column: 1 / -1;
+}
+.price .price-intro {
+  grid-column: 1 / -1;
+  max-width: 440px;
+}
+@media (min-width: 1024px) {
+  .price .price-head-left {
+    grid-column: 1 / span 6;
+  }
+  .price .price-intro {
+    grid-column: 8 / span 5;
+    max-width: none;
+    align-self: end;
+  }
+}
+
+/* Plans: stacked cards below 1024 … */
+.price .price-grid {
+  --pad: 24px;
+  display: grid;
+  gap: 16px;
+  margin-top: 48px;
+}
+@media (min-width: 768px) {
+  .price .price-grid {
+    --pad: 32px;
+  }
+}
+.price .price-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+}
+.price .price-cell.is-hl {
+  background: var(--surface-2);
+  border-color: rgb(46 230 197 / 0.28);
+  box-shadow: var(--e2-shadow), 0 -24px 64px -32px rgb(46 230 197 / 0.45);
+}
+/* Energized top edge: the flow gradient, inset from the corner radius. */
+.price .price-cell.is-hl::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: var(--flow);
+  pointer-events: none;
+}
+
+/* … one joined container with a raised highlighted cell from 1024. */
+@media (min-width: 1024px) {
+  .price .price-grid {
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: 0;
+    margin-top: 64px;
+    background: var(--surface-1);
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+  }
+  .price .price-cell {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .price .price-cell + .price-cell:not(.is-hl) {
+    border-left: 1px solid var(--line-2);
+  }
+  .price .price-cell.is-hl + .price-cell {
+    border-left: 0;
+  }
+  /* Raised overlay: 16px over and under the container; padding adds the overhang back so rows stay level. */
+  .price .price-cell.is-hl {
+    z-index: 2;
+    margin-block: -16px;
+    padding-block: calc(var(--pad) + 16px);
+    background: var(--surface-2);
+    border: 1px solid rgb(46 230 197 / 0.28);
+    border-radius: 16px;
+  }
+  .price .price-cell.is-hl.is-first {
+    margin-left: -1px;
+  }
+  .price .price-cell.is-hl.is-last {
+    margin-right: -1px;
+  }
+}
+@media (min-width: 1280px) {
+  .price .price-grid {
+    --pad: 32px;
+  }
+}
+@media (min-width: 1440px) {
+  .price .price-grid {
+    --pad: 40px;
+  }
+}
+
+/* Cell rows: name · price · capacity · limits · rule · features · CTA (pinned). */
+.price .price-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+}
+.price .price-name {
+  font-size: 22px;
+  line-height: 28px;
+}
+.price .price-amount {
+  margin-top: 28px;
+}
+.price .price-period {
+  margin-top: 6px;
+}
+.price .price-capacity {
+  margin-top: 28px;
+}
+.price .price-meter {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  margin-top: 8px;
+  container-type: inline-size;
+}
+.price .price-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 6px;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.08);
+}
+.price .price-seg.is-lit {
+  background: var(--current);
+}
+/* Lit segments share ONE flow gradient spanning the whole meter. */
+@supports (width: 1cqw) {
+  .price .price-seg.is-lit {
+    background: var(--flow) calc(var(--i, 0) * -1 * ((100cqw - 27px) / 10 + 3px)) 0 / 100cqw 100% no-repeat;
+  }
+}
+.price .price-limits {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-1);
+}
+.price .price-limits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.price .price-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--current);
+}
+.price .price-rule {
+  height: 1px;
+  margin: 28px 0 0;
+  border: 0;
+  background: var(--line-2);
+}
+.price .price-features {
+  display: grid;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-2);
+}
+.price .price-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.price .price-check {
+  flex: none;
+  margin-top: 4px;
+  color: var(--current);
+}
+.price .price-cta {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+/* Footnote */
+.price .price-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  text-align: center;
+}
+.price .price-foot li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.price .price-foot-node {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--current);
+}
+@media (max-width: 639px) {
+  .price .price-foot {
+    flex-direction: column;
+    align-items: center;
+  }
+  .price .price-foot-node {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Meter segments light one after another. */
+    .price .price-seg.is-lit {
+      animation: light-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 4%) entry calc(36% + var(--i, 0) * 4%);
+    }
+  }
+}
+
+/* ═══════════════════════════════ §08 FAQ ═══════════════════════════════ */
+
+.faq {
+  background: var(--night-0);
+}
+.faq .faq-grid {
+  row-gap: 48px;
+}
+.faq .faq-aside {
+  grid-column: 1 / -1;
+}
+.faq .faq-list {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line-2);
+}
+@media (min-width: 1024px) {
+  .faq .faq-aside {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: 128px;
+    align-self: start;
+  }
+  .faq .faq-list {
+    grid-column: 6 / -1;
+  }
+}
+
+.faq .faq-item {
+  border-bottom: 1px solid var(--line-2);
+}
+.faq .faq-summary {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 32px;
+  align-items: center;
+  min-height: 80px;
+  padding: 24px 0;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-std);
+}
+.faq .faq-summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faq-summary::marker {
+  content: "";
+}
+.faq .faq-summary:hover {
+  background: rgb(255 255 255 / 0.015);
+}
+.faq .faq-summary:focus-visible {
+  border-radius: 8px;
+}
+@media (min-width: 768px) {
+  .faq .faq-summary {
+    grid-template-columns: 48px minmax(0, 1fr) 32px;
+  }
+}
+
+.faq .faq-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-3);
+  transition: color 200ms var(--ease-std);
+}
+.faq .faq-dot {
+  width: 7px;
+  height: 7px;
+}
+.faq .faq-item .faq-dot::after {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-std);
+}
+.faq .faq-item[open] .faq-index {
+  color: var(--current);
+}
+.faq .faq-item[open] .faq-dot::after {
+  opacity: 1;
+}
+
+.faq .faq-question {
+  padding-right: 16px;
+  color: var(--text-1);
+  text-wrap: pretty;
+}
+.faq .faq-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  color: var(--text-1);
+  transition: border-color 160ms var(--ease-std);
+}
+.faq .faq-summary:hover .faq-toggle {
+  border-color: var(--line-3);
+}
+.faq .faq-toggle svg {
+  transition: rotate 200ms var(--ease-std);
+}
+.faq .faq-item[open] .faq-toggle svg {
+  rotate: 45deg;
+}
+
+.faq .faq-answer {
+  box-sizing: content-box;
+  max-width: 600px;
+  padding: 0 40px 24px 36px;
+  color: var(--text-2);
+}
+@media (min-width: 768px) {
+  .faq .faq-answer {
+    padding: 0 32px 28px 48px;
+  }
+}
+
+/* Height + fade on open/close; unsupported or reduced motion: opens instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    .faq .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .faq .faq-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 320ms var(--ease-std),
+        opacity 320ms var(--ease-std),
+        content-visibility 320ms allow-discrete;
+    }
+    .faq .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+/* ══════════════════════════════ §09 Demo ══════════════════════════════ */
+
+.demo {
+  background: var(--night-0);
+}
+.demo .demo-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 32px;
+  overflow: hidden;
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+}
+@media (min-width: 1024px) {
+  .demo .demo-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 680px;
+  }
+}
+
+/* Left: graded photograph + pitch */
+.demo .demo-visual {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+}
+@media (min-width: 768px) {
+  .demo .demo-visual {
+    min-height: 360px;
+  }
+}
+@media (min-width: 1024px) {
+  .demo .demo-visual {
+    min-height: 0;
+  }
+}
+.demo .demo-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(5 8 14 / 0.94) 0%, rgb(5 8 14 / 0.8) 45%, rgb(5 8 14 / 0.25) 80%);
+}
+.demo .demo-fig {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.demo .demo-fig .fig-caption {
+  color: var(--text-2);
+}
+@media (min-width: 768px) {
+  .demo .demo-fig {
+    top: 24px;
+    left: 24px;
+  }
+}
+@media (min-width: 1280px) {
+  .demo .demo-fig {
+    top: 32px;
+    left: 32px;
+  }
+}
+.demo .demo-copy {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+}
+@media (min-width: 768px) {
+  .demo .demo-copy {
+    padding: 40px;
+  }
+}
+@media (min-width: 1280px) {
+  .demo .demo-copy {
+    padding: 48px;
+  }
+}
+/* Display L steps down inside the half-width panel (spec 5.12: 52/56 at 1440, 44 at 1024). */
+.demo .demo-h2 {
+  font-size: 34px;
+  line-height: 38px;
+}
+.demo .demo-intro {
+  max-width: 440px;
+  margin-top: 16px;
+}
+@media (min-width: 768px) {
+  .demo .demo-h2 {
+    font-size: 44px;
+    line-height: 48px;
+  }
+  .demo .demo-intro {
+    margin-top: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .demo .demo-h2 {
+    font-size: 40px;
+    line-height: 44px;
+  }
+}
+@media (min-width: 1280px) {
+  .demo .demo-h2 {
+    font-size: 48px;
+    line-height: 52px;
+  }
+}
+@media (min-width: 1440px) {
+  .demo .demo-h2 {
+    font-size: 52px;
+    line-height: 56px;
+  }
+}
+
+/* Right: the form */
+.demo .demo-formcol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  background: var(--surface-1);
+}
+@media (min-width: 768px) {
+  .demo .demo-formcol {
+    padding: 40px;
+  }
+}
+@media (min-width: 1280px) {
+  .demo .demo-formcol {
+    padding: 56px;
+  }
+}
+
+/* Form + success share one grid cell so the swap never shifts the layout. */
+.demo .demo-stage {
+  display: grid;
+  margin-top: 24px;
+}
+.demo .demo-form,
+.demo .demo-success {
+  grid-area: 1 / 1;
+}
+.demo .demo-form {
+  display: flex;
+  flex-direction: column;
+}
+.demo .demo-form.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+.demo .demo-field + .demo-field {
+  margin-top: 20px;
+}
+.demo .demo-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-2);
+}
+.demo .demo-input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--text-1);
+  background: var(--input);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  transition:
+    border-color 160ms var(--ease-std),
+    box-shadow 160ms var(--ease-std);
+}
+.demo .demo-input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+.demo .demo-input:hover {
+  border-color: #7a8696;
+}
+.demo .demo-input:focus-visible {
+  border-color: var(--current);
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px rgb(46 230 197 / 0.18);
+}
+.demo .demo-input[aria-invalid="true"] {
+  border-color: var(--critical);
+}
+.demo .demo-input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px rgb(255 122 107 / 0.18);
+}
+.demo .demo-input:disabled {
+  opacity: 0.5;
+}
+/* Keep the dark fill when the browser autofills. */
+.demo .demo-input:-webkit-autofill,
+.demo .demo-input:-webkit-autofill:hover,
+.demo .demo-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-1);
+  caret-color: var(--text-1);
+  box-shadow: 0 0 0 100px var(--input) inset;
+  transition: background-color 9999s ease-out;
+}
+.demo .demo-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--critical);
+}
+.demo .demo-error svg,
+.demo .demo-status svg {
+  flex: none;
+  margin-top: 2px;
+}
+.demo .demo-submit {
+  width: 100%;
+  margin-top: 32px;
+}
+.demo .demo-spinner {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+}
+.demo .demo-note {
+  margin: 16px 0 0;
+}
+.demo .demo-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--critical);
+}
+.demo .demo-status:empty {
+  margin: 0;
+}
+
+/* Success */
+.demo .demo-success {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.demo .demo-success-mark {
+  margin-bottom: 8px;
+}
+.demo .demo-success-ring {
+  fill: rgb(46 230 197 / 0.08);
+  stroke: var(--current);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  rotate: -90deg;
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+.demo .demo-success-check {
+  stroke: var(--current-hi);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+@keyframes demo-fade-out {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes demo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo .demo-spinner {
+    animation: spin 700ms linear infinite;
+  }
+  .demo .demo-form.is-done {
+    animation: demo-fade-out 200ms var(--ease-std) both;
+  }
+  .demo .demo-success {
+    animation: fade-in 200ms var(--ease-std) 200ms both;
+  }
+  .demo .demo-success-ring {
+    animation: demo-draw 600ms var(--ease-out) 200ms both;
+  }
+  .demo .demo-success-check {
+    animation: demo-draw 320ms var(--ease-out) 640ms both;
+  }
+}
+
+/* ══════════════════════════════ Footer ══════════════════════════════ */
+
+.foot {
+  --spine-x: calc(max(0px, (100% - var(--content-max) - 2 * var(--margin)) / 2) + var(--margin) / 2 - 0.5px);
+  position: relative;
+  padding-top: 72px;
+  background: var(--night-0);
+  border-top: 1px solid var(--line-1);
+}
+@media (min-width: 1024px) {
+  .foot {
+    padding-top: 96px;
+  }
+}
+
+/* The spine ends here: a stem and the ground symbol at the spine's x. */
+.foot .foot-ground {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .foot .foot-ground {
+    position: absolute;
+    top: 0;
+    left: calc(var(--spine-x) - 7.5px);
+    display: grid;
+    justify-items: center;
+    width: 16px;
+    gap: 0;
+    pointer-events: none;
+  }
+  .foot .foot-ground-stem {
+    display: block;
+    width: 1px;
+    height: 28px;
+    background: var(--line-2);
+  }
+  .foot .foot-ground .ground {
+    margin-top: 0;
+  }
+}
+
+.foot .foot-grid {
+  row-gap: 48px;
+}
+.foot .foot-brand {
+  grid-column: 1 / -1;
+}
+.foot .foot-logo {
+  display: inline-block;
+  border-radius: 4px;
+}
+.foot .foot-desc {
+  max-width: 300px;
+  margin: 24px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.foot .foot-cta {
+  width: 100%;
+  margin-top: 32px;
+}
+@media (min-width: 768px) {
+  .foot .foot-cta {
+    width: auto;
+  }
+}
+
+.foot .foot-cols {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--gutter);
+}
+@media (min-width: 768px) {
+  .foot .foot-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .foot .foot-brand {
+    grid-column: 1 / span 4;
+  }
+  .foot .foot-cols {
+    grid-column: 6 / -1;
+  }
+}
+@media (min-width: 1280px) {
+  .foot .foot-cols {
+    grid-column: 7 / -1;
+  }
+}
+.foot .foot-col ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot .foot-col-title {
+  margin: 0 0 20px;
+  color: var(--text-3);
+}
+.foot .foot-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-2);
+  transition: color 160ms var(--ease-std);
+}
+.foot .foot-link:hover {
+  color: var(--text-1);
+}
+/* 5px node slides in from the left on hover / keyboard focus. */
+.foot .foot-link::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--current);
+  translate: -6px -50%;
+  opacity: 0;
+  transition:
+    translate 160ms var(--ease-out),
+    opacity 160ms var(--ease-std);
+  pointer-events: none;
+}
+.foot .foot-link:hover::before,
+.foot .foot-link:focus-visible::before {
+  translate: 0 -50%;
+  opacity: 1;
+}
+
+/* Towers band — graded, masked fade from the top, legal bar overlaid on its lower edge. */
+.foot .foot-band {
+  --band-h: 200px;
+  position: relative;
+  height: var(--band-h);
+  margin-top: 64px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+@media (min-width: 768px) {
+  .foot .foot-band {
+    --band-h: 280px;
+    margin-top: 80px;
+  }
+}
+@media (min-width: 1024px) {
+  .foot .foot-band {
+    margin-top: 96px;
+  }
+}
+.foot .foot-media {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%);
+  mask-image: linear-gradient(180deg, transparent, #000 60%);
+}
+/* The plate keeps the photo's 3:2 shape and sits like object-position: 50% 70%,
+   so the catenary SVG inside stays registered to the real tower arms. */
+.foot .foot-plate {
+  position: absolute;
+  left: 0;
+  top: -30%;
+  width: 100%;
+  aspect-ratio: 2560 / 1707;
+}
+@supports (width: 1cqw) {
+  .foot .foot-plate {
+    top: calc((var(--band-h) - 100cqw * 0.66683) * 0.7);
+  }
+}
+.foot .foot-plate > .photo {
+  opacity: 0.55;
+}
+.foot .foot-span {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.foot .foot-span-line {
+  fill: none;
+  stroke: var(--current);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.foot .foot-span-packet {
+  fill: none;
+  stroke: var(--current-hi);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 60 1400;
+  stroke-dashoffset: 60;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+@keyframes foot-span-flow {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .foot .foot-span-packet {
+    opacity: 1;
+    animation: foot-span-flow 6s linear infinite;
+  }
+}
+.foot .foot-scrim {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.86) 50%, transparent 100%);
+}
+.foot .foot-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  border-top: 1px solid var(--line-1);
+}
+.foot .foot-bar-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  padding-block: 12px;
+  color: var(--text-3);
+}
+@media (min-width: 640px) {
+  .foot .foot-bar-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+.foot .foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot .foot-legal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 0;
+  color: var(--text-3);
+  transition: color 160ms var(--ease-std);
+}
+.foot .foot-legal-link:hover {
+  color: var(--text-1);
+}

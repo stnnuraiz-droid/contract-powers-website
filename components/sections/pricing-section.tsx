@@ -1,87 +1,141 @@
-import { PillButton } from "@/components/ui/pill-button";
+import { ButtonLink } from "@/components/ui/button";
+import { CheckIcon } from "@/components/ui/icons";
+import { SectionLabel } from "@/components/ui/section-label";
 import { cn } from "@/lib/utils/cn";
 import type { PricingPlan, PricingSection } from "@/types/sections";
 
 interface PricingSectionProps {
   section: PricingSection;
+  number?: number;
 }
 
-function PlanList({ items }: { items?: string[] }) {
-  if (!items || items.length === 0) return null;
+const METER_SEGMENTS = 10;
+
+/** 3 / 6 / 10 of 10 segments for the three-plan ladder; proportional for any other count. */
+function litSegments(index: number, count: number) {
+  if (count === 3) return [3, 6, 10][index];
+  return Math.max(1, Math.round((METER_SEGMENTS * (index + 1)) / count));
+}
+
+function CapacityMeter({ lit, tier, tiers }: { lit: number; tier: number; tiers: number }) {
   return (
-    <ul className="text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground)]">
-      {items.map((item, index) => (
-        <li key={index}>{item}</li>
-      ))}
-    </ul>
+    <div className="price-capacity">
+      <p className="t-micro text-[var(--text-3)]">Capacity</p>
+      <div className="price-meter" role="img" aria-label={`Capacity: tier ${tier} of ${tiers}`}>
+        {Array.from({ length: METER_SEGMENTS }, (_, i) => (
+          <span key={i} className={cn("price-seg", i < lit && "is-lit")} style={{ ["--i" as string]: i }} />
+        ))}
+      </div>
+    </div>
   );
 }
 
-/** CP02 / Pricing Card (Figma 38:157). Highlighted = lighter fill + teal border. */
-function PricingCard({ plan }: { plan: PricingPlan }) {
+function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; count: number }) {
+  const highlighted = Boolean(plan.highlighted);
   return (
     <article
-      className={cn(
-        "flex flex-col gap-[var(--space-6)] border p-[var(--space-8)]",
-        plan.highlighted
-          ? "border-[var(--color-accent)] bg-[var(--color-surface)]"
-          : "border-[var(--color-border)] bg-[var(--color-background)]",
-      )}
+      className={cn("price-cell", highlighted && "is-hl", index === 0 && "is-first", index === count - 1 && "is-last")}
+      aria-label={plan.name}
     >
-      <h3 className="font-display text-[length:var(--text-plan-name)] uppercase leading-[var(--leading-plan-name)] text-[var(--color-foreground)]">
-        {plan.name}
-      </h3>
-      {plan.price ? (
-        <p className="font-display text-[length:var(--text-price)] leading-[var(--leading-price)] tracking-[var(--tracking-price)] text-[var(--color-foreground)]">
-          {plan.price}
-        </p>
+      <div className="price-name-row">
+        <h3 className="t-title-m price-name text-[var(--text-1)]">{plan.name}</h3>
+        {highlighted ? (
+          <span className="chip chip-current">
+            <span aria-hidden="true" className="node node-sm" />
+            Most popular
+          </span>
+        ) : null}
+      </div>
+
+      {plan.price ? <p className="t-num-l price-amount text-[var(--text-1)]">{plan.price}</p> : null}
+      {plan.period ? <p className="t-body-s price-period text-[var(--text-3)]">{plan.period}</p> : null}
+
+      <CapacityMeter lit={litSegments(index, count)} tier={index + 1} tiers={count} />
+
+      {plan.limits && plan.limits.length > 0 ? (
+        <ul className="price-limits">
+          {plan.limits.map((limit, i) => (
+            <li key={i}>
+              <span aria-hidden="true" className="price-dot" />
+              {limit}
+            </li>
+          ))}
+        </ul>
       ) : null}
-      {plan.period ? (
-        <p className="text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)]">
-          {plan.period}
-        </p>
+
+      <hr className="price-rule" />
+
+      {plan.features && plan.features.length > 0 ? (
+        <ul className="price-features">
+          {plan.features.map((feature, i) => (
+            <li key={i}>
+              <CheckIcon className="price-check" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
       ) : null}
-      <div aria-hidden="true" className="h-px w-full bg-[var(--color-border)]" />
-      <PlanList items={plan.limits} />
-      <PlanList items={plan.features} />
+
       {plan.cta?.label && plan.cta?.url ? (
-        <PillButton
-          label={plan.cta.label}
-          href={plan.cta.url}
-          variant={plan.highlighted ? "contrast" : "primary"}
-          className="mt-auto w-full justify-center"
-        />
+        <div className="price-cta">
+          <ButtonLink href={plan.cta.url} variant={highlighted ? "primary" : "secondary"} size="lg" className="w-full">
+            {plan.cta.label}
+          </ButtonLink>
+        </div>
       ) : null}
     </article>
   );
 }
 
-/** 09 / Annual plan pricing (Figma 82:890). */
-export function PricingSectionComponent({ section }: PricingSectionProps) {
-  const plans = section.plans ?? [];
+/**
+ * §07 Pricing (design-spec §5.10): one joined container, the highlighted plan
+ * raised out of it with an energized top edge. Name rows, price baselines and
+ * CTAs share the same y in every cell.
+ */
+export function PricingSectionComponent({ section, number }: PricingSectionProps) {
+  const plans = (section.plans ?? []).filter((plan) => plan.name);
+  const facts = section.footnote
+    ?.split(" · ")
+    .map((part) => part.trim())
+    .filter(Boolean);
 
   return (
-    <section id="pricing" className="bg-[var(--color-background)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[40px] px-[var(--site-gutter)] py-[72px] lg:py-[80px]">
-        {section.heading ? (
-          <h2 className="text-display-lg whitespace-pre-line text-[var(--color-foreground)]">{section.heading}</h2>
-        ) : null}
-        {section.intro ? (
-          <p className="text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
-            {section.intro}
-          </p>
-        ) : null}
+    <section id="pricing" aria-labelledby="pricing-heading" className="spine price section-y">
+      <div aria-hidden="true" className="col-guides" />
+      <div className="container-x relative">
+        <div className="price-head grid-12">
+          <div className="price-head-left">
+            <SectionLabel number={number} text="PRICING" />
+            {section.heading ? (
+              <h2 id="pricing-heading" className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]" data-reveal>
+                {section.heading}
+              </h2>
+            ) : null}
+          </div>
+          {section.intro ? (
+            <p className="t-lead price-intro text-[var(--text-2)]" data-reveal>
+              {section.intro}
+            </p>
+          ) : null}
+        </div>
+
         {plans.length > 0 ? (
-          <div className="grid grid-cols-1 gap-[var(--space-6)] md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
-            {plans.map((plan) => (
-              <PricingCard key={plan._key} plan={plan} />
+          <div className="price-grid" style={{ ["--n" as string]: plans.length }} data-reveal>
+            {plans.map((plan, i) => (
+              <PlanCell key={plan._key} plan={plan} index={i} count={plans.length} />
             ))}
           </div>
         ) : null}
-        {section.footnote ? (
-          <p className="font-eyebrow text-[length:var(--text-body-sm)] leading-[var(--leading-body-sm)] text-[var(--color-foreground-muted)]">
-            {section.footnote}
-          </p>
+
+        {facts && facts.length > 0 ? (
+          <ul className="price-foot t-label" role="list">
+            {facts.map((fact, i) => (
+              <li key={i}>
+                {i > 0 ? <span aria-hidden="true" className="price-foot-node" /> : null}
+                <span>{fact}</span>
+              </li>
+            ))}
+          </ul>
         ) : null}
       </div>
     </section>
