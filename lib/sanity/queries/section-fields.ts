@@ -1,0 +1,219 @@
+import { groq } from "next-sanity";
+
+/**
+ * Projection for every page-builder section. One conditional block per
+ * section type — keep in sync with `sanity/schemaTypes/shared/section-members.ts`,
+ * `types/sections.ts` and `components/sections/section-renderer.tsx`.
+ * Images always project `asset->, alt, hotspot, crop` (the hotspot is
+ * silently ignored otherwise).
+ */
+export const SECTION_FIELDS = groq`
+  _key,
+  _type,
+  _type == "heroSection" => {
+    eyebrow,
+    heading,
+    subheading,
+    primaryCta {
+      label,
+      url
+    },
+    stats[] {
+      _key,
+      value,
+      label
+    },
+    backgroundImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    }
+  },
+  _type == "aboutCollageSection" => {
+    eyebrow,
+    heading,
+    paragraphs,
+    cta {
+      label,
+      url
+    },
+    featureImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    supportingImages[] {
+      _key,
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    collageCaption
+  },
+  _type == "logoStripSection" => {
+    caption,
+    logos[] {
+      _key,
+      name,
+      url,
+      logo {
+        asset->,
+        alt,
+        hotspot,
+        crop
+      }
+    }
+  },
+  _type == "platformSection" => {
+    eyebrow,
+    heading,
+    body,
+    bullets,
+    link {
+      label,
+      url
+    },
+    previewLabel,
+    previewBadge,
+    dashboardImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    toolsHeading,
+    tools[] {
+      _key,
+      title,
+      description,
+      icon
+    }
+  },
+  _type == "videoOverviewSection" => {
+    eyebrow,
+    heading,
+    videoUrl,
+    playLabel,
+    playCaption,
+    posterImage {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    steps[] {
+      _key,
+      label,
+      description
+    }
+  },
+  _type == "audienceSection" => {
+    heading,
+    selectorLabel,
+    cards[] {
+      _key,
+      role,
+      title,
+      description,
+      link {
+        label,
+        url
+      },
+      image {
+        asset->,
+        alt,
+        hotspot,
+        crop
+      }
+    }
+  },
+  _type == "testimonialSection" => {
+    heading,
+    label,
+    quote,
+    authorName,
+    authorRole,
+    authorInitials,
+    companyLogo {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    }
+  },
+  _type == "securitySection" => {
+    heading,
+    body,
+    cta {
+      label,
+      url
+    },
+    assurances[] {
+      _key,
+      title,
+      description,
+      icon
+    },
+    integrationsLabel,
+    integrations[] {
+      _key,
+      name,
+      logo {
+        asset->,
+        alt,
+        hotspot,
+        crop
+      }
+    }
+  },
+  _type == "pricingSection" => {
+    heading,
+    intro,
+    plans[] {
+      _key,
+      name,
+      price,
+      period,
+      limits,
+      features,
+      cta {
+        label,
+        url
+      },
+      highlighted
+    },
+    footnote
+  },
+  _type == "faqSection" => {
+    eyebrow,
+    heading,
+    intro,
+    items[] {
+      _key,
+      question,
+      answer
+    }
+  },
+  _type == "demoFormSection" => {
+    eyebrow,
+    heading,
+    intro,
+    image {
+      asset->,
+      alt,
+      hotspot,
+      crop
+    },
+    nameLabel,
+    namePlaceholder,
+    emailLabel,
+    emailPlaceholder,
+    companyLabel,
+    companyPlaceholder,
+    submitLabel,
+    successMessage
+  }
+`;

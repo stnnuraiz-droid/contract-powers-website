@@ -1,0 +1,45 @@
+{
+  "name": "contract-power",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "sanity"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint components lib app",
+    "studio": "npm run dev -w contract-power-studio",
+    "seed:home": "tsx scripts/seed-home.ts",
+    "seed:home:dev": "tsx scripts/seed-home.ts --dataset=development"
+  },
+  "dependencies": {
+    "@portabletext/react": "^3.1.0",
+    "@portabletext/types": "^2.0.15",
+    "@sanity/client": "^7.8.0",
+    "@sanity/image-url": "^1.1.0",
+    "clsx": "^2.1.1",
+    "next": "16.4.6",
+    "next-sanity": "^12.4.2",
+    "nodemailer": "^8.0.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^16.4.7",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright": "^1.61.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.19.3",
+    "typescript": "^5"
+  }
+}

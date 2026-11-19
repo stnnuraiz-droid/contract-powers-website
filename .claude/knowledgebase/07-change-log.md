@@ -1,0 +1,167 @@
+### 2026-11-19 12:10 (+05) — Laptop audience cards, dark scrollbar, real-scrollbar QA (T26)
+**What**
+- Developer saw "still scroll" at 1280px (their laptop: 1920 screen at 150% → 1265px viewport).
+  Re-tested in real Chrome WITH classic scrollbars (earlier Playwright runs hid them):
+  - Audience cards (3 × 304 + gaps) did not fit at 1009–1340px: the third card was cut off at the
+    section edge and the arrows did nothing on desktop. Now the selector shrinks first (to 150px),
+    gaps tighten to 32/16px and card padding to 20px below 1366px, cards shrink to ≥ 280px; all three
+    fit from ~1250px; below that the track scrolls like on phones. Figma values unchanged at ≥ 1366.
+  - Arrows at 1024: Next from card 1 jumped to card 3 (the scroll observer overrode the button);
+    the observer now ignores button-driven scrolls.
+  - Page scrollbar was a light-grey strip on the dark page: `color-scheme: dark` + `scrollbar-color`.
+  - Fluid phone headings used 100vw, which includes a desktop scrollbar: with `pointer: fine`
+    (mouse, classic scrollbar) the fluid sizes leave ~17px room; ≤ 359px desktop overrides.
+
+**Where**
+- components/sections/{audience-carousel,audience-section}.tsx, app/globals.css, lessons/testing.md.
+
+**Why**
+- Reported by the developer in the browser.
+
+**Verified**
+- Gate green. On `next start` with real scrollbars: 41 widths (320–2560) — document width = viewport,
+  no element past the edge, no heading wider than its box, no clipped cards ("ALL CLEAN"); headless
+  19-width scan clean; audience slider at 1024/1280/1366/1440/1920: 1→2→3→1 with arrows, titles
+  fit, cards 304 + 24 gap at 1440 (Figma); section screenshots at 1280 read back; interaction
+  (FAQ, form, no broken images, only the mocked 500), menu (390/768), a11y and column-width tests pass.
+
+### 2026-11-19 00:32 (+05) — Pre-launch review wave: security (Next 16.4.6), performance, robustness (T22–T25)
+**What**
+- Three independent reviewer agents (code, security, performance) read the whole branch; every finding
+  was checked in the source before acting. Fixed:
+  - T22: fallback photos PNG → mozjpeg JPEG (28 MB → 2.3 MB; solar poster 14.8 MB → 0.8 MB).
+  - T23: Sanity client no longer shipped to browsers (client `Header` gets plain props; `urlFor` uses
+    public env only); `photoUrl()` JPEG q85 sources for photos; `logoUrl()` sized raster logos;
+    logo strip reserves height (no CLS); CMS header/footer logos `unoptimized`.
+  - T24: **next 16.2.4 → 16.4.6** (critical audit advisories incl. image-optimizer RCE/SSRF);
+    security headers + CSP; `poweredByHeader` off; image sources limited to this Sanity project;
+    `dangerouslyAllowSVG` removed; demo-request body cap in bytes before reading; Studio link-field
+    validation; swiper removed.
+  - T25: no 500 on a page with null `sections` or an unknown section type; icon map guards; form clears
+    the previous result message; mobile nav honours "open in new tab"; no empty testimonial quote;
+    sitemap back to ISR (connection() made every crawl a live Sanity query).
+- Deferred with reasons in CARRY-OVER: Vercel WAF rate limit (SETUP §6 step 6), nodemailer/zod/sanity
+  major upgrades (advisories not reachable here), GROQ `asset->` slimming, poster quality, GTM id.
+
+**Where**
+- next.config.ts, package.json/lock, app/{layout,page,sitemap}.tsx, app/api/demo-request/route.ts,
+  lib/sanity/image.ts, lib/seo/build-page-metadata.ts, types/page.ts, components (header, footer,
+  9 sections, form, renderer), sanity/schemaTypes (link validation), assets/figma-refs (JPEGs),
+  scripts/seed-home.ts, docs/SETUP.md §6, KB modules, lessons/testing.md, rules/testing.md.
+
+**Why**
+- Launch readiness while the developer was offline (asked to keep working and decide routine calls).
+
+**Verified**
+- `tsc` (app + Studio), lint, `next build` (16.4.6) green. On `next start`: security headers present,
+  no X-Powered-By; no SVG through `/_next/image`; another project's cdn.sanity.io path → 400; hero via
+  optimizer → 200 webp 21 KB; demo API: bad JSON 400, validation 400, honeypot 200, oversize with
+  Content-Length 413, chunked 413, 4.5 KB multibyte 413 (no valid send — SMTP absent locally, confirmed
+  in the log); 19-width overflow scan clean; menu test passes; browser: 0 console errors apart from the
+  deliberately mocked 500, no broken images, FAQ toggles, form error → next invalid submit clears the
+  old message; a11y script: 1 h1, 0 heading skips, 0 unnamed controls, no targets < 24px, contrast ≥ 5.2:1.
+  `npm audit --omit=dev`: no Next advisories left.
+
+### 2026-11-18 22:32 (+05) — Horizontal scroll on laptops fixed; headings fit at every width (T21)
+**What**
+- The page scrolled sideways at 1024–1365px (incl. 1366 laptops, which have 1349px of viewport next to
+  the Windows scrollbar): platform (408 + 792) and security (576 + 576) used fixed `shrink-0` columns
+  that only fit 1248px of content. Rows now use proportional flex columns (exact Figma widths at 1440)
+  and the same was applied to about and demo, which did not overflow but squeezed (collage 136px,
+  form 224px at 1024). Gutter 48px at 1024–1279 (96px from 1280). Logo strip shrinks instead of overflowing.
+- Words wider than their box: fluid phone display-lg and card-title sizes, FAQ heading 34 → 33px,
+  ≤359px overrides (plan name, price, FAQ heading), platform text column ≥ 320px, audience cards 86%.
+
+**Where**
+- app/globals.css; components/sections/{about-collage,platform,security,demo-form,logo-strip}-section.tsx,
+  audience-carousel.tsx; KB homepage-sections.md.
+
+**Why**
+- Reported by the developer in the browser. Earlier QA only measured 1440/768/390, so 1024–1365 was
+  never checked. The scan now covers 19 widths and also flags text wider than its own box.
+
+**Verified**
+- `npm run lint`, `tsc --noEmit`, `next build` green; on `next start`: document width = viewport at
+  320/360/375/390/414/600/768/820/1007/1024/1100/1180/1263/1280/1349/1366/1440/1536/1920, no text
+  overflow; column widths at 1440 = Figma (600/552, 408/792, 576/576, 512/640); screenshots at
+  1024/1280/390/320; mobile menu test passes at 390/768.
+
+### 2026-11-18 20:50 (+05) — Advisor review follow-ups: mobile menu, tablet re-check, deploy order
+**What**
+- Mobile menu: Esc closes and returns focus; the CTA now closes it (it stayed open); items ≥ 32px.
+- Tablet demo photo: 16:9 centre crop cut the face at the eyes → anchored at 18% from the top.
+- SETUP §6 reordered: push → PR → squash-merge → Vercel import (main holds only docs before merge);
+  added optional hosted Studio step (`sanity deploy`, as softonoma-v2).
+
+**Where**
+- components/layout/header/index.tsx, components/sections/demo-form-section.tsx, docs/SETUP.md, KB.
+
+**Why**
+- Fable advisor review: the menu (only navigation below 1024px) had never been opened in a test, and
+  the T18 tablet fixes had not been looked at after they were made.
+
+**Verified**
+- On `next build` + `next start`: menu at 390/768 — open, Esc closes + focus on toggle, Pricing link
+  closes and lands at top=0, CTA closes and lands on #demo; no broken `#` anchors; 768 screenshots of
+  hero (48px), collage (full width), pricing (Enterprise spans row), demo photo (face in frame),
+  footer; 0 console errors. `git status --ignored`: only secrets, local config and generated files.
+
+### 2026-11-18 20:41 (+05) — Homepage built end to end: 11 sections, SEO, revalidation, demo form, QA pass
+**What**
+- Design tokens from Figma dark frame 82:134; Sanity base (schemas, fetchers, section registry); header,
+  footer and all 11 homepage sections as CMS-driven page-builder sections (T3–T16).
+- SEO: metadata/canonical/OG/Twitter from the CMS, sitemap, robots, brand-mark icon, Organization +
+  FAQPage JSON-LD; `/api/revalidate` Sanity webhook; `/api/demo-request` with Zod + nodemailer (T17).
+- QA pass on a production build: tablet layout fixes, ≥24px touch targets, error-text contrast (T18).
+- Sanity dataset `production`: seeded with `npm run seed:home` (settings, navigation, footer,
+  page-home + images). Test-only edits (a marker in the pricing footnote, a temporary YouTube URL on
+  the video section) were made to verify revalidation and the video dialog, then removed/re-seeded.
+- **Not done (deliberately):** no push yet (push once per feature); email delivery not tested (no SMTP
+  credentials); FAQ answers 2–5 and the stand-in fonts await the lead.
+
+**Where**
+- Branch `feature/project-foundation` (worktree, port 3604), commits 72dd16a…04cae65 (local only).
+- KB: modules/homepage-sections.md, modules/cms-seo-forms.md; plan moved to plans/done/.
+
+**Why**
+- Owner brief: build the dark-theme Contract Power site from Figma on the softonoma-v2 patterns,
+  deployable to Vercel within 48–72 h.
+
+**Wrong turns (kept for the next person)**
+- `text-[var(--text-*)]` was parsed by Tailwind as a colour and overrode muted/teal text site-wide;
+  fixed with the `length:` hint (T9). Writing that class name in a `.claude` rule then broke the CSS
+  build — Tailwind scans prose; `@source not` now excludes `.claude/` and `docs/`.
+- `git add -A sanity` swept Sanity Studio's runtime/Vite cache into e1d47d0 (≈440k lines); untracked
+  in 29adafd. History not rewritten (brief) — the PR should be squash-merged.
+- First revalidation test failed: the re-render read the old query result from Sanity's API CDN.
+  Measured, then switched the client to `useCdn: false`; fresh on the first request in 2/2 runs.
+- One `next build` failed only because `next start` was serving the same `.next`; rebuilt clean with
+  the server stopped (same tree as 04cae65).
+
+**Verified**
+- Gate (`tsc` root + studio, `eslint`, `next build`) green per commit. On `next build` + `next start`
+  with simulated Vercel production env: head tags correct, 0 localhost in head/robots/sitemap,
+  `/icon.svg` 200, revalidate 401 unsigned/forged and 200 signed, publish → webhook → fresh on first
+  request; 0 console errors and no horizontal overflow at 1440/768/390; carousel, FAQ (click +
+  keyboard), video dialog (real embed plays, Esc/close/backdrop), form flows (validation, failed send,
+  mocked success); a11y DOM checks clean (1 h1, no heading skips, all images/buttons/links/inputs
+  named, contrast ≥ 5.2:1). Lighthouse could not run (DevTools MCP closed its tab 3×) — run on the
+  Vercel preview.
+
+### 2026-11-18 16:15 (+05) — Project onboarded to the Softonoma AI workflow
+**What**
+- Scaffolded the app on the reference stack (Next 16.2.4 / React 19.2.4 / TS strict / Tailwind 4 / Sanity 5 Studio workspace, exact softonoma-v2 versions) with env templates and dark-theme token structure.
+- Created `CLAUDE.md`, `.claude/` (WORKFLOW.md, settings, rules incl. design-language, skills, agents, hooks, plans, knowledge base, team `contract-power`) and `docs/SETUP.md` with softonoma-orchestrator project-onboard (Mode B, non-interactive per the owner brief). Pack enabled: `softonoma-seo`.
+- **Not done (deliberately):** no `.claude/database/` (Sanity is the content store; its model is documented per-module), no unit-test runner (matches the reference: gate + browser verification), reviews off by default.
+
+**Where**
+- Branch `feature/project-foundation` (worktree, port 3604); repo `stnnuraiz-droid/contract-powers-website`.
+
+**Why**
+- Put the project on one repeatable workflow that lives in the repo before any section work; owner brief mandates the company orchestrator conventions.
+
+**Verified**
+- `npm install` (1388 packages) then `npx tsc --noEmit` (0 errors), `npm run lint` (clean), `npm run build` (✓ compiled, static `/` + `/_not-found`). Hook path `.claude/hooks/block-secret-writes.mjs` exists; settings deny-list covers `.env*` and the softonoma-v2 reference.
+
+<!-- New entries go at the TOP of this file. When a new month starts, move the previous month's entries
+VERBATIM into 07-change-log-archive/<YYYY-MM>.md (.claude/rules/change-log.md). -->

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* Docs and agent notes mention class names as prose; never generate CSS from them. */
+@source not "../.claude";
+@source not "../docs";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Contract Power design tokens — dark theme ("Secundo" scheme).
+ * Values measured from Figma file MQPM2fsJqL9F4pYTBGpCAl, frame 82:134
+ * (hero 82:135, about 82:223, footer 82:921). Components never hardcode
+ * colors — always var(--token). Section-specific surfaces are verified
+ * per-section as each lands (`docs/figma-analysis.md` has the node map).
+ */
+:root {
+  /* Surfaces (Figma: outline-button/base #1d262e · about/footer panel #2c363f) */
+  --color-background: #1d262e;
+  --color-surface: #2c363f;
+  --color-surface-deep: #141b21;
+  --color-surface-inverse: #ffffff;
+
+  /* Text (Figma: white · muted #b9c3ca · on-accent #1d262e) */
+  --color-foreground: #ffffff;
+  --color-foreground-muted: #b9c3ca;
+  --color-foreground-inverse: #1d262e;
+
+  /* Brand (Figma: teal #19d7cd on pill buttons, eyebrows, stat numbers) */
+  --color-accent: #19d7cd;
+  --color-accent-foreground: #1d262e;
+
+  /* Lines (Figma: hairline/divider + outline-button border #46555f) */
+  --color-border: #46555f;
+
+  /* Product-preview frame (Figma 128:309: fill #243f43, border #4d6e6e, labels) */
+  --color-frame: #243f43;
+  --color-frame-border: #4d6e6e;
+  --color-frame-label: #c2e5e0;
+  --color-foreground-soft: #d6e3e5;  /* bullet labels */
+  --radius-frame: 20px;
+  --radius-frame-inner: 10px;
+  --shadow-frame: 0 22px 36px rgb(0 0 0 / 0.22);
+
+  /* Demo invitation panel (Figma 82:910) + form error text */
+  --color-surface-raised: #34454e;
+  --color-danger: #ffa39a;      /* 5.2:1 on --color-surface-raised (WCAG AA for 13px text) */
+
+  /* Testimonial card (Figma 101:481) */
+  --color-quote-card: #26383e;
+  --color-quote-card-border: #3c555b;
+  --radius-quote-card: 16px;
+
+  /* Security assurance cards (Figma 109:261) */
+  --color-assurance-card: #202d35;
+  --color-assurance-card-border: #42545e;
+  --color-icon-tile: #24484d;
+  --color-icon-tile-border: #326269;
+  --radius-icon-tile: 12px;
+
+  /* Video band (Figma 105:261: strip #121b22, poster overlay same at 65%) */
+  --color-band: 18 27 34;
+  --color-foreground-caption: #dee8ed;
+
+  /* Scrim for photography (Figma overlay base rgb(5 13 9)) */
+  --color-scrim: 5 13 9;
+
+  /* Radius (Figma variables: --cp-radius-0/8/999) */
+  --radius-card: 8px;
+  --radius-pill: 999px;
+
+  /* Spacing scale (Figma variables: --cp-space-0/8/12/16/24/32) */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layout (Figma: 1440 canvas, 96px gutters, 1248 content) */
+  --site-max-width: 1440px;     /* box incl. gutters: 1440 − 2×96 = 1248 content (Figma) */
+  --site-gutter: 24px;
+  --section-padding-y: 64px;
+  --section-padding-y-lg: 80px;
+
+  /* Type scale (Figma: size/line-height/tracking) */
+  --text-display-xl: 64px;      /* hero */
+  --leading-display-xl: 72px;
+  --tracking-display-xl: -1.28px;
+  --text-display-lg: 48px;      /* section headings */
+  --leading-display-lg: 56px;
+  --tracking-display-lg: -0.96px;
+  /* FAQ heading: Figma 40/48 (82:902) in RoadRadio; Michroma stand-in needs 33/41
+     so QUESTIONS? fits the 304px column (measured 310px at 34) — restore 40/48 with the licensed font. */
+  --text-display-ml: 33px;
+  --leading-display-ml: 41px;
+  --tracking-display-ml: -0.8px;
+  --text-display-md: 32px;      /* sub-section headings (Figma 128:265) */
+  --leading-display-md: 40px;
+  --tracking-display-md: -0.64px;
+  /* Card titles: Figma 28/33 in RoadRadio. The Michroma stand-in is ~25% wider,
+     so DEVELOPMENT overflows a 256px card — restore 28/33 with the licensed font. */
+  --text-card-title: 22px;
+  --leading-card-title: 28px;
+  --text-plan-name: 24px;       /* pricing card plan name (Figma 38:158) */
+  --leading-plan-name: 32px;
+  --text-price: 44px;           /* pricing card price (Figma 38:159) */
+  --leading-price: 52px;
+  --tracking-price: -0.66px;
+  --text-stat: 28px;            /* stat numbers */
+  --leading-stat: 33px;
+  --tracking-stat: -0.42px;
+  --text-body: 16px;
+  --leading-body: 26px;
+  --text-body-sm: 14px;
+  --leading-body-sm: 22px;
+  --text-nav: 13px;
+  --leading-nav: 20px;
+  --text-eyebrow: 12px;
+  --leading-eyebrow: 18px;
+  --tracking-eyebrow: 0.36px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --site-gutter: 48px;          /* small laptops: 96px gutters left only 832px of content at 1024 */
+    --section-padding-y: 80px;
+    --section-padding-y-lg: 112px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --site-gutter: 96px;          /* Figma gutter; two-column rows reach their exact Figma widths at 1440 */
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --text-display-xl: 48px;      /* tablet: the 64px hero crowds a 720px column */
+    --leading-display-xl: 56px;
+    --tracking-display-xl: -0.96px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-display-xl: 34px;      /* longest word (RENEWABLE) must fit 342px at 390 */
+    --leading-display-xl: 40px;
+    --tracking-display-xl: -0.68px;
+    /* Fluid so the longest word (PERSPECTIVES. ≈ 10.9em wide in Michroma) always fits the
+       column (100vw − 2×24px gutters): 32px from ~397px wide, down to ~25px at 320. */
+    --text-display-lg: clamp(24px, calc((100vw - 48px) / 11), 32px);
+    --leading-display-lg: 1.1875;
+    --tracking-display-lg: -0.02em;
+    /* Audience card titles: MANAGEMENT / DEVELOPMENT must fit the swipe card (86% of the column). */
+    --text-card-title: clamp(16px, calc(8vw - 8.5px), 22px);
+    --leading-card-title: 1.27;
+    --text-display-ml: 30px;
+    --leading-display-ml: 36px;
+    --tracking-display-ml: -0.6px;
+    --text-display-md: 26px;
+    --leading-display-md: 32px;
+    --tracking-display-md: -0.52px;
+  }
+}
+
+/* A narrow desktop window has a classic scrollbar (~15–17px) that 100vw/vw include but the
+   page column does not; leave room for it so headings still fit. Phones have overlay scrollbars. */
+@media (max-width: 767px) and (pointer: fine) {
+  :root {
+    --text-display-lg: clamp(24px, calc((100vw - 66px) / 11), 32px);
+    --text-card-title: clamp(16px, calc(8vw - 10px), 22px);
+  }
+}
+
+/* Very small phones (320–359). Must come after the phone block so these win. */
+@media (max-width: 359px) {
+  :root {
+    --text-plan-name: 22px;       /* ENTERPRISE / $2,200 must fit a 206px card at 320 */
+    --text-price: 40px;
+    --text-display-ml: 29px;      /* QUESTIONS? must fit 272px at 320 */
+    --leading-display-ml: 35px;
+  }
+}
+
+/* Same, in a desktop window that narrow (zoomed in), where the scrollbar takes ~15px more. */
+@media (max-width: 359px) and (pointer: fine) {
+  :root {
+    --text-display-lg: clamp(22px, calc((100vw - 66px) / 11), 32px);
+    --text-plan-name: 20px;
+    --text-price: 36px;
+    --text-display-ml: 27px;
+    --leading-display-ml: 33px;
+  }
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  /*
+   * Fonts. Figma specifies RoadRadio (display) and Acumin Pro Wide (body) —
+   * both licensed, files not yet provided (flagged to the lead). Free
+   * stand-ins load via next/font in app/layout.tsx behind these variables,
+   * so the licensed swap is a one-file change:
+   *   display: RoadRadio → Michroma   ·   sans: Acumin Pro Wide → Archivo
+   *   eyebrow: Manrope (as designed, free)
+   */
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-eyebrow: var(--font-eyebrow-face), var(--font-sans-face), sans-serif;
+}
+
+/* Dark page: browser scrollbars and form controls render dark, not as a white strip. */
+html {
+  color-scheme: dark;
+  scrollbar-color: var(--color-border) var(--color-surface-deep);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-padding {
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--section-padding-y);
+}
+
+.section-padding-lg {
+  padding-top: var(--section-padding-y-lg);
+  padding-bottom: var(--section-padding-y-lg);
+}
+
+/* Display headings (RoadRadio in design: uppercase, tight tracking) */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display-xl);
+  text-transform: uppercase;
+}
+
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: var(--leading-display-lg);
+  letter-spacing: var(--tracking-display-lg);
+  text-transform: uppercase;
+}
+
+.text-display-ml {
+  font-family: var(--font-display);
+  font-size: var(--text-display-ml);
+  line-height: var(--leading-display-ml);
+  letter-spacing: var(--tracking-display-ml);
+  text-transform: uppercase;
+}
+
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  line-height: var(--leading-display-md);
+  letter-spacing: var(--tracking-display-md);
+  text-transform: uppercase;
+}
+
+.text-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-card-title);
+  line-height: var(--leading-card-title);
+  letter-spacing: var(--tracking-stat);
+  text-transform: uppercase;
+}
+
+.text-stat {
+  font-family: var(--font-display);
+  font-size: var(--text-stat);
+  line-height: var(--leading-stat);
+  letter-spacing: var(--tracking-stat);
+  text-transform: uppercase;
+}
+
+.text-eyebrow {
+  font-family: var(--font-eyebrow);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 600;
+}

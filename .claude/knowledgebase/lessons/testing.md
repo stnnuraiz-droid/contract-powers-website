@@ -1,0 +1,35 @@
+# Lessons: testing
+
+<a id="all-widths"></a>
+## Test the widths people actually use, not just the design widths (2026-11-18, T21)
+QA measured 1440 / 768 / 390 only. The developer then saw a horizontal scrollbar in their browser:
+fixed Figma column widths (`lg:w-[576px] shrink-0` ×2 = 1248px) overflowed every viewport from
+1024 to 1365px — most laptops, including 1366 screens (1349px of viewport beside the Windows
+scrollbar). The overflow scan now runs at 19 widths (320–1920, incl. 1263 and 1349) and also flags
+any heading/paragraph whose text is wider than its own box.
+
+<a id="real-scrollbars"></a>
+## Headless Chrome hides scrollbars — test with them (2026-11-19, T26)
+Playwright's Chrome runs with `--hide-scrollbars`, so the 19-width scan never saw what a Windows
+user sees: `lg` (min-width 1024) applies while only 1009px of layout is left, 100vw is ~15px wider
+than the column, and the page scrollbar was a light strip on the dark design. Launch with
+`ignoreDefaultArgs: ["--hide-scrollbars"]` for layout scans, and flag content clipped by an
+`overflow-hidden` section (the audience cards were cut, not scrolling, so the old scan passed).
+
+<a id="render-check"></a>
+## A scan of an error page proves nothing (2026-11-18, T21)
+A JSX comment placed directly inside `cond ? ( … )` broke the parse; the dev server showed its error
+overlay (which sets `body { overflow: hidden }`) and the overflow scan reported "all clear". Every
+browser check now asserts the page really rendered (all 11 sections present) before measuring.
+
+<a id="windows-orphan-server"></a>
+## Stopping the background task does not stop `next start` on Windows (2026-11-19, T24)
+`TaskStop` on the shell that ran `npx next start -p 3605` left the node process listening twice; a
+later `next build` then ran under a live server (the earlier "never build while 3605 is up" rule).
+After stopping the task, confirm the port is free (`Get-NetTCPConnection -LocalPort 3605`) and stop
+the `next start -p 3605` process by its command line if it is still there.
+
+<a id="no-real-sends"></a>
+## Never send a valid demo request from a test unless SMTP is known to be absent (2026-11-19)
+A valid POST to `/api/demo-request` emails the real recipient when `.env.local` holds SMTP values.
+Browser tests mock the route (`page.route`); curl tests use invalid, honeypot or oversized bodies.

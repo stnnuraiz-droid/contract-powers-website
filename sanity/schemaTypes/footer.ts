@@ -1,0 +1,109 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+import { safeLink } from "./shared/link-validation";
+
+const footerLink = defineArrayMember({
+  type: "object",
+  name: "footerLink",
+  fields: [
+    defineField({
+      name: "label",
+      title: "Label",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "url",
+      title: "URL",
+      type: "string",
+      validation: (rule) => safeLink(rule.required()),
+    }),
+    defineField({
+      name: "openInNewTab",
+      title: "Open in new tab",
+      type: "boolean",
+      initialValue: false,
+    }),
+  ],
+  preview: {
+    select: { title: "label", subtitle: "url" },
+  },
+});
+
+/** Singleton: the dark footer (Figma 82:921; fixed document id `footer`). */
+export const footer = defineType({
+  name: "footer",
+  title: "Footer",
+  type: "document",
+  fields: [
+    defineField({
+      name: "title",
+      title: "Title",
+      type: "string",
+      initialValue: "Footer",
+    }),
+    defineField({
+      name: "brandDescription",
+      title: "Brand description",
+      type: "text",
+      rows: 2,
+      description: "Short line under the logo (e.g. Contract intelligence for the people behind clean energy.).",
+    }),
+    defineField({
+      name: "ctaLabel",
+      title: "CTA label",
+      type: "string",
+    }),
+    defineField({
+      name: "ctaUrl",
+      title: "CTA URL",
+      type: "string",
+      validation: (rule) => safeLink(rule),
+    }),
+    defineField({
+      name: "columns",
+      title: "Link columns",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "footerColumn",
+          fields: [
+            defineField({
+              name: "heading",
+              title: "Heading",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "links",
+              title: "Links",
+              type: "array",
+              of: [footerLink],
+            }),
+          ],
+          preview: {
+            select: { title: "heading" },
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: "bottomText",
+      title: "Bottom text",
+      type: "string",
+      description: "Copyright line (e.g. © 2026 ContractPower. All rights reserved.).",
+    }),
+    defineField({
+      name: "legalLinks",
+      title: "Legal links",
+      type: "array",
+      of: [footerLink],
+    }),
+  ],
+  preview: {
+    prepare() {
+      return { title: "Footer" };
+    },
+  },
+});

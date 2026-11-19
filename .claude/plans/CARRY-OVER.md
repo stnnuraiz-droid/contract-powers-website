@@ -1,0 +1,24 @@
+# Carry-over: open follow-ups from closed or parked work
+
+One short list of what is still owed after a ticket closed (or stalled), so nobody has to search every plan
+file to find it.
+
+**Rules**
+- One line per item: `- [ ] <what is owed> — from <TICKET / plan file>, owner <who>, added <date>`.
+- Add a line when a plan moves to `done/` with something left over, or when a review leaves a finding for later.
+  Delete the line (do not tick it) when the work lands, and name the PR in the change log.
+- Facts only: no secrets, no personal data.
+
+## Open
+- [ ] Restore licensed fonts RoadRadio + Acumin Pro Wide (files/licence from the lead) in app/layout.tsx; then reset --text-card-title to 28/33 and --text-display-ml to 40/48 and re-check heading wraps (sections 07/08/11) — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] Replace '#' placeholder links in the CMS: Log in (settings + footer), Privacy Policy, Terms of Use — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] Video URL for section 05 (Studio → Video overview → Video URL); the play button is static until set — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] Lead approval of FAQ answers 2–5 (drafted from facts on the page; only answer 1 is in Figma) — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] SMTP credentials + CONTACT_EMAIL_RECIPIENT on Vercel, then a real end-to-end test of the demo form — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] Run Lighthouse (mobile + desktop) on the Vercel preview; DevTools MCP could not run it locally — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] Upgrade copy fields to rich text if editors need inline formatting (plain text in v1) — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] High-resolution hero photograph (≥ 2400 px wide): the Figma export and the CMS asset are only 800×432, soft on large screens — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
+- [ ] Vercel WAF rate-limit rule on /api/demo-request (e.g. 5 req/min per IP); add Turnstile if spam appears — from security review T24, owner dev, added 2026-11-19
+- [ ] Planned major upgrades (audit items not reachable today): nodemailer 8 → 10, zod 3 → 4, sanity 5.x → ≥ 5.14.1 (CLI tooling advisories) — from security review T24, owner dev, added 2026-11-19
+- [ ] Perf follow-ups (small): project only `asset->{_id,url,metadata{dimensions}}` instead of `asset->` in GROQ; video poster quality ~40 (`images.qualities`); keep Zod server-only if bundle size matters; remove or wire `googleTagManagerId` (queried, unused; GTM would also need CSP changes) — from performance review T23, owner dev, added 2026-11-19
+- [ ] Move Sanity project od3wdv7x and the Vercel project to the company account (lead's decision) — from plans/done/project-foundation.md, owner lead/dev, added 2026-11-18
