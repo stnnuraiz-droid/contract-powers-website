@@ -20,9 +20,9 @@ interface AudienceSectionProps {
  * ignored on purpose: the live site shares the CMS and still shows the old assets.
  */
 const PHOTOS = [
-  { src: roleAssetManagement, exposure: 0.85, position: "50% 30%" },
-  { src: roleMnaDevelopment, exposure: 0.8, position: "40% 40%" },
-  { src: roleLegalFinance, exposure: 0.78, position: "50% 50%" },
+  { src: roleAssetManagement, exposure: 0.85, position: "85% 20%" },
+  { src: roleMnaDevelopment, exposure: 0.8, position: "45% 25%" },
+  { src: roleLegalFinance, exposure: 0.55, position: "50% 50%" },
 ] as const;
 
 /** Illustrative telemetry per role (design-spec §5.7, code-owned micro-copy). */
@@ -47,7 +47,7 @@ function Telemetry({ index }: { index: number }) {
       <div aria-hidden="true" className="aud-tele glass">
         <p className="aud-tele-label t-micro">Data room</p>
         <p className="aud-tele-value">
-          <b>96</b> / 100 PDFs reviewed
+          <b>96</b> / 100 reviewed
         </p>
         <div className="aud-progress">
           <i style={{ width: "96%" }} />
@@ -93,7 +93,8 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
       </div>
 
       <div className="aud-body">
-        {card.title ? <h3 className="t-title-l cms-lines aud-title">{card.title}</h3> : null}
+        {/* CMS titles carry "\n" breaks that strand "M&A /" and "Legal &" — wrap naturally instead. */}
+        {card.title ? <h3 className="t-title-l aud-title [text-wrap:balance]">{card.title.replace(/\s*\n\s*/g, " ")}</h3> : null}
         {card.description ? <p className="t-body aud-desc">{card.description}</p> : null}
         {card.link?.label && card.link?.url ? (
           <Link

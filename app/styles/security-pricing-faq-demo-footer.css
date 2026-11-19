@@ -46,7 +46,7 @@
   .sec .sec-intro {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--gutter);
-    align-items: end;
+    align-items: start; /* page rule: an intro paragraph starts level with its H2 */
   }
   .sec .sec-intro > .section-label {
     grid-column: 1 / -1;
@@ -102,6 +102,7 @@
 .sec .sec-card-title {
   margin-top: 20px;
   margin-bottom: 8px;
+  text-wrap: balance;
 }
 
 /* Integrations */
@@ -306,13 +307,13 @@
 /* Connectors */
 .sec .sec-hub-wire {
   fill: none;
-  stroke: var(--line-2);
+  stroke: rgb(46 230 197 / 0.3);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 .sec .sec-hub-end {
   fill: var(--night-0);
-  stroke: var(--line-3);
+  stroke: rgb(46 230 197 / 0.5);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
@@ -575,6 +576,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  white-space: nowrap;
 }
 .price .price-foot-node {
   flex: none;
@@ -582,15 +584,6 @@
   height: 4px;
   border-radius: 999px;
   background: var(--current);
-}
-@media (max-width: 639px) {
-  .price .price-foot {
-    flex-direction: column;
-    align-items: center;
-  }
-  .price .price-foot-node {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -765,45 +758,56 @@
 
 /* Left: graded photograph + pitch */
 .demo .demo-visual {
+  --demo-h: 420px; /* design height of the half (drives the photo plate) */
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 420px;
+  min-height: var(--demo-h);
+  overflow: hidden;
+  container-type: inline-size;
 }
 @media (min-width: 768px) {
   .demo .demo-visual {
-    min-height: 360px;
+    --demo-h: 440px;
   }
 }
 @media (min-width: 1024px) {
   .demo .demo-visual {
-    min-height: 0;
+    --demo-h: 680px;
   }
+}
+/*
+ * Photo plate: keeps the photo's 3:2 shape, anchored to the bottom, 1.35× the
+ * half's height (or whatever it takes to cover its width). The turbine sits at
+ * 50% of the photo width and ~39–90% of its height, so with the plate pinned to
+ * the bottom it lands upper-right of the half, above and beside the copy.
+ */
+.demo .demo-plate {
+  --ph: max(calc(var(--demo-h) * 1.35), calc(100cqw / 1.5222));
+  position: absolute;
+  inset: auto;
+  bottom: 0;
+  height: var(--ph);
+  width: calc(var(--ph) * 1.5222);
+  left: min(0px, max(calc(100cqw - var(--ph) * 1.5222), calc(80cqw - var(--ph) * 0.7611)));
 }
 .demo .demo-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(0deg, rgb(5 8 14 / 0.94) 0%, rgb(5 8 14 / 0.8) 45%, rgb(5 8 14 / 0.25) 80%);
+  background:
+    linear-gradient(180deg, rgb(5 8 14 / 0.5) 0, transparent 96px),
+    linear-gradient(0deg, rgb(5 8 14 / 0.94) 0%, rgb(5 8 14 / 0.82) 34%, rgb(5 8 14 / 0.2) 58%, transparent 70%);
 }
 .demo .demo-fig {
   position: absolute;
   z-index: 2;
   top: 16px;
   left: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 24px;
   margin: 0;
-  padding: 0 8px;
-  border-radius: 4px;
-  box-shadow: none;
-}
-.demo .demo-fig .fig-caption {
   color: var(--text-2);
 }
 @media (min-width: 768px) {
@@ -991,6 +995,7 @@
 }
 .demo .demo-note {
   margin: 16px 0 0;
+  text-wrap: pretty;
 }
 .demo .demo-status {
   display: flex;
@@ -1232,10 +1237,24 @@
 .foot .foot-media {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%);
-  mask-image: linear-gradient(180deg, transparent, #000 60%);
+  /* Long, eased fade: fully clear at the top, full strength at 75% of the band. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / 0.14) 22%, rgb(0 0 0 / 0.5) 48%, #000 75%);
+  mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / 0.14) 22%, rgb(0 0 0 / 0.5) 48%, #000 75%);
 }
-/* The plate keeps the photo's 3:2 shape and sits like object-position: 50% 70%,
+/* Belt and braces: the band melts into the page background at its top edge. */
+.foot .foot-band::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
+  height: 45%;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--night-0) 0, transparent 100%);
+}
+/* The plate keeps the photo's 3:2 shape and sits like object-position: 50% 75%
+   (window ≈ 53–82% of the photo: the small tower tops and the span between them
+   in the middle of the band, the bright horizon glow below the fold),
    so the catenary SVG inside stays registered to the real tower arms. */
 .foot .foot-plate {
   position: absolute;
@@ -1246,11 +1265,13 @@
 }
 @supports (width: 1cqw) {
   .foot .foot-plate {
-    top: calc((var(--band-h) - 100cqw * 0.66683) * 0.7);
+    top: calc((var(--band-h) - 100cqw * 0.66683) * 0.75);
   }
 }
 .foot .foot-plate > .photo {
-  opacity: 0.55;
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
 }
 .foot .foot-span {
   position: absolute;
@@ -1295,11 +1316,13 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
+  z-index: 2;
   height: 150px;
   pointer-events: none;
   background: linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.86) 50%, transparent 100%);
 }
 .foot .foot-bar {
+  z-index: 3;
   position: absolute;
   inset-inline: 0;
   bottom: 0;
@@ -1340,4 +1363,23 @@
 }
 .foot .foot-legal-link:hover {
   color: var(--text-1);
+}
+
+/* Lead fix: on phones the footnote facts stack, centred, without separators (no line may start with a node). */
+@media (max-width: 767px) {
+  .price .price-foot {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .price .price-foot .price-foot-node {
+    display: none;
+  }
+}
+
+/* Lead fix: the towers band needs more presence on phones. */
+@media (max-width: 767px) {
+  .foot .foot-plate > .photo {
+    opacity: 0.75;
+  }
 }

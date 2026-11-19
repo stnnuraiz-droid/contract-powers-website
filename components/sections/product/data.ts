@@ -44,9 +44,9 @@ export interface Obligation {
 }
 
 export const OBLIGATIONS: Obligation[] = [
-  { id: "o1", severity: "critical", title: "Annual availability guarantee report", project: "Sunridge Solar + Storage", agreement: "BESS Services Agmt", clause: "§ 7.2(a)", owner: "MK", due: "Overdue 4 d" },
+  { id: "o1", severity: "critical", title: "Availability guarantee report", project: "Sunridge Solar + Storage", agreement: "BESS Svc Agmt", clause: "§ 7.2(a)", owner: "MK", due: "Overdue 4 d" },
   { id: "o2", severity: "high", title: "Letter of credit renewal", project: "Hollow Creek Wind", agreement: "LGIA", clause: "§ 11.4", owner: "AR", due: "in 6 d" },
-  { id: "o3", severity: "high", title: "Curtailment notice, 48 h window", project: "Cedar Flats BESS", agreement: "PPA", clause: "§ 8.4(b)", owner: "JT", due: "in 9 d" },
+  { id: "o3", severity: "high", title: "Curtailment notice, 48 h", project: "Cedar Flats BESS", agreement: "PPA", clause: "§ 8.4(b)", owner: "JT", due: "in 9 d" },
   { id: "o4", severity: "medium", title: "Insurance certificate renewal", project: "Mesa Ridge Solar", agreement: "Site Lease", clause: "§ 14.3", owner: "SL", due: "in 21 d" },
   { id: "o5", severity: "low", title: "REC transfer confirmation", project: "Greyhaven Offshore Wind", agreement: "PPA", clause: "§ 9.6", owner: "DN", due: "in 34 d" },
 ];
@@ -82,7 +82,7 @@ export const ASK = {
   question: "When is the Sunridge availability report due?",
   answerLead: "Within 30 days of each COD anniversary:",
   answerValue: "14 Oct 2026.",
-  citation: { agreement: "BESS Services Agmt", clause: "§ 7.2(a)", page: "p. 18" },
+  citation: { agreement: "BESS Svc Agmt", clause: "§ 7.2(a)", page: "p. 18" },
   action: "Open clause",
   followUp: "Ask a follow-up…",
 };

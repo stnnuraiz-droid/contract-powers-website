@@ -1,4 +1,4 @@
-import turbinePhoto from "@/assets/photos/turbine-sunset.jpg";
+import substationPhoto from "@/assets/photos/substation-dusk.jpg";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { SectionLabel } from "@/components/ui/section-label";
 import type { DemoFormSection } from "@/types/sections";
@@ -24,12 +24,10 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
 
         <div className="demo-panel">
           <div className="demo-visual">
-            <GradedPhoto src={turbinePhoto} exposure={1.15} sizes="(min-width: 1024px) 624px, 100vw" position="50% 50%" />
+            {/* Substation at dusk: the equipment fills the upper frame, the copy sits on the dark lower half. */}
+            <GradedPhoto src={substationPhoto} exposure={1.05} sizes="(min-width: 1024px) 624px, 100vw" position="38% 35%" />
             <div aria-hidden="true" className="demo-scrim" />
-            <p className="demo-fig glass">
-              <span aria-hidden="true" className="node node-sm" />
-              <span className="fig-caption">FIG. 07 — Wind, dusk</span>
-            </p>
+            <p className="demo-fig fig-caption">FIG. 07 — Substation, dusk</p>
             <div className="demo-copy">
               {section.heading ? (
                 <h2 id="demo-heading" className="t-display-l cms-lines demo-h2 text-[var(--text-1)]">

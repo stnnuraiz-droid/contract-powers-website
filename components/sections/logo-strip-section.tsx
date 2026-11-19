@@ -12,7 +12,7 @@ interface LogoStripSectionProps {
  * a wide wordmark and a compact mark carry the same visual weight.
  */
 function opticalSize(aspect: number) {
-  const height = Math.max(20, Math.min(36, Math.sqrt(3400 / aspect)));
+  const height = Math.max(20, Math.min(32, Math.sqrt(3400 / aspect)));
   return { height: Math.round(height), width: Math.round(height * aspect) };
 }
 

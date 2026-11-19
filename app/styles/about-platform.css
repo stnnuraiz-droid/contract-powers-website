@@ -264,14 +264,16 @@
 
 @media (min-width: 1024px) {
   .pf-head {
-    align-items: end;
+    align-items: start;
     row-gap: 0;
   }
   .pf-head-main {
     grid-column: 1 / span 6;
   }
+  /* Starts at the H2's top: label height (16) + gap (24), so the section visibly begins with the label. */
   .pf-head-aside {
     grid-column: 8 / span 5;
+    margin-top: 40px;
   }
 }
 
@@ -311,15 +313,18 @@
   position: absolute;
   left: -12%;
   right: -12%;
-  top: -96px;
-  height: 640px;
-  background: var(--pool);
+  top: -200px;
+  height: 900px;
+  /* Feathered: the gradient reaches zero well inside the box, so no edge is ever visible. */
+  background: radial-gradient(ellipse 50% 50% at 50% 46%, rgb(46 230 197 / 0.075), rgb(46 230 197 / 0.03) 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
   pointer-events: none;
 }
 .pw {
   --pw-side: 192px;
-  --pw-right: 316px;
-  --pw-src: 150px;
+  --pw-right: 304px;
+  --pw-src: 172px;
   position: relative;
   overflow: hidden;
   border-radius: 16px;
@@ -447,7 +452,7 @@
   box-shadow: 0 0 0 2px var(--input);
 }
 .pw-avatars .pw-avatar + .pw-avatar {
-  margin-left: -6px;
+  margin-left: 0; /* the 2px ring separates them; no overlap, so every initial stays fully readable */
 }
 
 /* Body: sidebar + main */
@@ -726,6 +731,7 @@
   overflow: hidden;
 }
 .pw-table {
+  flex: 1 1 auto; /* extra panel height is shared between the rows, so no empty block */
   width: calc(100% + 32px);
   margin: 0 -16px;
   table-layout: fixed;
@@ -762,17 +768,17 @@
   text-align: right;
 }
 .pw-table .c-status {
-  width: 92px;
+  width: 90px;
 }
 .pw-table .c-source {
   width: var(--pw-src);
 }
 .pw-table .c-owner {
-  width: 40px;
+  width: 34px;
   text-align: left;
 }
 .pw-table .c-due {
-  width: 90px;
+  width: 88px;
   font-size: 12px;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
@@ -801,6 +807,26 @@
   color: var(--text-3);
   font-size: 12px;
   line-height: 16px;
+}
+
+.pw-table-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  border-top: 1px solid var(--line-1);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.pw-table-foot svg {
+  width: 12px;
+  height: 12px;
+  color: var(--current);
 }
 
 /* Source chip: agreement name truncates, the clause never does */
@@ -1032,7 +1058,7 @@
   .pw {
     --pw-side: 208px;
     --pw-right: 340px;
-    --pw-src: 188px;
+    --pw-src: 180px;
   }
   .pw-desktop {
     min-height: 702px; /* 704 outer − 2 border */
@@ -1043,7 +1069,7 @@
 @media (max-width: 1279px) {
   .pw {
     --pw-side: 56px;
-    --pw-src: 188px;
+    --pw-src: 180px;
   }
   .pw-desktop {
     min-height: 0;
@@ -1402,8 +1428,15 @@
   }
   .pf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px 16px;
-    margin-top: 24px;
+    gap: 16px;
+    margin-top: 0;
+  }
+  /* No bus below 1280, so no taps either; an odd last card spans the row (no empty slot). */
+  .pf-tool > .pf-tap {
+    display: none;
+  }
+  .pf-tool:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .pf-tool {
     display: flex;
@@ -1456,8 +1489,16 @@
   .pf-tools {
     margin-top: 96px;
   }
+  /* 3 + 2: six columns, first three cards span 2, the last two span 3 */
   .pf-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pf-tool,
+  .pf-tool:last-child:nth-child(odd) {
+    grid-column: span 3;
+  }
+  .pf-tool:nth-child(-n + 3) {
+    grid-column: span 2;
   }
 }
 /* 1280+: one live busbar across the content, five cards hung from it */
@@ -1476,6 +1517,14 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
     margin-top: 24px;
+  }
+  .pf-tool,
+  .pf-tool:last-child:nth-child(odd),
+  .pf-tool:nth-child(-n + 3) {
+    grid-column: auto;
+  }
+  .pf-tool > .pf-tap {
+    display: block;
   }
 }
 

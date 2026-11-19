@@ -810,7 +810,8 @@ section[id],
     background: var(--line-2);
   }
   .spine::after {
-    background: var(--flow-v);
+    /* Starts and ends on Current so consecutive sections join without a colour jump. */
+    background: linear-gradient(180deg, var(--current) 0%, var(--arc) 30%, var(--current) 55%, var(--spark) 80%, var(--current) 100%);
     box-shadow: 0 0 6px rgb(46 230 197 / 0.45);
     transform-origin: top;
   }
@@ -880,6 +881,14 @@ section[id],
 }
 .section-label .section-label-num {
   color: var(--current);
+  white-space: nowrap;
+  flex: none;
+}
+.section-label .section-label-sep {
+  flex: none;
+}
+.section-label .section-label-text {
+  min-width: 0;
 }
 .section-label .section-label-sep {
   color: var(--text-4);
@@ -1064,7 +1073,7 @@ section[id],
   }
 }
 .hero-energy {
-  background: radial-gradient(40% 50% at 28% 30%, rgb(46 230 197 / 0.14), transparent 70%); /* mirrored: lands at 72% on screen */
+  background: radial-gradient(40% 50% at 28% 30%, rgb(46 230 197 / 0.06), transparent 70%); /* mirrored: lands at 72% on screen */
   mix-blend-mode: screen;
 }
 .hero-scrim {
@@ -1077,7 +1086,15 @@ section[id],
   .hero-scrim {
     background:
       linear-gradient(180deg, rgb(5 8 14 / 0.55) 0, transparent 160px),
-      linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.88) 45%, rgb(5 8 14 / 0.2) 75%);
+      linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.9) 48%, rgb(5 8 14 / 0.25) 78%);
+  }
+  /* Portrait crop: bring the big tower into the top of the frame (pre-mirror ≈ 22%).
+     The traced wires are authored for the centred crop, so they're hidden here. */
+  .hero-photo .photo-img {
+    object-position: 22% 50% !important;
+  }
+  .hero-wires {
+    display: none;
   }
 }
 /* Mirrored SVG: mask in local space (right = screen-left) keeps lines clear of the text column. */

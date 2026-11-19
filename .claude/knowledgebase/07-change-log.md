@@ -1,3 +1,35 @@
+### 2026-11-19 21:55 (+05) — "Live Line" redesign (branch feature/redesign, not merged)
+**What**
+- Client + team rejected the first design and three quick concepts ("junior"). Research (contractpower.ai,
+  16 energy/SaaS reference sites, Pexels photography, CSS-first motion) and a design-director spec
+  (`research/redesign/design-spec.md`) led to "Live Line": the page as an electrical single-line
+  diagram at night — page spine + section nodes that energize on scroll, busbars/packets, one night
+  duotone for every photo, Archivo (wide) + Inter + Geist Mono, fictional HTML product UI.
+- Every section rebuilt on the existing CMS content (three parallel implementation agents + lead
+  integration); mandated Figma logo SVG; Figma client logos as a monochrome hairline grid.
+- Confidential dashboard: replaced in Sanity by a fictional image (live site), badge → PRODUCT PREVIEW;
+  the PNG is removed from this branch and from the seed script; the redesign renders HTML instead.
+- Two design-critic passes (6.5 → 8/10) and all P1/P2 fixes applied.
+
+**Where**
+- app/globals.css (+ app/styles/*.css layered as components), app/layout.tsx, components/ui/*,
+  components/sections/* (+ product/, audience-tabs.tsx), components/layout/*, assets/photos/*,
+  section-renderer (numbering + logos-after-hero order), scripts/seed-home.ts, CARRY-OVER.
+
+**Why**
+- Owner request: a professional, eye-catching energy & power design the team will applaud.
+
+**Decisions**
+- New photos ship in code and the CMS image fields are not used yet: the live site shares the Sanity
+  dataset, so changing CMS images/order would change production before approval (CARRY-OVER).
+
+**Verified**
+- tsc, lint, next build green. On `next start`: 41-width real-scrollbar scan ALL CLEAN; 1 h1, no heading
+  skips, every image/button/link/input named, no target < 24px, first tab stop = skip link; FAQ
+  exclusive open; form invalid-email → aria-invalid, mocked 500 → error, mocked 200 → success (route
+  mocked, nothing sent); tablet tabs keyboard; reduced motion hides no text; no console errors or
+  failed requests; section screenshots at 1440/1024/390 reviewed twice by a critic agent.
+
 ### 2026-11-19 12:10 (+05) — Laptop audience cards, dark scrollbar, real-scrollbar QA (T26)
 **What**
 - Developer saw "still scroll" at 1280px (their laptop: 1920 screen at 150% → 1265px viewport).

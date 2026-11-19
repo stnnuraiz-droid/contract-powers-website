@@ -40,7 +40,7 @@ export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
       {/* Media: Ken Burns on the outer wrapper, mirror on the inner one — image and wires move together. */}
       <div aria-hidden="true" className="hero-media absolute inset-0">
         <div className="hero-flip absolute inset-0">
-          <GradedPhoto src={heroPhoto} exposure={2} sizes="100vw" priority quality={70} position="50% 50%" className="hero-photo">
+          <GradedPhoto src={heroPhoto} exposure={2.3} sizes="100vw" priority quality={70} position="50% 50%" className="hero-photo">
             {/* Energy light (screen) */}
             <div className="photo-layer hero-energy" />
           </GradedPhoto>
@@ -133,7 +133,7 @@ function AnswerCard() {
         Yes — up to 500 MWh per contract year at the PPA price. Curtailment beyond the cap is uncompensated.
       </p>
       <p className="hero-card-line mt-[12px] font-mono text-[12px] leading-[16px] text-[var(--current)]" style={{ ["--l" as string]: 2 }}>
-        Sunridge Solar + Storage · PPA § 8.4(b) · p. 31 →
+        Sunridge PPA § 8.4(b) · <span className="whitespace-nowrap">p. 31 →</span>
       </p>
       <div className="mt-[14px] flex items-center justify-between border-t border-[var(--line-2)] pt-[12px]">
         <p className="t-micro text-[var(--text-2)]">Answered from 3 agreements</p>

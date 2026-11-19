@@ -107,6 +107,10 @@ export function ObligationsTable() {
           ))}
         </tbody>
       </table>
+      <div className="pw-table-foot">
+        <span>View all 23 obligations</span>
+        <ArrowIcon />
+      </div>
     </section>
   );
 }

@@ -18,6 +18,11 @@
     linear-gradient(180deg, var(--night-0) 0, transparent 160px, transparent calc(100% - 160px), var(--night-0) 100%),
     rgb(5 8 14 / 0.82);
 }
+.wf-head .wf-lead {
+  margin: 0;
+  max-width: 440px;
+  color: var(--text-2);
+}
 .wf-fig {
   position: absolute;
   right: var(--margin);
@@ -200,6 +205,8 @@ body:has(.vid-dialog[open]) {
   width: 2px;
   background: var(--line-2);
   container-type: size;
+  /* Packets enter from outside the bus box; clip them so the line starts exactly at the content edge. */
+  clip-path: inset(0 -10px);
 }
 .wf-bus::after {
   content: "";
@@ -226,6 +233,7 @@ body:has(.vid-dialog[open]) {
     bottom: auto;
     width: auto;
     height: 2px;
+    clip-path: inset(-10px 0);
   }
   .wf-bus::after {
     background: var(--flow);
@@ -240,7 +248,7 @@ body:has(.vid-dialog[open]) {
   .wf-bus .wf-chevron {
     display: block;
     position: absolute;
-    right: -2px;
+    right: 0;
     top: -5px;
     color: var(--current);
     opacity: 0.7;
@@ -303,7 +311,7 @@ body:has(.vid-dialog[open]) {
   gap: 10px;
   width: 100%;
   max-width: 560px;
-  height: 148px;
+  min-height: 148px;
   margin-top: 24px;
   padding: 16px;
   border-radius: 12px;
@@ -397,10 +405,10 @@ body:has(.vid-dialog[open]) {
 /* 02 — ask */
 .wf-field {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  height: 32px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 7px 10px;
   border-radius: 8px;
   background: rgb(255 255 255 / 0.04);
   border: 1px solid var(--line-3);
@@ -410,12 +418,17 @@ body:has(.vid-dialog[open]) {
   flex: none;
   width: 14px;
   height: 14px;
+  margin-top: 1px;
   color: var(--current);
 }
 .wf-field span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  text-wrap: pretty;
+}
+@container (max-width: 320px) {
+  .wf-vig-ask {
+    gap: 8px;
+  }
 }
 .wf-answer {
   margin: 0;
@@ -626,11 +639,20 @@ body:has(.vid-dialog[open]) {
   overflow: hidden;
   border-radius: 15px;
 }
+/* The photo starts below the chip row (faces never sit under the chips); its top edge fades into the card. */
 .aud-media .aud-photo {
+  top: 128px;
   transform-origin: 50% 50%;
 }
+@container aud (min-width: 392px) {
+  .aud-media .aud-photo {
+    top: 88px;
+  }
+}
 .aud-media .aud-scrim {
-  background: linear-gradient(180deg, rgb(5 8 14 / 0.15) 0%, rgb(5 8 14 / 0.35) 40%, rgb(5 8 14 / 0.92) 72%, var(--night-0) 100%);
+  background:
+    linear-gradient(180deg, var(--surface-1) 0, transparent 72px),
+    linear-gradient(180deg, rgb(5 8 14 / 0.15) 0%, rgb(5 8 14 / 0.35) 40%, rgb(5 8 14 / 0.92) 72%, var(--night-0) 100%);
 }
 /* 1px flow edge: draws left→right on hover / focus. */
 .aud-media .aud-edge {
@@ -669,6 +691,7 @@ body:has(.vid-dialog[open]) {
   .aud-card > .aud-top {
     flex-direction: row;
     justify-content: space-between;
+    gap: 24px;
   }
   .aud-top .aud-tele {
     margin-left: auto;
@@ -688,7 +711,7 @@ body:has(.vid-dialog[open]) {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  width: 176px;
+  width: 160px; /* role chip (≤178px) + 24px clear gap + this fit the 366px row at 1440 */
   padding: 12px;
   border-radius: 8px;
 }
@@ -794,6 +817,17 @@ body:has(.vid-dialog[open]) {
   margin: 12px 0 0;
   max-width: 44ch;
   color: var(--text-2);
+}
+/* Reserve the same description height in every 3-up card so titles share one baseline. */
+@media (min-width: 1024px) {
+  .aud-body .aud-desc {
+    min-height: 78px;
+  }
+}
+@media (min-width: 1280px) {
+  .aud-body .aud-desc {
+    min-height: 52px;
+  }
 }
 .aud-body .aud-link {
   margin-top: 20px;
@@ -909,7 +943,17 @@ body:has(.vid-dialog[open]) {
   gap: 56px;
   padding-block: var(--band-y);
 }
+@media (max-width: 767px) {
+  .tst-svg .tst-cable-core,
+  .tst-svg .tst-cable-glow,
+  .tst-svg .tst-packet {
+    display: none;
+  }
+}
 @media (min-width: 1024px) {
+  .tst-inner {
+    padding-top: calc(var(--band-y) - 64px); /* heading rises into clear sky, above the turbine tops */
+  }
   .tst-top {
     max-width: 50%;
   }
@@ -925,6 +969,26 @@ body:has(.vid-dialog[open]) {
   width: 32px;
   height: 24px;
   color: var(--current);
+}
+/*
+ * ≥1440 only: the opening mark hangs in the margin (24×18 at −36px stays 12px clear of
+ * the spine at −48px) so the quote's first letter aligns with the heading edge.
+ * Below 1440 the margin is too narrow to clear the viewport edge / spine, so it stacks.
+ */
+@media (min-width: 1440px) {
+  .tst-quote {
+    position: relative;
+  }
+  .tst-quote .tst-mark {
+    position: absolute;
+    width: 24px;
+    height: 18px;
+    left: -36px;
+    top: calc((var(--lh-quote) - 18px) / 2 - 3px);
+  }
+  .tst-quote .t-quote {
+    margin-top: 0;
+  }
 }
 .tst-author {
   display: flex;

@@ -140,7 +140,7 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
           )}
         </button>
 
-        <p className="t-caption demo-note text-[var(--text-3)]">We&rsquo;ll only use these details to arrange your demo.</p>
+        <p className="t-caption demo-note text-[var(--text-3)]">We&rsquo;ll only use these details to arrange your&nbsp;demo.</p>
 
         <p role="status" aria-live="polite" className="demo-status">
           {status === "error" ? (

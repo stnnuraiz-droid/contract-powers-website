@@ -83,7 +83,7 @@ export function Footer({ settings }: FooterProps) {
       <div className="foot-band">
         <div aria-hidden="true" className="foot-media">
           <div className="foot-plate">
-            <GradedPhoto src={towersPhoto} exposure={0.7} sizes="100vw" position="50% 50%" />
+            <GradedPhoto src={towersPhoto} exposure={0.6} sizes="100vw" position="50% 50%" />
             <svg className="foot-span" viewBox="0 0 2560 1707" aria-hidden="true" focusable="false">
               <path d={SPAN} pathLength={1000} className="foot-span-line" />
               <path d={SPAN} pathLength={1000} className="foot-span-packet" />

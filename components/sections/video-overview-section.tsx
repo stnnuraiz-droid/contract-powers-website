@@ -53,7 +53,11 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
                 }
               />
             </div>
-          ) : null}
+          ) : (
+            <p className="t-lead wf-lead col-span-full xl:col-span-5 xl:col-start-8 xl:mt-[40px] xl:self-start">
+              Upload your agreements, ask in plain language, and turn every answer into an owned obligation, all in one workspace.
+            </p>
+          )}
         </div>
 
         {steps && steps.length > 0 ? (
@@ -140,7 +144,7 @@ function UploadVignette() {
 
 function AskVignette() {
   return (
-    <div aria-hidden="true" className="wf-vig glass">
+    <div aria-hidden="true" className="wf-vig wf-vig-ask glass">
       <div className="wf-field">
         <SearchIcon />
         <span>What notice is required before curtailment?</span>

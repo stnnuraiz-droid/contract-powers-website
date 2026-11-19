@@ -11,6 +11,11 @@ interface PricingSectionProps {
 
 const METER_SEGMENTS = 10;
 
+/** Binds the last two words with a no-break space so a line never ends on an orphan ("REST API", "Q&A"). */
+function keepTail(text: string) {
+  return text.replace(/\s+(\S+)\s*$/, " $1");
+}
+
 /** 3 / 6 / 10 of 10 segments for the three-plan ladder; proportional for any other count. */
 function litSegments(index: number, count: number) {
   if (count === 3) return [3, 6, 10][index];
@@ -70,7 +75,7 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
           {plan.features.map((feature, i) => (
             <li key={i}>
               <CheckIcon className="price-check" />
-              <span>{feature}</span>
+              <span>{keepTail(feature)}</span>
             </li>
           ))}
         </ul>

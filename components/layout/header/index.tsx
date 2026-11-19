@@ -107,7 +107,8 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
               Log in
             </Link>
           ) : null}
-          <Link href={ctaUrl} className="btn btn-primary btn-sm">
+          {/* Below 360px the logo, CTA and menu button don't fit one row; the CTA stays in the menu sheet. */}
+          <Link href={ctaUrl} className={cn("btn btn-primary btn-sm max-[359px]:hidden", open && "max-lg:hidden")}>
             <span>{ctaLabel}</span>
             <ArrowIcon className="btn-arrow" />
           </Link>
