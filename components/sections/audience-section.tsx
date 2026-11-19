@@ -30,7 +30,7 @@ function AudienceTile({ card, index }: { card: AudienceCard; index: number }) {
           className="object-cover"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-[var(--space-4)] p-[var(--space-6)]">
+      <div className="flex flex-1 flex-col gap-[var(--space-4)] p-[var(--space-6)] lg:max-[1365px]:px-[20px]">
         {card.title ? (
           <h3 className="text-card-title whitespace-pre-line text-[var(--color-foreground)]">{card.title}</h3>
         ) : null}

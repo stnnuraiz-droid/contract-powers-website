@@ -42,6 +42,11 @@ renderer case → seed entry in `scripts/seed-home.ts`.
 - Phone (<768): all two-column layouts stack; hero display 34/40, section display 32/38; logos 2×2;
   audience cards become a swipeable track (selector stays in sync); tool cards 1 col; integrations 2
   cols; demo photo hidden.
+- Audience on laptops (1024–1365): selector shrinks to 150px, gaps 32/16, card padding 20, cards
+  ≥ 280px — all three fit from ~1250px; narrower, the track scrolls (arrows drive it; the scroll
+  observer ignores button-driven scrolls). Figma 240 + 48 + 3×304/24 from 1366.
+- Page chrome: `color-scheme: dark` + `scrollbar-color` (dark scrollbar); fluid phone headings leave
+  room for a classic scrollbar when `pointer: fine`.
 - Tablet (768–1023): hero display 48/56; collage full width; tool cards 2 cols; integrations 3 cols;
   pricing 2 cols with an odd last card spanning the row; demo photo 16:9 above the form (crop anchored at 18% from the top so the face stays in frame).
 - Header below 1024: menu toggle; Esc closes and returns focus, any link/CTA closes, items ≥ 32px.

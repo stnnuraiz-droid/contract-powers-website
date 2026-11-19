@@ -15,6 +15,7 @@ A section is verified when its rendered screenshot matches the Figma frame at 14
 type, colors) and behaves at ~768 px and ~390 px; interactive states (hover, focus, accordion, tabs,
 form validation) exercised in the browser; no console errors or failed network requests.
 - Overflow scan at 19 widths (320–1920 incl. 1263/1349), not only the design widths. (why: lessons/testing.md#all-widths)
+- Layout scans run with real scrollbars (`ignoreDefaultArgs: ["--hide-scrollbars"]`) and flag clipped content. (why: lessons/testing.md#real-scrollbars)
 - Every browser check first asserts the page rendered (11 sections) — never measure an error overlay. (why: lessons/testing.md#render-check)
 - After stopping a `next start` task on Windows, confirm the port is free before building. (why: lessons/testing.md#windows-orphan-server)
 - Valid demo-form submissions only with the route mocked or SMTP known absent. (why: lessons/testing.md#no-real-sends)

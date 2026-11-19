@@ -15,12 +15,17 @@ interface AudienceCarouselProps {
 /**
  * Role selector + card track (Figma 82:540 / 82:557). Selecting a role or
  * using the arrows scrolls its card into view (a swipeable track on narrow
- * screens; on desktop all cards fit and the selector just marks the role).
+ * screens and on laptops narrower than ~1366px; from there all three cards fit
+ * and the selector just marks the role).
  * Scrolling the track by hand keeps the selector in sync.
  */
 export function AudienceCarousel({ selectorLabel, roles, children }: AudienceCarouselProps) {
   const [active, setActive] = useState(0);
   const trackRef = useRef<HTMLUListElement>(null);
+  // While a button-driven scroll runs, the observer must not override the chosen role
+  // (when the track cannot scroll far enough, the last cards are visible together).
+  const programmatic = useRef(false);
+  const programmaticTimer = useRef<number | undefined>(undefined);
 
   const select = (index: number) => {
     const next = (index + roles.length) % roles.length;
@@ -28,6 +33,11 @@ export function AudienceCarousel({ selectorLabel, roles, children }: AudienceCar
     const track = trackRef.current;
     const card = track?.children[next] as HTMLElement | undefined;
     if (track && card) {
+      programmatic.current = true;
+      window.clearTimeout(programmaticTimer.current);
+      programmaticTimer.current = window.setTimeout(() => {
+        programmatic.current = false;
+      }, 900);
       track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: "smooth" });
     }
   };
@@ -38,18 +48,26 @@ export function AudienceCarousel({ selectorLabel, roles, children }: AudienceCar
     const observer = new IntersectionObserver(
       (entries) => {
         if (track.scrollWidth <= track.clientWidth) return;
+        if (programmatic.current) return;
         const visible = entries.find((entry) => entry.isIntersecting);
         if (visible) setActive(Array.from(track.children).indexOf(visible.target));
       },
       { root: track, threshold: 0.6 },
     );
     Array.from(track.children).forEach((child) => observer.observe(child));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(programmaticTimer.current);
+    };
   }, []);
 
   return (
-    <div className="flex flex-col gap-[32px] lg:flex-row lg:items-start lg:gap-[48px]">
-      <div className="flex flex-col gap-[20px] lg:w-[240px] lg:shrink-0">
+    <div className="flex flex-col gap-[32px] lg:flex-row lg:items-start min-[1366px]:gap-[48px]">
+      {/* (32px between selector and cards below 1366px, Figma 48px from there.) */}
+      {/* Desktop: the selector gives up width first (down to its longest label), then the
+          cards (tighter gaps below 1366px keep all three visible on 1280px laptops); only
+          below ~1250px do the cards stop fitting and the track scrolls like on phones. */}
+      <div className="flex flex-col gap-[20px] lg:min-w-[150px] lg:flex-[0_100_240px]">
         {selectorLabel ? (
           <p className="text-eyebrow text-[var(--color-foreground-muted)]">{selectorLabel}</p>
         ) : null}
@@ -94,10 +112,13 @@ export function AudienceCarousel({ selectorLabel, roles, children }: AudienceCar
 
       <ul
         ref={trackRef}
-        className="-mx-[var(--site-gutter)] flex snap-x snap-mandatory gap-[24px] overflow-x-auto scroll-px-[var(--site-gutter)] px-[var(--site-gutter)] [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0"
+        className="-mx-[var(--site-gutter)] flex snap-x snap-mandatory gap-[24px] overflow-x-auto lg:max-[1365px]:gap-[16px] scroll-px-[var(--site-gutter)] px-[var(--site-gutter)] [scrollbar-width:none] lg:mx-0 lg:min-w-0 lg:flex-[1_1_960px] lg:scroll-px-0 lg:px-0"
       >
         {children.map((card, index) => (
-          <li key={roles[index]?.key ?? index} className="flex w-[86%] max-w-[304px] shrink-0 snap-start sm:w-[304px]">
+          <li
+            key={roles[index]?.key ?? index}
+            className="flex w-[86%] max-w-[304px] shrink-0 snap-start sm:w-[304px] lg:w-auto lg:min-w-[280px] lg:shrink lg:basis-[304px]"
+          >
             {card}
           </li>
         ))}

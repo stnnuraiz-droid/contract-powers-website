@@ -163,6 +163,15 @@
   }
 }
 
+/* A narrow desktop window has a classic scrollbar (~15–17px) that 100vw/vw include but the
+   page column does not; leave room for it so headings still fit. Phones have overlay scrollbars. */
+@media (max-width: 767px) and (pointer: fine) {
+  :root {
+    --text-display-lg: clamp(24px, calc((100vw - 66px) / 11), 32px);
+    --text-card-title: clamp(16px, calc(8vw - 10px), 22px);
+  }
+}
+
 /* Very small phones (320–359). Must come after the phone block so these win. */
 @media (max-width: 359px) {
   :root {
@@ -170,6 +179,17 @@
     --text-price: 40px;
     --text-display-ml: 29px;      /* QUESTIONS? must fit 272px at 320 */
     --leading-display-ml: 35px;
+  }
+}
+
+/* Same, in a desktop window that narrow (zoomed in), where the scrollbar takes ~15px more. */
+@media (max-width: 359px) and (pointer: fine) {
+  :root {
+    --text-display-lg: clamp(22px, calc((100vw - 66px) / 11), 32px);
+    --text-plan-name: 20px;
+    --text-price: 36px;
+    --text-display-ml: 27px;
+    --leading-display-ml: 33px;
   }
 }
 
@@ -187,6 +207,12 @@
   --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-eyebrow: var(--font-eyebrow-face), var(--font-sans-face), sans-serif;
+}
+
+/* Dark page: browser scrollbars and form controls render dark, not as a white strip. */
+html {
+  color-scheme: dark;
+  scrollbar-color: var(--color-border) var(--color-surface-deep);
 }
 
 body {

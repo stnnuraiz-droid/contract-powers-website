@@ -8,6 +8,14 @@ fixed Figma column widths (`lg:w-[576px] shrink-0` ×2 = 1248px) overflowed ever
 scrollbar). The overflow scan now runs at 19 widths (320–1920, incl. 1263 and 1349) and also flags
 any heading/paragraph whose text is wider than its own box.
 
+<a id="real-scrollbars"></a>
+## Headless Chrome hides scrollbars — test with them (2026-11-19, T26)
+Playwright's Chrome runs with `--hide-scrollbars`, so the 19-width scan never saw what a Windows
+user sees: `lg` (min-width 1024) applies while only 1009px of layout is left, 100vw is ~15px wider
+than the column, and the page scrollbar was a light strip on the dark design. Launch with
+`ignoreDefaultArgs: ["--hide-scrollbars"]` for layout scans, and flag content clipped by an
+`overflow-hidden` section (the audience cards were cut, not scrolling, so the old scan passed).
+
 <a id="render-check"></a>
 ## A scan of an error page proves nothing (2026-11-18, T21)
 A JSX comment placed directly inside `cond ? ( … )` broke the parse; the dev server showed its error

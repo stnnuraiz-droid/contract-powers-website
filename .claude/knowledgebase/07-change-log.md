@@ -1,3 +1,30 @@
+### 2026-11-19 12:10 (+05) — Laptop audience cards, dark scrollbar, real-scrollbar QA (T26)
+**What**
+- Developer saw "still scroll" at 1280px (their laptop: 1920 screen at 150% → 1265px viewport).
+  Re-tested in real Chrome WITH classic scrollbars (earlier Playwright runs hid them):
+  - Audience cards (3 × 304 + gaps) did not fit at 1009–1340px: the third card was cut off at the
+    section edge and the arrows did nothing on desktop. Now the selector shrinks first (to 150px),
+    gaps tighten to 32/16px and card padding to 20px below 1366px, cards shrink to ≥ 280px; all three
+    fit from ~1250px; below that the track scrolls like on phones. Figma values unchanged at ≥ 1366.
+  - Arrows at 1024: Next from card 1 jumped to card 3 (the scroll observer overrode the button);
+    the observer now ignores button-driven scrolls.
+  - Page scrollbar was a light-grey strip on the dark page: `color-scheme: dark` + `scrollbar-color`.
+  - Fluid phone headings used 100vw, which includes a desktop scrollbar: with `pointer: fine`
+    (mouse, classic scrollbar) the fluid sizes leave ~17px room; ≤ 359px desktop overrides.
+
+**Where**
+- components/sections/{audience-carousel,audience-section}.tsx, app/globals.css, lessons/testing.md.
+
+**Why**
+- Reported by the developer in the browser.
+
+**Verified**
+- Gate green. On `next start` with real scrollbars: 41 widths (320–2560) — document width = viewport,
+  no element past the edge, no heading wider than its box, no clipped cards ("ALL CLEAN"); headless
+  19-width scan clean; audience slider at 1024/1280/1366/1440/1920: 1→2→3→1 with arrows, titles
+  fit, cards 304 + 24 gap at 1440 (Figma); section screenshots at 1280 read back; interaction
+  (FAQ, form, no broken images, only the mocked 500), menu (390/768), a11y and column-width tests pass.
+
 ### 2026-11-19 00:32 (+05) — Pre-launch review wave: security (Next 16.4.6), performance, robustness (T22–T25)
 **What**
 - Three independent reviewer agents (code, security, performance) read the whole branch; every finding
