@@ -52,7 +52,7 @@ export function TestimonialSectionComponent({ section, number }: TestimonialSect
   const logoHeight = 36;
 
   return (
-    <section id="customers" className="spine tst relative isolate bg-[var(--night-0)]">
+    <section id="customers" className="spine tst theme-island relative isolate bg-[var(--night-0)]">
       <div aria-hidden="true" className="tst-media">
         {/* Photo + traced SVG share one wrapper so they crop together (left −36%, width 136% hides the vent). */}
         <div className="tst-crop">

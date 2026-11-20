@@ -78,51 +78,54 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
   };
 
   return (
-    <header className={cn("site-header fixed inset-x-0 top-0 z-50", open && "is-open")}>
-      <div className="container-x relative flex h-[var(--header-h)] items-center justify-between gap-[24px]">
-        <Link href="/" aria-label="Contract Power home" className="relative z-10 shrink-0 rounded-[4px]">
-          <Image src={logoWhite} alt="" priority className="h-[40px] w-auto lg:h-[48px]" />
-        </Link>
-
-        <nav aria-label="Main" className="site-nav hidden lg:flex">
-          <ul className="flex items-center gap-[24px] xl:gap-[28px] 2xl:gap-[32px]">
-            {items.map((item) => (
-              <li key={item._key}>
-                <Link
-                  href={item.url ?? "#"}
-                  target={item.openInNewTab ? "_blank" : undefined}
-                  rel={item.openInNewTab ? "noopener noreferrer" : undefined}
-                  className="nav-link t-ui"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="relative z-10 flex items-center gap-[12px] lg:gap-[24px]">
-          {loginUrl ? (
-            <Link href={loginUrl} className="nav-link t-ui hidden lg:inline-flex">
-              Log in
-            </Link>
-          ) : null}
-          {/* Below 360px the logo, CTA and menu button don't fit one row; the CTA stays in the menu sheet. */}
-          <Link href={ctaUrl} className={cn("btn btn-primary btn-sm max-[359px]:hidden", open && "max-lg:hidden")}>
-            <span>{ctaLabel}</span>
-            <ArrowIcon className="btn-arrow" />
+    <header className={cn("site-header theme-island fixed inset-x-0 top-0 z-50", open && "is-open")}>
+      {/* Floating rounded bar: logo · links · log in + demo, all inside one pill. */}
+      <div className="container-x">
+        <div className="nav-pill">
+          <Link href="/" aria-label="Contract Power home" className="nav-logo">
+            <Image src={logoWhite} alt="" priority className="h-[34px] w-auto lg:h-[38px]" />
           </Link>
-          <button
-            ref={toggleRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
-            className="grid size-[40px] place-items-center rounded-[8px] border border-[var(--line-2)] text-[var(--text-1)] transition-colors hover:border-[var(--line-3)] hover:bg-[rgb(255_255_255/0.04)] lg:hidden"
-          >
-            {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
+
+          <nav aria-label="Main" className="site-nav hidden lg:flex">
+            <ul className="flex items-center gap-[4px]">
+              {items.map((item) => (
+                <li key={item._key}>
+                  <Link
+                    href={item.url ?? "#"}
+                    target={item.openInNewTab ? "_blank" : undefined}
+                    rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+                    className="nav-link t-ui"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="nav-actions">
+            {loginUrl ? (
+              <Link href={loginUrl} className="btn btn-quiet btn-sm hidden lg:inline-flex">
+                <span>Log in</span>
+              </Link>
+            ) : null}
+            {/* Below 360px the logo, CTA and menu button don't fit one row; the CTA stays in the menu sheet. */}
+            <Link href={ctaUrl} className={cn("btn btn-primary btn-sm max-[359px]:hidden", open && "max-lg:hidden")}>
+              <span>{ctaLabel}</span>
+              <ArrowIcon className="btn-arrow" />
+            </Link>
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((value) => !value)}
+              className="nav-menu-btn lg:hidden"
+            >
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -130,7 +133,7 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
         id="mobile-menu"
         ref={sheetRef}
         hidden={!open}
-        className="mobile-sheet fixed inset-x-0 bottom-0 top-[var(--header-h)] overflow-y-auto bg-[var(--night-0)] lg:hidden"
+        className="mobile-sheet fixed inset-x-0 bottom-0 top-[calc(var(--header-h)+20px)] overflow-y-auto bg-[var(--night-0)] lg:hidden"
       >
         <div className="container-x flex min-h-full flex-col pb-[32px] pt-[8px]">
           <nav aria-label="Main (mobile)" onClick={closeOnLink}>

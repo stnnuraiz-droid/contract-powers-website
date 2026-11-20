@@ -12,72 +12,60 @@ interface HeroSectionProps {
 }
 
 /**
- * Hero (design-spec §5.2, v2 imagery): a golden-hour renewable landscape — solar,
- * wind, battery storage and transmission in one frame — with a cited answer that
- * proves the product at a glance. The photo is the LCP element: opaque from the
- * first frame, never faded; only the supporting elements stagger in.
+ * Hero (v3): a golden-hour renewable landscape with a centred headline and side-by-side
+ * pill buttons, and a single "dock" along the bottom that holds the proof points and a
+ * live AI answer. Deliberately unlike the client's previous site (left-aligned copy +
+ * product screenshot). The photo is the LCP element: opaque from the first frame.
  */
 export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
   const { eyebrow, heading, subheading, primaryCta, stats } = section;
 
   return (
-    <section className="hero relative isolate flex min-h-[clamp(720px,100svh,980px)] flex-col justify-end overflow-hidden bg-[var(--night-0)]">
-      {/* Media: a golden-hour renewable landscape — solar, wind, battery storage and the grid in one frame. */}
+    <section className="hero theme-island relative isolate flex min-h-[clamp(720px,100svh,980px)] flex-col overflow-hidden bg-[var(--night-0)]">
       <div aria-hidden="true" className="hero-media absolute inset-0">
-        <GradedPhoto src={heroPhoto} exposure={1} sizes="100vw" priority quality={80} position="62% 50%" className="hero-photo" />
+        <GradedPhoto src={heroPhoto} exposure={1} sizes="100vw" priority quality={80} position="58% 62%" className="hero-photo" />
       </div>
-      {/* Placement scrim (not mirrored): text column left, bottom fade into the logos strip, top under the header. */}
       <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0 z-[6]" />
 
-      <div className="container-x relative z-10 pb-[56px] pt-[calc(var(--header-h)+80px)] lg:pb-[72px]">
-        <div className="relative">
-          <div className="max-w-[824px] pb-[56px] lg:pb-[72px]">
-            {eyebrow ? (
-              <p className="hero-capsule enter t-label" style={{ ["--i" as string]: 0 }}>
-                <span aria-hidden="true" className="node node-sm node-ping" />
-                <span>{eyebrow}</span>
-              </p>
-            ) : null}
-            {heading ? <h1 className="t-display-xl cms-lines mt-[24px] text-[var(--text-1)]">{heading}</h1> : null}
-            {subheading ? (
-              <p className="t-lead enter mt-[28px] max-w-[520px] text-[var(--text-2)]" style={{ ["--i" as string]: 1 }}>
-                {subheading}
-              </p>
-            ) : null}
-            <div className="enter mt-[40px] flex flex-col gap-[12px] sm:flex-row" style={{ ["--i" as string]: 2 }}>
-              {primaryCta?.label && primaryCta?.url ? (
-                <ButtonLink href={primaryCta.url} variant="primary" size="lg">
-                  {primaryCta.label}
-                </ButtonLink>
-              ) : null}
-              {siteCta?.label && siteCta?.url ? (
-                <ButtonLink href={siteCta.url} variant="glass" size="lg">
-                  {siteCta.label}
-                </ButtonLink>
-              ) : null}
-            </div>
-          </div>
-
-          <AnswerCard />
+      <div className="container-x relative z-10 flex flex-1 flex-col items-center pb-[32px] pt-[calc(var(--header-h)+72px)] text-center lg:pb-[40px] lg:pt-[calc(var(--header-h)+88px)]">
+        {eyebrow ? (
+          <p className="hero-capsule enter t-label" style={{ ["--i" as string]: 0 }}>
+            <span aria-hidden="true" className="node node-sm node-ping" />
+            <span>{eyebrow}</span>
+          </p>
+        ) : null}
+        {heading ? <h1 className="t-display-xl cms-lines hero-title mt-[24px] text-[var(--text-1)]">{heading}</h1> : null}
+        {subheading ? (
+          <p className="t-lead enter mx-auto mt-[24px] max-w-[600px] text-[var(--text-2)]" style={{ ["--i" as string]: 1 }}>
+            {subheading}
+          </p>
+        ) : null}
+        <div className="enter mb-[48px] mt-[36px] flex w-full flex-col items-stretch justify-center gap-[12px] sm:w-auto sm:flex-row sm:items-center" style={{ ["--i" as string]: 2 }}>
+          {primaryCta?.label && primaryCta?.url ? (
+            <ButtonLink href={primaryCta.url} variant="primary" size="lg">
+              {primaryCta.label}
+            </ButtonLink>
+          ) : null}
+          {siteCta?.label && siteCta?.url ? (
+            <ButtonLink href={siteCta.url} variant="glass" size="lg" arrow={false}>
+              {siteCta.label}
+            </ButtonLink>
+          ) : null}
         </div>
 
-        {/* Instrument strip: CMS stats on one hairline (the start of the live line). */}
-        <div className="hero-strip enter relative border-t border-[var(--line-2)]" style={{ ["--i" as string]: 3 }}>
+        {/* Dock: proof points + a live AI answer in one bar along the bottom. */}
+        <div className="hero-dock enter mt-auto w-full text-left" style={{ ["--i" as string]: 3 }}>
           {stats && stats.length > 0 ? (
-            <dl className="grid grid-cols-1 sm:grid-cols-3 lg:w-[calc(100%*8/12)]">
+            <dl className="hero-dock-stats">
               {stats.map((stat) => (
-                <div
-                  key={stat._key}
-                  className="flex flex-col gap-[8px] border-b border-[var(--line-1)] py-[16px] sm:border-b-0 sm:py-0 sm:pr-[24px] sm:pt-[20px] [&:not(:first-child)]:sm:border-l [&:not(:first-child)]:sm:border-[var(--line-1)] [&:not(:first-child)]:sm:pl-[24px]"
-                >
-                  <dt className="t-micro order-2 text-[var(--text-3)]">{stat.label}</dt>
-                  <dd className="t-num-m order-1 text-[var(--text-1)]">
-                    {stat.value ? <CountUp value={stat.value} /> : null}
-                  </dd>
+                <div key={stat._key} className="hero-dock-stat">
+                  <dt className="t-micro text-[var(--text-3)]">{stat.label}</dt>
+                  <dd className="t-num-m text-[var(--text-1)]">{stat.value ? <CountUp value={stat.value} /> : null}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
+          <AnswerChat />
         </div>
       </div>
     </section>
@@ -85,31 +73,23 @@ export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
 }
 
 /**
- * The product in one glance (fictional, illustrative data): a simple chat — the
- * user's question, ContractPower's answer, and the clause it came from.
+ * The product in one glance (fictional, illustrative data): the user's question,
+ * ContractPower's answer, and the clause it came from.
  */
-function AnswerCard() {
+function AnswerChat() {
   return (
-    <div className="hero-chat enter absolute bottom-0 right-0 hidden w-[372px] xl:block 2xl:w-[404px]" style={{ ["--i" as string]: 4 }}>
-      <div className="hero-chat-head">
-        <span className="hero-chat-avatar" aria-hidden="true">
-          <SparkIcon />
-        </span>
-        <span className="hero-chat-name">ContractPower AI</span>
-        <span className="hero-chat-live">
-          <span className="node node-sm" aria-hidden="true" /> Online
-        </span>
-      </div>
-
-      <p className="hero-chat-q hero-card-line" style={{ ["--l" as string]: 0 }}>
-        Is curtailment compensated after Year&nbsp;3?
-      </p>
-
-      <div className="hero-chat-a hero-card-line" style={{ ["--l" as string]: 1 }}>
-        <p>
+    <div className="hero-dock-chat">
+      <span className="hero-chat-avatar" aria-hidden="true">
+        <SparkIcon />
+      </span>
+      <div className="min-w-0">
+        <p className="hero-dock-q hero-card-line" style={{ ["--l" as string]: 0 }}>
+          Is curtailment compensated after Year&nbsp;3?
+        </p>
+        <p className="hero-dock-a hero-card-line" style={{ ["--l" as string]: 1 }}>
           Yes. Up to <strong>500 MWh</strong> a year at the PPA price. Anything beyond that cap isn&apos;t compensated.
         </p>
-        <span className="hero-chat-cite">
+        <span className="hero-chat-cite hero-card-line" style={{ ["--l" as string]: 2 }}>
           <DocIcon />
           Sunridge PPA · § 8.4(b) · p. 31
         </span>

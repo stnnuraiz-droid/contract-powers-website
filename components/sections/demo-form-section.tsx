@@ -23,7 +23,7 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
         <SectionLabel number={number} text={section.eyebrow} />
 
         <div className="demo-panel">
-          <div className="demo-visual">
+          <div className="demo-visual theme-island">
             {/* Transmission towers at sunset: the towers and sky fill the upper frame, the copy sits on the dark lower half. */}
             <GradedPhoto src={demoPhoto} exposure={1} sizes="(min-width: 1024px) 624px, 100vw" position="50% 40%" />
             <div aria-hidden="true" className="demo-scrim" />

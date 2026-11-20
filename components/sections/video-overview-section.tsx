@@ -28,7 +28,7 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
   const videoSrc = cmsVideoUrl || BUNDLED_VIDEO;
 
   return (
-    <section id="overview" className="spine wf relative bg-[var(--night-0)]">
+    <section id="overview" className="spine wf theme-island relative bg-[var(--night-0)]">
       {/* Band photo: top-down panel rows, graded, uniform scrim + fades into the page. */}
       <div aria-hidden="true" className="wf-media">
         <GradedPhoto src={solarRows} exposure={0.85} sizes="100vw" quality={70} position="50% 50%">

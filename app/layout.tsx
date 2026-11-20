@@ -45,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#05080e",
+  themeColor: "#0e0c0a",
   colorScheme: "dark",
 };
 
@@ -58,6 +58,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="warm"
       className={`${display.variable} ${sans.variable}`}
     >
       <body>

@@ -83,7 +83,7 @@
 }
 /* Bottom 30% scrim under the tile edge (spec §5.0). */
 .ab-feature-scrim {
-  background: linear-gradient(0deg, rgb(5 8 14 / 0.6) 0, transparent 30%);
+  background: linear-gradient(0deg, rgb(var(--bg-rgb) / 0.6) 0, transparent 30%);
 }
 
 /* Glass tag, top-left of each tile */
@@ -98,9 +98,9 @@
   margin: 0;
   padding: 4px 8px;
   border-radius: 4px;
-  background: rgb(8 13 21 / 0.86);
-  border: 1px solid rgb(255 255 255 / 0.1);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  background: rgb(var(--panel-rgb) / 0.86);
+  border: 1px solid rgb(var(--fg-rgb) / 0.1);
+  box-shadow: inset 0 1px 0 rgb(var(--fg-rgb) / 0.08);
   color: var(--text-2);
   white-space: nowrap;
 }
@@ -314,7 +314,7 @@
   top: -200px;
   height: 900px;
   /* Feathered: the gradient reaches zero well inside the box, so no edge is ever visible. */
-  background: radial-gradient(ellipse 50% 50% at 50% 46%, rgb(46 230 197 / 0.075), rgb(46 230 197 / 0.03) 55%, transparent 100%);
+  background: radial-gradient(ellipse 50% 50% at 50% 46%, rgb(var(--accent-rgb) / 0.075), rgb(var(--accent-rgb) / 0.03) 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
   pointer-events: none;
@@ -344,7 +344,7 @@
   right: 0;
   height: 1px;
   z-index: 3;
-  background: linear-gradient(90deg, transparent, rgb(46 230 197 / 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.4), transparent);
   pointer-events: none;
 }
 .pw-mobile {
@@ -414,7 +414,7 @@
   padding: 0 5px;
   border-radius: 4px;
   border: 1px solid var(--line-3);
-  background: rgb(255 255 255 / 0.03);
+  background: rgb(var(--fg-rgb) / 0.03);
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -508,7 +508,7 @@
   color: var(--text-3);
 }
 .pw-nav-item.is-active {
-  background: rgb(46 230 197 / 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
   color: var(--text-1);
 }
 .pw-nav-item.is-active::before {
@@ -607,7 +607,7 @@
 .pw-filter {
   padding: 0 8px 0 10px;
   border: 1px solid var(--line-2);
-  background: rgb(255 255 255 / 0.03);
+  background: rgb(var(--fg-rgb) / 0.03);
   color: var(--text-2);
 }
 .pw-filter svg {
@@ -618,7 +618,7 @@
 }
 .pw-export {
   padding: 0 12px;
-  border: 1px solid rgb(255 255 255 / 0.18);
+  border: 1px solid rgb(var(--fg-rgb) / 0.18);
   color: var(--text-1);
   font-weight: 500;
 }
@@ -836,8 +836,8 @@
   height: 22px;
   padding: 0 6px;
   border-radius: 4px;
-  background: rgb(46 230 197 / 0.08);
-  border: 1px solid rgb(46 230 197 / 0.24);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
   color: var(--current);
   font-family: var(--font-mono);
   font-size: 11px;

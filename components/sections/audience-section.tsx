@@ -75,7 +75,7 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
   const indexLabel = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="aud-card" data-spotlight>
+    <article className="aud-card theme-island" data-spotlight>
       <div aria-hidden="true" className="aud-media">
         <GradedPhoto src={photo.src} exposure={photo.exposure} position={photo.position} sizes="(min-width: 1024px) 34vw, 100vw" className="aud-photo" quality={75}>
           <div className="photo-layer aud-scrim" />

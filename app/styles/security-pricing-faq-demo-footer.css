@@ -307,13 +307,13 @@
 /* Connectors */
 .sec .sec-hub-wire {
   fill: none;
-  stroke: rgb(46 230 197 / 0.3);
+  stroke: rgb(var(--accent-rgb) / 0.3);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 .sec .sec-hub-end {
   fill: var(--night-0);
-  stroke: rgb(46 230 197 / 0.5);
+  stroke: rgb(var(--accent-rgb) / 0.5);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
@@ -399,8 +399,8 @@
 }
 .price .price-cell.is-hl {
   background: var(--surface-2);
-  border-color: rgb(46 230 197 / 0.28);
-  box-shadow: var(--e2-shadow), 0 -24px 64px -32px rgb(46 230 197 / 0.45);
+  border-color: rgb(var(--accent-rgb) / 0.28);
+  box-shadow: var(--e2-shadow), 0 -24px 64px -32px rgb(var(--accent-rgb) / 0.45);
 }
 /* Energized top edge: the flow gradient, inset from the corner radius. */
 .price .price-cell.is-hl::before {
@@ -441,7 +441,7 @@
     margin-block: -16px;
     padding-block: calc(var(--pad) + 16px);
     background: var(--surface-2);
-    border: 1px solid rgb(46 230 197 / 0.28);
+    border: 1px solid rgb(var(--accent-rgb) / 0.28);
     border-radius: 16px;
   }
   .price .price-cell.is-hl.is-first {
@@ -495,7 +495,7 @@
   min-width: 0;
   height: 6px;
   border-radius: 1px;
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(var(--fg-rgb) / 0.08);
 }
 .price .price-seg.is-lit {
   background: var(--current);
@@ -643,7 +643,7 @@
   content: "";
 }
 .faq .faq-summary:hover {
-  background: rgb(255 255 255 / 0.015);
+  background: rgb(var(--fg-rgb) / 0.015);
 }
 .faq .faq-summary:focus-visible {
   border-radius: 8px;
@@ -790,8 +790,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgb(5 8 14 / 0.5) 0, transparent 96px),
-    linear-gradient(0deg, rgb(5 8 14 / 0.94) 0%, rgb(5 8 14 / 0.82) 34%, rgb(5 8 14 / 0.2) 58%, transparent 70%);
+    linear-gradient(180deg, rgb(var(--bg-rgb) / 0.5) 0, transparent 96px),
+    linear-gradient(0deg, rgb(var(--bg-rgb) / 0.94) 0%, rgb(var(--bg-rgb) / 0.82) 34%, rgb(var(--bg-rgb) / 0.2) 58%, transparent 70%);
 }
 .demo .demo-fig {
   position: absolute;
@@ -938,7 +938,7 @@
 .demo .demo-input:focus-visible {
   border-color: var(--current);
   border-radius: 8px;
-  box-shadow: 0 0 0 3px rgb(46 230 197 / 0.18);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.18);
 }
 .demo .demo-input[aria-invalid="true"] {
   border-color: var(--critical);
@@ -1013,7 +1013,7 @@
   margin-bottom: 8px;
 }
 .demo .demo-success-ring {
-  fill: rgb(46 230 197 / 0.08);
+  fill: rgb(var(--accent-rgb) / 0.08);
   stroke: var(--current);
   stroke-width: 1.5;
   stroke-dasharray: 1;
@@ -1310,7 +1310,7 @@
   z-index: 2;
   height: 150px;
   pointer-events: none;
-  background: linear-gradient(0deg, var(--night-0) 0%, rgb(5 8 14 / 0.86) 50%, transparent 100%);
+  background: linear-gradient(0deg, var(--night-0) 0%, rgb(var(--bg-rgb) / 0.86) 50%, transparent 100%);
 }
 .foot .foot-bar {
   z-index: 3;
@@ -1465,7 +1465,7 @@
   height: 28px;
   padding: 0 10px;
   border-radius: 6px;
-  border: 1px solid rgb(255 255 255 / 0.18);
+  border: 1px solid rgb(var(--fg-rgb) / 0.18);
   font-size: 12px;
   font-weight: 500;
   color: var(--text-1);
@@ -1496,7 +1496,7 @@
   transition: background-color 200ms var(--ease-std);
 }
 .ip .ip-row:hover {
-  background: rgb(255 255 255 / 0.02);
+  background: rgb(var(--fg-rgb) / 0.02);
 }
 .ip .ip-src {
   display: flex;
@@ -1511,7 +1511,7 @@
   height: 36px;
   flex: none;
   border-radius: 8px;
-  background: rgb(255 255 255 / 0.04);
+  background: rgb(var(--fg-rgb) / 0.04);
   border: 1px solid var(--line-2);
 }
 .ip .ip-logo img {
@@ -1565,7 +1565,7 @@
 }
 .ip .ip-status-enforced .ip-dot {
   background: var(--current);
-  box-shadow: 0 0 0 3px rgb(46 230 197 / 0.14);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.14);
 }
 .ip .ip-status-sync {
   flex-direction: column;
@@ -1581,7 +1581,7 @@
   position: relative;
   height: 3px;
   border-radius: 2px;
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(var(--fg-rgb) / 0.08);
   overflow: hidden;
 }
 .ip .ip-progress i {
@@ -1617,7 +1617,7 @@
 /* Live activity */
 .ip .ip-activity {
   padding: 16px 20px 20px;
-  background: rgb(255 255 255 / 0.015);
+  background: rgb(var(--fg-rgb) / 0.015);
 }
 .ip .ip-activity-head {
   display: flex;

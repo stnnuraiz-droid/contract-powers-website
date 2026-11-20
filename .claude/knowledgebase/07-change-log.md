@@ -1,3 +1,27 @@
+### 2026-11-20 23:00 (+05) — Differentiate from the client's old site: warm dark theme, floating nav, centred hero
+**What**
+- Compared section by section with contractpower.ai (the client's current site): both were all-dark
+  navy with a cool accent, dark product shots and card grids. Built two candidates on the real site
+  (light; warm dark) via a tokenised theme system; the developer chose **warm dark**.
+- Theme system: every colour now comes from per-theme base values (`--bg-rgb`, `--fg-rgb`,
+  `--accent-rgb`, `--panel-rgb`, surfaces, text, accent) with derived values recomputed per scope;
+  `<html data-theme="warm">` (charcoal #0E0C0A, gold #F2A93B). Light and night themes remain
+  available; `.theme-island` keeps photo sections dark inside a light page.
+- Floating rounded navigation bar (logo · links · Log in + demo inside one pill); pill buttons
+  site-wide with the primary arrow in its own circle; centred hero with a bottom "dock" (stats + live
+  AI answer) instead of the old left-aligned copy + product shot.
+- Earlier today, from team feedback: no decorative lines, no mono font, no em dashes (site + CMS),
+  number pills for section labels, smooth + full-HD overview video (now re-coloured gold).
+
+**Why**
+- Client feedback: the new site still resembled the old one it replaces.
+
+**Verified**
+- tsc, lint, build green. On `next start`: overflow scan at 9 widths (only the hidden screen-reader
+  line flagged), a11y (1 h1, no skips, all controls named — the play button via aria-labelledby),
+  functional suite (FAQ, form states with mocked route, tabs, reduced motion), screenshots of every
+  section at 1440 and the header/hero at 1440/1280/390 + mobile menu.
+
 ### 2026-11-19 21:55 (+05) — "Live Line" redesign (branch feature/redesign, not merged)
 **What**
 - Client + team rejected the first design and three quick concepts ("junior"). Research (contractpower.ai,

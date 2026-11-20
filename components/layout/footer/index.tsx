@@ -22,7 +22,7 @@ export function Footer({ settings }: FooterProps) {
   const legalLinks = footer?.legalLinks ?? [];
 
   return (
-    <footer className="foot">
+    <footer className="foot theme-island">
       <div className="container-x">
         <div className="foot-grid grid-12">
           <div className="foot-brand">
