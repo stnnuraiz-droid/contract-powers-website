@@ -79,6 +79,9 @@ async function run() {
       { key: "madison", name: "Madison Energy Infrastructure", file: "madison-energy.png" },
       { key: "catalyze", name: "Catalyze", file: "catalyze.png" },
       { key: "envision", name: "Envision", file: "envision.png" },
+      // From the Figma file's second (hidden) logo row, cut out onto transparency.
+      { key: "cams", name: "CAMS — Consolidated Asset Management Services", file: "cams.png" },
+      { key: "clean-energy-counsel", name: "Clean Energy Counsel", file: "clean-energy-counsel.png" },
     ].map(async ({ key, name, file }) => ({
       _key: key,
       _type: "customerLogo",

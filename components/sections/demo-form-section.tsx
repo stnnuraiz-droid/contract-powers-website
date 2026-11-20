@@ -1,4 +1,4 @@
-import substationPhoto from "@/assets/photos/substation-dusk.jpg";
+import demoPhoto from "@/assets/photos/towers-sunset.jpg";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { SectionLabel } from "@/components/ui/section-label";
 import type { DemoFormSection } from "@/types/sections";
@@ -24,10 +24,10 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
 
         <div className="demo-panel">
           <div className="demo-visual">
-            {/* Substation at dusk: the equipment fills the upper frame, the copy sits on the dark lower half. */}
-            <GradedPhoto src={substationPhoto} exposure={1} sizes="(min-width: 1024px) 624px, 100vw" position="38% 35%" />
+            {/* Transmission towers at sunset: the towers and sky fill the upper frame, the copy sits on the dark lower half. */}
+            <GradedPhoto src={demoPhoto} exposure={1} sizes="(min-width: 1024px) 624px, 100vw" position="50% 40%" />
             <div aria-hidden="true" className="demo-scrim" />
-            <p className="demo-fig fig-caption">FIG. 07 — Substation, dusk</p>
+            <p className="demo-fig fig-caption">FIG. 07 — Transmission, sunset</p>
             <div className="demo-copy">
               {section.heading ? (
                 <h2 id="demo-heading" className="t-display-l cms-lines demo-h2 text-[var(--text-1)]">

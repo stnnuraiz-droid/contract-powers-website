@@ -7,6 +7,10 @@ import { VideoDialogButton } from "@/components/ui/video-dialog-button";
 import { cn } from "@/lib/utils/cn";
 import type { VideoOverviewSection } from "@/types/sections";
 
+/** Bundled walkthrough shown when the CMS `videoUrl` is empty (a CMS URL, e.g. a YouTube link, always wins). */
+const BUNDLED_VIDEO = "/media/contractpower-overview.webm";
+const BUNDLED_VIDEO_POSTER = "/media/contractpower-overview-poster.jpg";
+
 interface VideoOverviewSectionProps {
   section: VideoOverviewSection;
   number?: number;
@@ -14,14 +18,15 @@ interface VideoOverviewSectionProps {
 
 /**
  * §03 Workflow band (design-spec §5.6): a quiet graded "flow" texture, the CMS
- * heading (and the video card when a URL exists), then three steps hung from one
+ * heading and the video card (the CMS URL, else the bundled walkthrough), then three steps hung from one
  * live bus. The bus energizes on view, a packet runs along it and the nodes light
  * in sequence. The CMS poster image is deliberately ignored (local art-directed
  * photos only — the live site shares the CMS).
  */
 export function VideoOverviewSectionComponent({ section, number }: VideoOverviewSectionProps) {
   const { eyebrow, heading, videoUrl, playLabel, playCaption, steps } = section;
-  const hasVideo = Boolean(videoUrl?.trim());
+  const cmsVideoUrl = videoUrl?.trim();
+  const videoSrc = cmsVideoUrl || BUNDLED_VIDEO;
 
   return (
     <section id="overview" className="spine wf relative bg-[var(--night-0)]">
@@ -33,31 +38,26 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
       </div>
 
       <div className="container-x band-y relative z-10">
-        <div className={cn("wf-head grid-12 items-start gap-y-[40px]", hasVideo && "wf-head-video")}>
-          <div className={cn("wf-head-text col-span-full", hasVideo ? "xl:col-span-6" : "xl:col-span-8")}>
+        <div className="wf-head grid-12 items-start gap-y-[40px]">
+          <div className="wf-head-text col-span-full xl:col-span-6">
             <SectionLabel number={number} text={eyebrow} />
             {heading ? <h2 className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]">{heading}</h2> : null}
           </div>
 
-          {hasVideo ? (
-            <div className="col-span-full xl:col-span-5 xl:col-start-8" data-reveal>
-              <VideoDialogButton
-                videoUrl={videoUrl}
-                label={playLabel}
-                caption={playCaption}
-                tag="FIG. 05 — Substation"
-                poster={
-                  <GradedPhoto src={substation} exposure={1} sizes="(min-width: 1280px) 506px, 100vw" position="35% 40%" quality={75}>
-                    <div className="photo-layer vid-scrim" />
-                  </GradedPhoto>
-                }
-              />
-            </div>
-          ) : (
-            <p className="t-lead wf-lead col-span-full xl:col-span-5 xl:col-start-8 xl:mt-[40px] xl:self-start">
-              Upload your agreements, ask in plain language, and turn every answer into an owned obligation, all in one workspace.
-            </p>
-          )}
+          <div className="col-span-full xl:col-span-5 xl:col-start-8" data-reveal>
+            <VideoDialogButton
+              videoUrl={videoSrc}
+              videoPoster={cmsVideoUrl ? undefined : BUNDLED_VIDEO_POSTER}
+              label={playLabel}
+              caption={playCaption}
+              tag="FIG. 05 — Substation"
+              poster={
+                <GradedPhoto src={substation} exposure={1} sizes="(min-width: 1280px) 506px, 100vw" position="35% 40%" quality={75}>
+                  <div className="photo-layer vid-scrim" />
+                </GradedPhoto>
+              }
+            />
+          </div>
         </div>
 
         {steps && steps.length > 0 ? (
@@ -81,8 +81,6 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
             </ol>
           </div>
         ) : null}
-
-        {!hasVideo ? <p className="fig-caption wf-fig">FIG. 05 — Solar array, top-down</p> : null}
       </div>
     </section>
   );

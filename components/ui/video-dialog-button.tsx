@@ -12,14 +12,20 @@ interface VideoDialogButtonProps {
   poster?: React.ReactNode;
   /** Plate caption on the poster, e.g. "FIG. 05 — Substation". */
   tag?: string;
+  /** Poster image for the dialog's <video> (self-hosted files only), e.g. "/media/x-poster.jpg". */
+  videoPoster?: string;
 }
 
-/** YouTube / Vimeo links become embed URLs; anything else plays in <video>. */
+/**
+ * YouTube / Vimeo links become embed URLs. Self-hosted files (a root-relative path,
+ * or .webm / .mp4 / .m4v / .ogv) and anything else unrecognised play in <video>.
+ */
 function toEmbed(url: string): { kind: "iframe" | "video"; src: string } {
   const youtube = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   if (youtube) return { kind: "iframe", src: `https://www.youtube-nocookie.com/embed/${youtube[1]}?autoplay=1&rel=0` };
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vimeo) return { kind: "iframe", src: `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1` };
+  // Self-hosted file: played natively (this also covers "/media/…" paths and any other direct URL).
   return { kind: "video", src: url };
 }
 
@@ -41,7 +47,7 @@ function PlayControl() {
  * native modal <dialog> (Esc / backdrop / close button dismiss it, and closing
  * unloads the player so playback stops). Without one it renders as a static visual.
  */
-export function VideoDialogButton({ videoUrl, label, caption, poster, tag }: VideoDialogButtonProps) {
+export function VideoDialogButton({ videoUrl, label, caption, poster, tag, videoPoster }: VideoDialogButtonProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
   const labelId = useId();
@@ -92,15 +98,23 @@ export function VideoDialogButton({ videoUrl, label, caption, poster, tag }: Vid
     if (player) {
       player.innerHTML = "";
       const element = document.createElement(embed.kind === "iframe" ? "iframe" : "video");
-      element.src = embed.src;
       element.className = "size-full";
       if (element instanceof HTMLIFrameElement) {
+        element.src = embed.src;
         element.allow = "autoplay; fullscreen; picture-in-picture";
         element.allowFullscreen = true;
         element.title = label ?? "Platform overview video";
       } else {
+        // Self-hosted file. Muted + playsInline so autoplay is allowed on every browser (the film is silent).
+        element.className = "size-full object-contain";
+        element.muted = true;
+        element.playsInline = true;
         element.controls = true;
         element.autoplay = true;
+        element.preload = "metadata";
+        if (videoPoster) element.poster = videoPoster;
+        element.setAttribute("aria-label", label ?? "Platform overview video");
+        element.src = embed.src;
       }
       player.append(element);
     }
