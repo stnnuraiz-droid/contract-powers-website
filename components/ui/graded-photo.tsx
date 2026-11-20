@@ -34,7 +34,7 @@ export function GradedPhoto({
   className,
   imgClassName,
   children,
-  grain = true,
+  grain = false,
   quality,
 }: GradedPhotoProps) {
   return (

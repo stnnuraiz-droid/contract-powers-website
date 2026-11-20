@@ -49,6 +49,7 @@ function PlayControl() {
 export function VideoDialogButton({ videoUrl, label, caption, poster, tag, videoPoster }: VideoDialogButtonProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const labelId = useId();
   const embed = videoUrl ? toEmbed(videoUrl) : null;
 
@@ -92,35 +93,56 @@ export function VideoDialogButton({ videoUrl, label, caption, poster, tag, video
     );
   }
 
+  /**
+   * Self-hosted files get one <video> that is created early (on hover / focus / touch of
+   * the play button) with preload="auto", so playback starts instantly on click and a
+   * reopen doesn't re-download. Closing pauses it. Embeds (YouTube/Vimeo) are created on
+   * open and removed on close as before.
+   */
+  const ensureVideo = () => {
+    const player = playerRef.current;
+    if (!player || embed.kind !== "video") return null;
+    if (videoRef.current) return videoRef.current;
+    const element = document.createElement("video");
+    // Muted + playsInline so autoplay is allowed on every browser (the film is silent).
+    element.className = "size-full object-contain";
+    element.muted = true;
+    element.playsInline = true;
+    element.controls = true;
+    element.preload = "auto";
+    if (videoPoster) element.poster = videoPoster;
+    element.setAttribute("aria-label", label ?? "Platform overview video");
+    element.src = embed.src;
+    player.append(element);
+    videoRef.current = element;
+    return element;
+  };
+
   const open = () => {
     const player = playerRef.current;
-    if (player) {
+    if (player && embed.kind === "iframe") {
       player.innerHTML = "";
-      const element = document.createElement(embed.kind === "iframe" ? "iframe" : "video");
-      element.className = "size-full";
-      if (element instanceof HTMLIFrameElement) {
-        element.src = embed.src;
-        element.allow = "autoplay; fullscreen; picture-in-picture";
-        element.allowFullscreen = true;
-        element.title = label ?? "Platform overview video";
-      } else {
-        // Self-hosted file. Muted + playsInline so autoplay is allowed on every browser (the film is silent).
-        element.className = "size-full object-contain";
-        element.muted = true;
-        element.playsInline = true;
-        element.controls = true;
-        element.autoplay = true;
-        element.preload = "metadata";
-        if (videoPoster) element.poster = videoPoster;
-        element.setAttribute("aria-label", label ?? "Platform overview video");
-        element.src = embed.src;
-      }
-      player.append(element);
+      const frame = document.createElement("iframe");
+      frame.className = "size-full";
+      frame.src = embed.src;
+      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.title = label ?? "Platform overview video";
+      player.append(frame);
     }
     dialogRef.current?.showModal();
+    const video = ensureVideo();
+    if (video) {
+      video.currentTime = 0;
+      void video.play().catch(() => {});
+    }
   };
 
   const unload = () => {
+    if (embed.kind === "video") {
+      videoRef.current?.pause();
+      return;
+    }
     if (playerRef.current) playerRef.current.innerHTML = "";
   };
 
@@ -131,6 +153,9 @@ export function VideoDialogButton({ videoUrl, label, caption, poster, tag, video
         <button
           type="button"
           onClick={open}
+          onPointerEnter={ensureVideo}
+          onFocus={ensureVideo}
+          onTouchStart={ensureVideo}
           aria-haspopup="dialog"
           aria-labelledby={label ? labelId : undefined}
           aria-label={label ? undefined : "Play video"}

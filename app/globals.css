@@ -528,10 +528,8 @@ section[id],
 
 .btn-glass {
   color: var(--text-1);
-  background: rgb(8 13 21 / 0.6);
+  background: rgb(8 13 21 / 0.78);
   border: 1px solid rgb(255 255 255 / 0.18);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 .btn-glass:hover {
@@ -593,10 +591,8 @@ section[id],
   box-shadow: var(--e2-shadow);
 }
 .glass {
-  background: var(--glass);
+  background: rgb(8 13 21 / 0.86);
   border: 1px solid rgb(255 255 255 / 0.1);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
   box-shadow: var(--e3-shadow);
 }
 
@@ -764,8 +760,7 @@ section[id],
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgb(10 30 48 / 0.18), rgb(5 8 14 / 0.12));
-  mix-blend-mode: multiply;
+  background: linear-gradient(180deg, rgb(10 30 48 / 0.12), rgb(5 8 14 / 0.08));
   pointer-events: none;
 }
 .photo > .photo-layer {
@@ -992,8 +987,8 @@ section[id],
   position: absolute;
   inset: 0;
   background: rgb(5 8 14 / 0.72);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line-1);
   pointer-events: none;
 }
@@ -1046,11 +1041,6 @@ section[id],
 
 .hero-flip {
   scale: -1 1; /* art direction: big tower to the right, sky behind the text */
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-media {
-    animation: ken-burns 24s var(--ease-io) infinite alternate;
-  }
 }
 .hero-energy {
   background: radial-gradient(40% 50% at 28% 30%, rgb(46 230 197 / 0.06), transparent 70%); /* mirrored: lands at 72% on screen */
@@ -1133,18 +1123,14 @@ section[id],
   padding: 0 12px 0 10px;
   border-radius: 999px;
   color: var(--text-1);
-  background: rgb(8 13 21 / 0.6);
+  background: rgb(8 13 21 / 0.78);
   border: 1px solid rgb(255 255 255 / 0.12);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 /* Hero chat card — simple, friendly product moment (v2). */
 .hero-chat {
   padding: 18px;
   border-radius: 18px;
-  background: rgb(10 15 24 / 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+  background: rgb(10 15 24 / 0.9);
   border: 1px solid rgb(255 255 255 / 0.12);
   box-shadow:
     0 30px 60px -20px rgb(0 0 0 / 0.6),
