@@ -661,19 +661,10 @@
   color: var(--text-3);
   transition: color 200ms var(--ease-std);
 }
-.faq .faq-dot {
-  width: 7px;
-  height: 7px;
-}
-.faq .faq-item .faq-dot::after {
-  opacity: 0;
-  transition: opacity 200ms var(--ease-std);
-}
-.faq .faq-item[open] .faq-index {
-  color: var(--current);
-}
-.faq .faq-item[open] .faq-dot::after {
-  opacity: 1;
+.faq .faq-item[open] .faq-num {
+  background: var(--current);
+  color: var(--on-current);
+  box-shadow: none;
 }
 
 .faq .faq-question {

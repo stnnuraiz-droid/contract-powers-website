@@ -17,9 +17,10 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
       {items.map((item, i) => (
         <details key={item._key} name="faq" className="faq-item" open={i === 0}>
           <summary className="faq-summary">
-            <span className="faq-index t-micro">
-              <span aria-hidden="true" className="node faq-dot" />
-              <span>{String(i + 1).padStart(2, "0")}</span>
+            <span className="faq-index">
+              <span aria-hidden="true" className="num-badge num-badge-soft faq-num">
+                {String(i + 1).padStart(2, "0")}
+              </span>
             </span>
             <span className="t-title-m faq-question">{item.question}</span>
             <span aria-hidden="true" className="faq-toggle">

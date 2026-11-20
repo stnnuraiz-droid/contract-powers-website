@@ -85,8 +85,9 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
 
       <div className="aud-top">
         {card.role ? (
-          <p aria-hidden="true" className="aud-role glass t-micro">
-            {indexLabel} — {card.role}
+          <p aria-hidden="true" className="aud-role glass">
+            <span className="num-badge">{indexLabel}</span>
+            <span>{card.role}</span>
           </p>
         ) : null}
         <Telemetry index={index} />

@@ -1178,3 +1178,29 @@ body:has(.vid-dialog[open]) {
 .aud-card {
   isolation: isolate;
 }
+
+/* ── Lead fix (no decorative lines): steps no longer hang from a bus, so drop its offsets. ── */
+.wf-steps .wf-step {
+  padding: 0;
+}
+@media (min-width: 1280px) {
+  .wf-flow {
+    margin-top: 96px;
+  }
+}
+
+/* Numbered labels use the site's number pill. */
+.wf-step .wf-step-label {
+  color: inherit;
+}
+.aud-top .aud-role {
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 4px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}

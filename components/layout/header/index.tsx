@@ -80,7 +80,7 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
   return (
     <header className={cn("site-header fixed inset-x-0 top-0 z-50", open && "is-open")}>
       <div className="container-x relative flex h-[var(--header-h)] items-center justify-between gap-[24px]">
-        <Link href="/" aria-label="Contract Power — home" className="relative z-10 shrink-0 rounded-[4px]">
+        <Link href="/" aria-label="Contract Power home" className="relative z-10 shrink-0 rounded-[4px]">
           <Image src={logoWhite} alt="" priority className="h-[40px] w-auto lg:h-[48px]" />
         </Link>
 

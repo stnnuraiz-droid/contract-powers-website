@@ -107,7 +107,7 @@ function AnswerCard() {
 
       <div className="hero-chat-a hero-card-line" style={{ ["--l" as string]: 1 }}>
         <p>
-          Yes — up to <strong>500 MWh</strong> a year at the PPA price. Anything beyond that cap isn&apos;t compensated.
+          Yes. Up to <strong>500 MWh</strong> a year at the PPA price. Anything beyond that cap isn&apos;t compensated.
         </p>
         <span className="hero-chat-cite">
           <DocIcon />

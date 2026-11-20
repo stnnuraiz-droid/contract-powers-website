@@ -80,7 +80,7 @@ async function run() {
       { key: "catalyze", name: "Catalyze", file: "catalyze.png" },
       { key: "envision", name: "Envision", file: "envision.png" },
       // From the Figma file's second (hidden) logo row, cut out onto transparency.
-      { key: "cams", name: "CAMS — Consolidated Asset Management Services", file: "cams.png" },
+      { key: "cams", name: "CAMS (Consolidated Asset Management Services)", file: "cams.png" },
       { key: "clean-energy-counsel", name: "Clean Energy Counsel", file: "clean-energy-counsel.png" },
     ].map(async ({ key, name, file }) => ({
       _key: key,
@@ -197,7 +197,7 @@ async function run() {
     title: "Home",
     slug: { _type: "slug", current: "home" },
     seo: {
-      metaTitle: "Contract Power — AI contract intelligence for renewable energy",
+      metaTitle: "Contract Power | AI contract intelligence for renewable energy",
       metaDescription:
         "Understand your agreements. Track what matters. Give your energy portfolio a clearer path forward.",
       allowSearchEngineIndexing: true,
@@ -227,7 +227,7 @@ async function run() {
         heading: "Built for the\npeople behind\nclean energy.",
         paragraphs: [
           "Your portfolio runs on agreements. ContractPower brings the important language, obligations and risks into a workflow your team can actually use.",
-          "For asset managers, deal teams, legal and finance—working across solar, wind and storage.",
+          "For asset managers, deal teams, legal and finance, working across solar, wind and storage.",
         ],
         cta: { label: "Explore ContractPower", url: "#platform" },
         featureImage: aboutTeams,
@@ -434,7 +434,7 @@ async function run() {
         companyLabel: "Company",
         companyPlaceholder: "Company name",
         submitLabel: "Request a demo",
-        successMessage: "Thanks — we have your request and will be in touch shortly.",
+        successMessage: "Thanks, we have your request and will be in touch shortly.",
       },
     ],
   });

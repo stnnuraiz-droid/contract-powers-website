@@ -82,7 +82,7 @@ export function PlatformSectionComponent({ section, number }: PlatformSectionPro
                     <li key={tool._key} className="card pf-tool" data-spotlight>
                       <div className="pf-tool-head">
                         <span className="icon-tile">{Icon ? <Icon /> : null}</span>
-                        <span aria-hidden="true" className="pf-idx t-micro">
+                        <span aria-hidden="true" className="pf-idx num-badge num-badge-soft">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                       </div>

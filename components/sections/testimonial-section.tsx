@@ -116,7 +116,7 @@ export function TestimonialSectionComponent({ section, number }: TestimonialSect
           ) : null}
         </figure>
 
-        <p className="fig-caption tst-fig">FIG. 06 — Offshore wind, Irish Sea</p>
+        <p className="fig-caption tst-fig">FIG. 06 · Offshore wind, Irish Sea</p>
       </div>
     </section>
   );

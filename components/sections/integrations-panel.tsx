@@ -30,11 +30,11 @@ const DETAILS: Record<string, SourceDetail> = {
   "rest api": { scope: "2 active keys · read/write", volume: "1.9k calls / day", status: { kind: "ok", text: "Last call 4 min ago" } },
 };
 
-const FALLBACK: SourceDetail = { scope: "Connected workspace", volume: "—", status: { kind: "ok", text: "Connected" } };
+const FALLBACK: SourceDetail = { scope: "Connected workspace", volume: "Connected", status: { kind: "ok", text: "Connected" } };
 
 const ACTIVITY = [
   { source: "SharePoint", text: "HollowCreek_LGIA_Amendment-2.pdf added", meta: "4 obligations extracted", time: "2 min" },
-  { source: "Outlook", text: "Curtailment notice received — Cedar Flats BESS", meta: "Linked to PPA § 8.4(b)", time: "9 min" },
+  { source: "Outlook", text: "Curtailment notice received for Cedar Flats BESS", meta: "Linked to PPA § 8.4(b)", time: "9 min" },
   { source: "Box", text: "36 executed agreements indexed", meta: "Batch 3 of 4", time: "14 min" },
 ];
 

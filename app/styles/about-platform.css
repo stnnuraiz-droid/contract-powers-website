@@ -1561,3 +1561,9 @@
     opacity: 0;
   }
 }
+
+/* Lead fix: tool numbers use the site's number badge (the badge sets its own size and colour). */
+.pf-tool .pf-idx.num-badge {
+  color: var(--text-2);
+  line-height: 1;
+}

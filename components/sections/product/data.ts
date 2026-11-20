@@ -26,7 +26,7 @@ export const KPIS: Kpi[] = [
   { id: "projects", label: "Projects", value: "18", delta: "+2 QoQ", trend: "up", spark: [34, 34, 38, 38, 42, 46, 46, 52, 58, 58, 66, 72] },
   { id: "tracked", label: "Obligations tracked", value: "312", delta: "+41", trend: "up", spark: [20, 26, 30, 34, 33, 42, 48, 52, 58, 66, 74, 84] },
   { id: "overdue", label: "Overdue", value: "5", tone: "critical", delta: "−3", trend: "down", good: true, spark: [78, 70, 74, 62, 66, 54, 58, 46, 44, 38, 30, 26], sparkTone: "critical" },
-  { id: "due30", label: "Due ≤ 30 days", value: "23", tone: "high", delta: "—", trend: "flat", spark: [44, 52, 48, 56, 50, 58, 54, 60, 52, 58, 56, 60] },
+  { id: "due30", label: "Due ≤ 30 days", value: "23", tone: "high", delta: "0", trend: "flat", spark: [44, 52, 48, 56, 50, 58, 54, 60, 52, 58, 56, 60] },
 ];
 
 export type Severity = "critical" | "high" | "medium" | "low";

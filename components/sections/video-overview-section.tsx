@@ -49,7 +49,7 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
               videoPoster={cmsVideoUrl ? undefined : BUNDLED_VIDEO_POSTER}
               label={playLabel}
               caption={playCaption}
-              tag="FIG. 05 — Substation"
+              tag="FIG. 05 · Substation"
               poster={
                 <GradedPhoto src={substation} exposure={1} sizes="(min-width: 1280px) 506px, 100vw" position="35% 40%" quality={75}>
                   <div className="photo-layer vid-scrim" />
@@ -64,7 +64,7 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
             <ol className="wf-steps">
               {steps.map((step, index) => (
                 <li key={step._key} className="wf-step" data-reveal>
-                  {step.label ? <p className="t-label wf-step-label">{step.label}</p> : null}
+                  {step.label ? <StepLabel label={step.label} fallbackNumber={index + 1} /> : null}
                   {step.description ? <p className="t-title-m wf-step-desc">{step.description}</p> : null}
                   <Vignette index={index} />
                 </li>
@@ -75,6 +75,14 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
       </div>
     </section>
   );
+}
+
+/** CMS step labels read "01 / UPLOAD" — shown as the site's number pill: (01) Upload. */
+function StepLabel({ label, fallbackNumber }: { label: string; fallbackNumber: number }) {
+  const match = /^\s*(\d+)\s*[/·.-]?\s*(.*)$/.exec(label);
+  const number = match ? Number(match[1]) : fallbackNumber;
+  const text = match ? match[2] : label;
+  return <SectionLabel number={number} text={text} className="wf-step-label" />;
 }
 
 /* ───────── Glass vignettes: fictional product UI, illustrative only (design-spec §5.6) ───────── */

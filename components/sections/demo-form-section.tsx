@@ -27,7 +27,7 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
             {/* Transmission towers at sunset: the towers and sky fill the upper frame, the copy sits on the dark lower half. */}
             <GradedPhoto src={demoPhoto} exposure={1} sizes="(min-width: 1024px) 624px, 100vw" position="50% 40%" />
             <div aria-hidden="true" className="demo-scrim" />
-            <p className="demo-fig fig-caption">FIG. 07 — Transmission, sunset</p>
+            <p className="demo-fig fig-caption">FIG. 07 · Transmission, sunset</p>
             <div className="demo-copy">
               {section.heading ? (
                 <h2 id="demo-heading" className="t-display-l cms-lines demo-h2 text-[var(--text-1)]">
@@ -49,7 +49,7 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
                 companyLabel: section.companyLabel ?? "Company",
                 companyPlaceholder: section.companyPlaceholder ?? "Company name",
                 submitLabel: section.submitLabel ?? "Request a demo",
-                successMessage: section.successMessage ?? "Thanks — we have your request and will be in touch shortly.",
+                successMessage: section.successMessage ?? "Thanks, we have your request and will be in touch shortly.",
               }}
             />
           </div>
