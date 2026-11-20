@@ -1064,10 +1064,7 @@ body:has(.vid-dialog[open]) {
 /* ═══════════════════════ Motion (all inside no-preference) ═══════════════════════ */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Play ring + control */
-  .vid-ring {
-    animation: spin 8s linear infinite;
-  }
+  /* Play control (the ring stays static — the team asked for no spinning ring). */
   .vid-disc {
     transition: scale 200ms var(--ease-out);
   }
