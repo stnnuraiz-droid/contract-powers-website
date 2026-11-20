@@ -29,7 +29,6 @@ export function PlatformSectionComponent({ section, number }: PlatformSectionPro
 
   return (
     <section id="platform" className="pf spine">
-      <div aria-hidden="true" className="col-guides" />
       <div className="container-x section-y pf-inner">
         <div className="grid-12 pf-head">
           <div className="pf-head-main">
@@ -76,15 +75,11 @@ export function PlatformSectionComponent({ section, number }: PlatformSectionPro
               <p className="t-micro pf-tools-meta">{toolList.length} modules · One workspace</p>
             </div>
             <div className="pf-bus-wrap">
-              <div aria-hidden="true" className="busbar pf-bus" />
               <ul className="pf-grid" role="list">
                 {toolList.map((tool, index) => {
                   const Icon = tool.icon ? TOOL_ICONS[tool.icon] : undefined;
                   return (
                     <li key={tool._key} className="card pf-tool" data-spotlight>
-                      <span aria-hidden="true" className="pf-tap">
-                        <span className="node node-sm node-off pf-tap-node" />
-                      </span>
                       <div className="pf-tool-head">
                         <span className="icon-tile">{Icon ? <Icon /> : null}</span>
                         <span aria-hidden="true" className="pf-idx t-micro">

@@ -4,7 +4,6 @@ import { GradedPhoto } from "@/components/ui/graded-photo";
 import { BellIcon, CheckIcon, SearchIcon } from "@/components/ui/icons";
 import { SectionLabel } from "@/components/ui/section-label";
 import { VideoDialogButton } from "@/components/ui/video-dialog-button";
-import { cn } from "@/lib/utils/cn";
 import type { VideoOverviewSection } from "@/types/sections";
 
 /** Bundled walkthrough shown when the CMS `videoUrl` is empty (a CMS URL, e.g. a YouTube link, always wins). */
@@ -62,17 +61,9 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
 
         {steps && steps.length > 0 ? (
           <div className="wf-flow">
-            <div aria-hidden="true" className="wf-bus">
-              <span className="packet-h" style={{ ["--packet-dur" as string]: "4.8s" }} />
-              <span className="packet-v" style={{ ["--packet-dur" as string]: "4.8s" }} />
-              <svg className="wf-chevron" width="8" height="12" viewBox="0 0 8 12" fill="none">
-                <path d="m1.5 1.5 5 4.5-5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
             <ol className="wf-steps">
               {steps.map((step, index) => (
                 <li key={step._key} className="wf-step" data-reveal>
-                  <span aria-hidden="true" className={cn("node wf-node", `wf-node-${Math.min(index, 2)}`)} />
                   {step.label ? <p className="t-label wf-step-label">{step.label}</p> : null}
                   {step.description ? <p className="t-title-m wf-step-desc">{step.description}</p> : null}
                   <Vignette index={index} />

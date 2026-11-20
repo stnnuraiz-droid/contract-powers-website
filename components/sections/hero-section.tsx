@@ -63,7 +63,6 @@ export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
 
         {/* Instrument strip: CMS stats on one hairline (the start of the live line). */}
         <div className="hero-strip enter relative border-t border-[var(--line-2)]" style={{ ["--i" as string]: 3 }}>
-          <span aria-hidden="true" className="packet-h" style={{ top: "-1px", ["--packet-dur" as string]: "6s", ["--packet-travel" as string]: "100vw" }} />
           {stats && stats.length > 0 ? (
             <dl className="grid grid-cols-1 sm:grid-cols-3 lg:w-[calc(100%*8/12)]">
               {stats.map((stat) => (

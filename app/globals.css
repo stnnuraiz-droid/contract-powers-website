@@ -795,32 +795,9 @@ section[id],
 
 /* ───────────────────────── Live Line motif (spec §4) ───────────────────────── */
 
-/* Spine — the main bus, ≥1280 only. Sections opt in with .spine. */
+/* Section wrapper (the decorative page "spine" line was removed — the team found it robotic). */
 .spine {
   position: relative;
-  --spine-x: calc(max(0px, (100% - var(--content-max) - 2 * var(--margin)) / 2) + var(--margin) / 2 - 0.5px);
-}
-@media (min-width: 1280px) {
-  .spine::before,
-  .spine::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--spine-x);
-    width: 1px;
-    pointer-events: none;
-    z-index: 4;
-  }
-  .spine::before {
-    background: var(--line-2);
-  }
-  .spine::after {
-    /* Starts and ends on Current so consecutive sections join without a colour jump. */
-    background: linear-gradient(180deg, var(--current) 0%, var(--arc) 30%, var(--current) 55%, var(--spark) 80%, var(--current) 100%);
-    box-shadow: 0 0 6px rgb(46 230 197 / 0.45);
-    transform-origin: top;
-  }
 }
 
 /* Node — 9px circle; .is-lit adds the energized layer. */
@@ -867,23 +844,13 @@ section[id],
   }
 }
 
-/* Section label: [node]──tap──  § 02  ·  PLATFORM */
+/* Section label: § 02  ·  PLATFORM */
 .section-label {
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 16px;
-}
-.section-label .section-label-node {
-  flex: none;
-}
-.section-label .section-label-tap {
-  flex: none;
-  width: 16px;
-  height: 1px;
-  background: var(--flow);
-  transform-origin: left;
 }
 .section-label .section-label-num {
   color: var(--current);
@@ -901,24 +868,6 @@ section[id],
 }
 .section-label .section-label-text {
   color: var(--text-2);
-}
-@media (min-width: 1280px) {
-  .section-label .section-label-node {
-    position: absolute;
-    left: calc(var(--margin) / -2 - 4.5px);
-    top: 50%;
-    translate: 0 -50%;
-    z-index: 5;
-  }
-  .section-label .section-label-tap {
-    position: absolute;
-    left: calc(var(--margin) / -2 + 4.5px);
-    top: 50%;
-    width: calc(var(--margin) / 2 - 4.5px - 10px);
-  }
-  .section-label {
-    gap: 10px;
-  }
 }
 
 /* Horizontal busbar (Tools, Workflow) */
@@ -1005,19 +954,6 @@ section[id],
   border-bottom: 1px solid var(--line-1);
   pointer-events: none;
 }
-.site-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--flow);
-  transform-origin: left;
-  scale: 0 1;
-  opacity: 0;
-  pointer-events: none;
-}
 .site-header.is-open::before {
   opacity: 1 !important;
   background: var(--night-0);
@@ -1027,11 +963,6 @@ section[id],
     animation: fade-in linear both;
     animation-timeline: scroll(root);
     animation-range: 0 80px;
-  }
-  .site-header::after {
-    opacity: 1;
-    animation: energize-x linear both;
-    animation-timeline: scroll(root);
   }
 }
 .nav-link {
@@ -1440,24 +1371,6 @@ section[id],
       animation-timeline: view();
       animation-range: entry 10% entry 60%;
     }
-    @media (min-width: 1280px) {
-      .spine::after {
-        animation: energize-y linear both;
-        animation-timeline: view();
-        animation-range: cover 5% cover 55%;
-      }
-    }
-    .section-label .section-label-node::after {
-      animation: light-up linear both;
-      animation-timeline: view();
-      animation-range: entry 80% entry 100%;
-    }
-    .section-label .section-label-tap {
-      animation: energize-x linear both;
-      animation-timeline: view();
-      animation-range: entry 80% entry 100%;
-    }
-    .busbar::after,
     [data-energize-x] {
       animation: energize-x linear both;
       animation-timeline: view();

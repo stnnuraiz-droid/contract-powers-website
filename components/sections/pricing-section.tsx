@@ -106,7 +106,6 @@ export function PricingSectionComponent({ section, number }: PricingSectionProps
 
   return (
     <section id="pricing" aria-labelledby="pricing-heading" className="spine price section-y">
-      <div aria-hidden="true" className="col-guides" />
       <div className="container-x relative">
         <div className="price-head grid-12">
           <div className="price-head-left">

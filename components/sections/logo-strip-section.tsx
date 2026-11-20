@@ -61,7 +61,6 @@ export function LogoStripSectionComponent({ section }: LogoStripSectionProps) {
           className="logo-row relative grid border-y border-[var(--line-1)] lg:grid-cols-[1.3fr_repeat(var(--n),minmax(0,1fr))]"
           style={{ ["--n" as string]: logos.length }}
         >
-          <span aria-hidden="true" className="packet-h" style={{ top: "-1px", ["--packet-dur" as string]: "6s", ["--packet-delay" as string]: "3s" }} />
           {section.caption ? (
             <p className="t-micro flex items-center border-b border-[var(--line-1)] py-[20px] text-[var(--text-3)] lg:max-w-[260px] lg:border-b-0 lg:py-0 lg:pr-[24px]">
               {section.caption}

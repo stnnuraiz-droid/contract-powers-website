@@ -29,7 +29,6 @@ export function SecuritySectionComponent({ section, number }: SecuritySectionPro
 
   return (
     <section id="security" aria-labelledby="security-heading" className="spine sec section-y">
-      <div aria-hidden="true" className="col-guides" />
       <div className="container-x relative">
         <div className="sec-top grid-12">
           <div className="sec-intro">

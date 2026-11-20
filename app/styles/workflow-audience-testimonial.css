@@ -89,15 +89,6 @@
   width: 96px;
   height: 96px;
 }
-/* 96px conic flow ring, masked to 1px. */
-.vid-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--arc), var(--current), var(--spark), var(--arc));
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
-}
 .vid-disc {
   display: grid;
   place-items: center;
@@ -106,7 +97,7 @@
   border-radius: 50%;
   background: var(--text-1);
   color: var(--night-0);
-  box-shadow: 0 0 0 8px rgb(238 242 246 / 0.08);
+  box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.55);
 }
 .vid-disc svg {
   width: 20px;

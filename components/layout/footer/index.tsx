@@ -11,17 +11,10 @@ interface FooterProps {
   settings: Settings | null;
 }
 
-/*
- * Catenary span between two tower arms — authored in the photo's own pixel
- * space (2560×1707) inside a plate that keeps the photo's aspect, so it stays
- * on the real arms at every width. Coordinates read off towers-sunset.jpg.
- */
-const SPAN = "M924 1167 Q1267 1186 1610 1167";
-
 /**
- * Footer (design-spec §5.13). The page spine ends here in a ground symbol; a
- * graded towers band fades in from the top, with the legal bar overlaid on its
- * lower edge. The logo is always the mandated SVG at its native 161×59.
+ * Footer: logo, CMS columns and CTA, then a towers photo band that fades in from
+ * the top, with the legal bar overlaid on its lower edge. The logo is always the
+ * mandated SVG at its native 161×59.
  */
 export function Footer({ settings }: FooterProps) {
   const footer = settings?.footer;
@@ -30,16 +23,6 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer className="foot">
-      {/* Spine terminus: stem + ground symbol at the spine's x (≥1280 only). */}
-      <div aria-hidden="true" className="foot-ground">
-        <span className="foot-ground-stem" />
-        <span className="ground">
-          <i />
-          <i />
-          <i />
-        </span>
-      </div>
-
       <div className="container-x">
         <div className="foot-grid grid-12">
           <div className="foot-brand">
@@ -84,10 +67,6 @@ export function Footer({ settings }: FooterProps) {
         <div aria-hidden="true" className="foot-media">
           <div className="foot-plate">
             <GradedPhoto src={towersPhoto} exposure={0.9} sizes="100vw" position="50% 50%" />
-            <svg className="foot-span" viewBox="0 0 2560 1707" aria-hidden="true" focusable="false">
-              <path d={SPAN} pathLength={1000} className="foot-span-line" />
-              <path d={SPAN} pathLength={1000} className="foot-span-packet" />
-            </svg>
           </div>
         </div>
         <div aria-hidden="true" className="foot-scrim" />

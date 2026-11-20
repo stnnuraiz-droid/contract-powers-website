@@ -29,11 +29,10 @@ function toEmbed(url: string): { kind: "iframe" | "video"; src: string } {
   return { kind: "video", src: url };
 }
 
-/** 72px light play control with a halo and a 96px flow-gradient ring (rotates under no-preference). */
+/** 72px light play control with a soft halo. */
 function PlayControl() {
   return (
     <span className="vid-play" aria-hidden="true">
-      <span className="vid-ring" />
       <span className="vid-disc">
         <PlayIcon />
       </span>

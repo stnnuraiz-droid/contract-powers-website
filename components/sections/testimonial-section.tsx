@@ -23,15 +23,11 @@ function initialsOf(name: string): string {
 }
 
 /*
- * Traced geometry — authored in the photo's own pixel space (viewBox 2400×1802 is
- * 2560×1922 scaled by 0.9375) and measured from offshore-dusk.jpg: the sea horizon
- * sits at y = 886 px (→ 831) and the farm starts at x ≈ 544 px (→ 510). The nine
- * aviation lights sit on the nacelle tops of the turbines nearest the viewer.
- * `slice` reproduces object-fit: cover, so with the SVG inside the same cropped
- * wrapper as the photo these stay on the real turbines at every viewport.
+ * Aviation lights — authored in the photo's own pixel space (viewBox 2400×1802 is
+ * 2560×1922 scaled by 0.9375) on the nacelle tops of the turbines nearest the
+ * viewer in offshore-dusk.jpg. `slice` reproduces object-fit: cover, so with the
+ * SVG inside the same cropped wrapper as the photo they stay on the real turbines.
  */
-const HORIZON_Y = 831;
-const CABLE = `M510 ${HORIZON_Y} L2400 ${HORIZON_Y}`;
 const LIGHTS: ReadonlyArray<readonly [number, number]> = [
   [749, 695],
   [922, 706],
@@ -64,18 +60,6 @@ export function TestimonialSectionComponent({ section, number }: TestimonialSect
             <div className="photo-layer tst-energy" />
           </GradedPhoto>
           <svg className="tst-svg" viewBox="0 0 2400 1802" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <defs>
-              <linearGradient id="tst-cable-fade" gradientUnits="userSpaceOnUse" x1="510" y1="0" x2="2400" y2="0">
-                <stop offset="0" style={{ stopColor: "var(--current)", stopOpacity: 0 }} />
-                <stop offset="0.35" style={{ stopColor: "var(--current)", stopOpacity: 1 }} />
-                <stop offset="1" style={{ stopColor: "var(--current)", stopOpacity: 1 }} />
-              </linearGradient>
-            </defs>
-            <g fill="none" strokeLinecap="round">
-              <path d={CABLE} className="tst-cable-glow" stroke="url(#tst-cable-fade)" />
-              <path d={CABLE} className="tst-cable-core" stroke="url(#tst-cable-fade)" />
-              <path d={CABLE} pathLength={1000} className="tst-packet" />
-            </g>
             <g className="tst-lights" fill="none" strokeLinecap="round">
               {LIGHTS.map(([x, y]) => (
                 <g key={x}>
