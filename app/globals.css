@@ -2,6 +2,7 @@
 @import "./styles/about-platform.css" layer(components);
 @import "./styles/workflow-audience-testimonial.css" layer(components);
 @import "./styles/security-pricing-faq-demo-footer.css" layer(components);
+@import "./styles/layout-v4.css" layer(layout);
 
 /* Docs and agent notes mention class names as prose; never generate CSS from them. */
 @source not "../.claude";

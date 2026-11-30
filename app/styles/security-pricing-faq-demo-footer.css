@@ -354,27 +354,6 @@
 .price {
   background: var(--night-1);
 }
-.price .price-head {
-  row-gap: 24px;
-  align-items: end;
-}
-.price .price-head-left {
-  grid-column: 1 / -1;
-}
-.price .price-intro {
-  grid-column: 1 / -1;
-  max-width: 440px;
-}
-@media (min-width: 1024px) {
-  .price .price-head-left {
-    grid-column: 1 / span 6;
-  }
-  .price .price-intro {
-    grid-column: 8 / span 5;
-    max-width: none;
-    align-self: end;
-  }
-}
 
 /* Plans: stacked cards below 1024 … */
 .price .price-grid {

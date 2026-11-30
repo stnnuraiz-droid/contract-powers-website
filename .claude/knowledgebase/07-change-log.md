@@ -1,3 +1,28 @@
+### 2026-11-30 14:52 (+05) — Layout pass: sheets, bento tools, centred heads
+**What**
+- Developer asked for a more presentable, "amazing" layout. The page read as one long dark column
+  with the same left-heading/right-copy pattern in every section.
+- Page rhythm: Platform and Security now sit in large rounded "sheets" on a lighter warm surface,
+  so the page alternates plain sections, sheets and photo bands.
+- Platform tools: the busbar + five equal cards became a bento grid (two large, three compact), each
+  with a small illustrative preview (files, data-room progress, tariff search, agent chips, risk
+  matrix + legend). New component `components/sections/platform-tools.tsx`.
+- Centred section heads for Roles and Pricing; the Integrations intro is centred above a wider
+  settings window.
+- New stylesheet `app/styles/layout-v4.css` in its own `layout` cascade layer; the 275 lines of
+  dead busbar/tools CSS were removed from `about-platform.css`.
+**Where** branch `feature/redesign` (PR #2): platform-section.tsx, platform-tools.tsx (new),
+audience-section.tsx, pricing-section.tsx, security-section.tsx, globals.css, layout-v4.css,
+about-platform.css.
+**Why** Variety in layout and clearer product storytelling, without changing content or the theme.
+**Not done** No CMS/content changes (the headline question is still open); hero, testimonial, FAQ
+and demo layouts unchanged; the preview mini-UIs are fixed illustrative data, not CMS fields.
+**Verified** `npx tsc --noEmit` + lint clean, `npm run build` compiled; production server on :3603:
+screenshots of Platform/Security/Pricing/Roles at 1440, bento at 1024 and 1440, Platform/Security
+at 390, all read back; QA script: no horizontal overflow or clipped text at 11 widths (320–1920,
+real scrollbars), 1 h1, 0 heading skips, 0 unnamed buttons/links, FAQ opens, form shows
+aria-invalid then mocked success (API route mocked), video plays, 0 console errors.
+
 ### 2026-11-20 23:00 (+05) — Differentiate from the client's old site: warm dark theme, floating nav, centred hero
 **What**
 - Compared section by section with contractpower.ai (the client's current site): both were all-dark

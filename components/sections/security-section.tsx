@@ -28,7 +28,7 @@ export function SecuritySectionComponent({ section, number }: SecuritySectionPro
   const tiles = (integrations ?? []).filter((item) => item.name || item.logo?.asset);
 
   return (
-    <section id="security" aria-labelledby="security-heading" className="spine sec section-y">
+    <section id="security" aria-labelledby="security-heading" className="spine sec sheet section-y">
       <div className="container-x relative">
         <div className="sec-top grid-12">
           <div className="sec-intro">

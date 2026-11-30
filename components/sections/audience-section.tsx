@@ -123,12 +123,10 @@ export function AudienceSectionComponent({ section, number }: AudienceSectionPro
   return (
     <section id="solutions" className="spine relative bg-[var(--night-0)]">
       <div className="container-x section-y">
-        <div className="grid-12 items-end gap-y-[24px]" data-reveal>
-          <div className="col-span-full lg:col-span-6">
-            <SectionLabel number={number} text={section.selectorLabel} />
-            {section.heading ? <h2 className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]">{section.heading}</h2> : null}
-          </div>
-          <p className="t-lead col-span-full text-[var(--text-2)] lg:col-span-5 lg:col-start-8">One workspace, three ways in.</p>
+        <div className="section-head-center" data-reveal>
+          <SectionLabel number={number} text={section.selectorLabel} />
+          {section.heading ? <h2 className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]">{section.heading}</h2> : null}
+          <p className="t-lead mt-[20px] text-[var(--text-2)]">One workspace, three ways in.</p>
         </div>
 
         {cards.length > 0 ? (

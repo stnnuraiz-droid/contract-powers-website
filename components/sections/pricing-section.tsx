@@ -107,8 +107,8 @@ export function PricingSectionComponent({ section, number }: PricingSectionProps
   return (
     <section id="pricing" aria-labelledby="pricing-heading" className="spine price section-y">
       <div className="container-x relative">
-        <div className="price-head grid-12">
-          <div className="price-head-left">
+        <div className="section-head-center price-head-c">
+          <div>
             <SectionLabel number={number} text="PRICING" />
             {section.heading ? (
               <h2 id="pricing-heading" className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]" data-reveal>
@@ -117,7 +117,7 @@ export function PricingSectionComponent({ section, number }: PricingSectionProps
             ) : null}
           </div>
           {section.intro ? (
-            <p className="t-lead price-intro text-[var(--text-2)]" data-reveal>
+            <p className="t-lead mt-[20px] text-[var(--text-2)]" data-reveal>
               {section.intro}
             </p>
           ) : null}
