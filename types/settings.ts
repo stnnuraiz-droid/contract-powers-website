@@ -6,6 +6,7 @@ export interface Navigation {
   _id: string;
   title?: string;
   items?: NavigationItem[];
+  pageLinks?: NavigationItem[];
 }
 
 export interface FooterColumn {

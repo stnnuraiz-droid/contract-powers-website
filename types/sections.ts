@@ -1,21 +1,27 @@
 import type { SanityImage } from "./sanity";
 import type {
+  CardsSection,
   ComparisonSection,
   DiligenceSection,
+  PageHeroSection,
   PlanComparisonSection,
   ResourcesSection,
   StorySection,
+  TableSection,
   ValuesSection,
 } from "./sections-extra";
 
 export type {
+  CardsSection,
   ComparisonSection,
   ComparisonValue,
   DiligenceSection,
+  PageHeroSection,
   PlanComparisonSection,
   ResourcesSection,
   RiskTone,
   StorySection,
+  TableSection,
   ValuesSection,
 } from "./sections-extra";
 
@@ -165,7 +171,10 @@ export type PageSection =
   | PlanComparisonSection
   | StorySection
   | ValuesSection
-  | ResourcesSection;
+  | ResourcesSection
+  | PageHeroSection
+  | TableSection
+  | CardsSection;
 
 /** 11 / Demo invitation + Form (Figma 82:910). */
 export interface DemoFormSection extends SectionBase {
@@ -182,6 +191,7 @@ export interface DemoFormSection extends SectionBase {
   companyPlaceholder?: string;
   submitLabel?: string;
   successMessage?: string;
+  defaultInterest?: "demo" | "audit";
   interestLabel?: string;
   demoOption?: string;
   auditOption?: string;

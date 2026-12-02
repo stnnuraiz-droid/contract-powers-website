@@ -51,6 +51,7 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
                 companyPlaceholder: section.companyPlaceholder ?? "Company name",
                 submitLabel: section.submitLabel ?? "Request a demo",
                 successMessage: section.successMessage ?? "Thanks, we have your request and will be in touch shortly.",
+                defaultInterest: section.defaultInterest,
                 interestLabel: section.interestLabel,
                 demoOption: section.demoOption,
                 auditOption: section.auditOption,

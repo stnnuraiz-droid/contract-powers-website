@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
+import { HashLinkFallback } from "@/components/layout/hash-link-fallback";
 import { Header } from "@/components/layout/header";
 import { Spotlight } from "@/components/ui/spotlight";
 import { getSettings } from "@/lib/sanity/settings";
@@ -66,7 +67,7 @@ export default async function RootLayout({
           Skip to content
         </a>
         <Header
-          items={settings?.navigation?.items ?? []}
+          items={[...(settings?.navigation?.items ?? []), ...(settings?.navigation?.pageLinks ?? [])]}
           loginUrl={settings?.loginUrl}
           ctaLabel={settings?.headerCtaLabel ?? "Book a demo"}
           ctaUrl={settings?.headerCtaUrl ?? "#demo"}
@@ -76,6 +77,7 @@ export default async function RootLayout({
         </div>
         <Footer settings={settings} />
         <Spotlight />
+        <HashLinkFallback />
       </body>
     </html>
   );

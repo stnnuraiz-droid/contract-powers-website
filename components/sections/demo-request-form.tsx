@@ -16,6 +16,7 @@ export interface DemoFormLabels {
   submitLabel: string;
   successMessage: string;
   /** Request type choice; shown only when both option labels are set. */
+  defaultInterest?: DemoInterest;
   interestLabel?: string;
   demoOption?: string;
   auditOption?: string;
@@ -42,7 +43,7 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
-  const [interest, setInterest] = useState<DemoInterest>("demo");
+  const [interest, setInterest] = useState<DemoInterest>(labels.defaultInterest ?? "demo");
   const choice = labels.demoOption && labels.auditOption;
   const audit = choice && interest === "audit";
 

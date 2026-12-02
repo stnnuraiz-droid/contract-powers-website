@@ -22,4 +22,7 @@ export const pageBuilderSectionTypes = [
   { type: "storySection" },
   { type: "valuesSection" },
   { type: "resourcesSection" },
+  { type: "pageHeroSection" },
+  { type: "tableSection" },
+  { type: "cardsSection" },
 ];

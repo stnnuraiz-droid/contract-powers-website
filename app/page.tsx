@@ -58,6 +58,7 @@ export default async function HomePage() {
     <main>
       <SectionRenderer
         sections={page.sections}
+        reorder
         siteCta={{ label: settings?.headerCtaLabel ?? "Book a demo", url: settings?.headerCtaUrl ?? "#demo" }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organization) }} />

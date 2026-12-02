@@ -61,5 +61,41 @@ export const EXTRA_SECTION_FIELDS = groq`
     socialTitle,
     socialText,
     socialLink { label, url }
+  },
+  _type == "pageHeroSection" => {
+    eyebrow,
+    heading,
+    intro,
+    primaryCta { label, url },
+    secondaryCta { label, url },
+    meta,
+    image { asset->, alt, hotspot, crop }
+  },
+  _type == "tableSection" => {
+    eyebrow,
+    heading,
+    intro,
+    columns,
+    highlightColumn,
+    groups[] {
+      _key,
+      title,
+      rows[] { _key, label, values, emphasis }
+    },
+    note
+  },
+  _type == "cardsSection" => {
+    eyebrow,
+    heading,
+    intro,
+    cards[] {
+      _key,
+      badge,
+      title,
+      highlight,
+      facts[] { _key, label, value },
+      body,
+      notes[] { _key, label, text }
+    }
   }
 `;

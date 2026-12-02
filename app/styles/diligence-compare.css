@@ -458,6 +458,7 @@
   padding-bottom: clamp(64px, 8vw, 112px);
 }
 .pc-details {
+  position: relative;
   max-width: 980px;
   margin: 0 auto;
   overflow: hidden;

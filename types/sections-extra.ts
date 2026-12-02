@@ -5,6 +5,8 @@
  * the schemas in `sanity/schemaTypes/sections/` and `SECTION_FIELDS`.
  */
 
+import type { SanityImage } from "./sanity";
+
 interface SectionBase {
   _key: string;
 }
@@ -87,4 +89,45 @@ export interface ResourcesSection extends SectionBase {
   socialTitle?: string;
   socialText?: string;
   socialLink?: Cta;
+}
+
+/** Opening band for pages other than home. */
+export interface PageHeroSection extends SectionBase {
+  _type: "pageHeroSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  primaryCta?: Cta;
+  secondaryCta?: Cta;
+  meta?: string;
+  image?: SanityImage;
+}
+
+/** Titled table (vendor / cost comparisons). */
+export interface TableSection extends SectionBase {
+  _type: "tableSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  columns?: string[];
+  highlightColumn?: number;
+  groups?: { _key: string; title?: string; rows?: { _key: string; label?: string; values?: string[]; emphasis?: boolean }[] }[];
+  note?: string;
+}
+
+/** Profile cards (vendor profiles). */
+export interface CardsSection extends SectionBase {
+  _type: "cardsSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  cards?: {
+    _key: string;
+    badge?: string;
+    title?: string;
+    highlight?: boolean;
+    facts?: { _key: string; label?: string; value?: string }[];
+    body?: string;
+    notes?: { _key: string; label?: string; text?: string }[];
+  }[];
 }

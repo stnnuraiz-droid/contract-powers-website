@@ -2,18 +2,21 @@ import type { PageSection, SectionCta } from "@/types/sections";
 
 import { AboutCollageSectionComponent } from "./about-collage-section";
 import { AudienceSectionComponent } from "./audience-section";
+import { CardsSectionComponent } from "./cards-section";
 import { ComparisonSectionComponent } from "./comparison-section";
 import { DemoFormSectionComponent } from "./demo-form-section";
 import { DiligenceSectionComponent } from "./diligence-section";
 import { FaqSectionComponent } from "./faq-section";
 import { HeroSectionComponent } from "./hero-section";
 import { LogoStripSectionComponent } from "./logo-strip-section";
+import { PageHeroSectionComponent } from "./page-hero-section";
 import { PlanComparisonSectionComponent } from "./plan-comparison-section";
 import { PlatformSectionComponent } from "./platform-section";
 import { PricingSectionComponent } from "./pricing-section";
 import { ResourcesSectionComponent } from "./resources-section";
 import { SecuritySectionComponent } from "./security-section";
 import { StorySectionComponent } from "./story-section";
+import { TableSectionComponent } from "./table-section";
 import { TestimonialSectionComponent } from "./testimonial-section";
 import { ValuesSectionComponent } from "./values-section";
 import { VideoOverviewSectionComponent } from "./video-overview-section";
@@ -22,6 +25,8 @@ interface SectionRendererProps {
   sections: PageSection[];
   /** Site-wide demo CTA (settings) — the hero reuses it as its second button. */
   siteCta?: SectionCta;
+  /** Apply the homepage's PAGE_ORDER (home only; other pages keep the CMS order). */
+  reorder?: boolean;
 }
 
 /**
@@ -30,6 +35,7 @@ interface SectionRendererProps {
  */
 const UNNUMBERED: ReadonlySet<PageSection["_type"]> = new Set([
   "heroSection",
+  "pageHeroSection",
   "logoStripSection",
   "planComparisonSection",
   "valuesSection",
@@ -108,6 +114,12 @@ function renderSection(section: PageSection, number: number | undefined, siteCta
       return <ValuesSectionComponent key={section._key} section={section} number={number} />;
     case "resourcesSection":
       return <ResourcesSectionComponent key={section._key} section={section} number={number} />;
+    case "pageHeroSection":
+      return <PageHeroSectionComponent key={section._key} section={section} />;
+    case "tableSection":
+      return <TableSectionComponent key={section._key} section={section} number={number} />;
+    case "cardsSection":
+      return <CardsSectionComponent key={section._key} section={section} number={number} />;
     default: {
       // Exhaustiveness guard: a new section type must add its case here
       // (the 6-step rule in .claude/rules/conventions.md).
@@ -124,11 +136,11 @@ function renderSection(section: PageSection, number: number | undefined, siteCta
  * Renders a page's sections[] in order. A section type missing from the
  * switch fails the type check; an unknown type in content renders nothing.
  */
-export function SectionRenderer({ sections, siteCta }: SectionRendererProps) {
+export function SectionRenderer({ sections, siteCta, reorder = false }: SectionRendererProps) {
   let counter = 0;
   return (
     <>
-      {orderSections(sections).map((section) => {
+      {(reorder ? orderSections(sections) : sections).map((section) => {
         const number = UNNUMBERED.has(section._type) ? undefined : ++counter;
         return renderSection(section, number, siteCta);
       })}

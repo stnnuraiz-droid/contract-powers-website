@@ -34,3 +34,10 @@ Only ours: product video overview, demo request form with email delivery, photo-
 - The client's copy and facts (founder story, stats, articles) are real and reusable; never invent
   replacements. Design must stay distinct from their current look.
 - Adding sections goes beyond the Figma scope: needs the developer/lead's go-ahead.
+
+## Outcome (2026-12-02)
+- Homepage gaps closed: diligence, comparison, plan table, story, values, resources, 6 roles, security
+  facts, free-audit option (see plans/inprogress/client-gap-sections.md).
+- Pages added on the redesign branch: /about, /resources, /compare, /free-audit (same slugs as the
+  client's site). Compare carries the client's own April 2026 vendor assessments with their
+  methodology note; the lead/client should re-confirm them before launch.

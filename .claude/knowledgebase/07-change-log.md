@@ -1,3 +1,34 @@
+### 2026-12-02 17:47 (+05) — Pages: About, Resources, Compare, Free audit (+ header links); dataset write create-only
+**What**
+- Lead flagged four pages missing versus the client's site. New dynamic route `app/[slug]/page.tsx`
+  renders any CMS page by slug (home → redirect to /); homepage-only reordering via a `reorder` prop.
+- New section types (full chain): `pageHeroSection`, `tableSection` (keyboard-scrollable region,
+  pinned row names, highlighted column, sideways hint on phones), `cardsSection` (profile cards).
+  Demo form gains `defaultInterest` (Free audit page opens on the audit). Values grid adapts to 2–4
+  items; values/table/cards ids come from the section key (no duplicate ids on a page).
+- Pages: /about (hero, story, values, logos, testimonial, demo), /resources (hero, articles, testimonial,
+  demo), /compare (hero, recommendations by portfolio size, 4-way feature table with methodology note,
+  vendor profiles, year-one build vs buy costs, when building makes sense, 10 FAQs with JSON-LD,
+  testimonial, walkthrough form), /free-audit (hero, three steps, sample output table, audit form).
+  Copy from the client's pages; facts kept exactly, wording in house style, no em dashes.
+- Header: new `navigation.pageLinks` (About, Resources, Compare, Free audit) appended to the CMS items.
+  `HashLinkFallback` sends CMS links like `#pricing` on sub-pages to the homepage section.
+- **Dataset (production):** `scripts/patch-pages.ts --apply` created page-about, page-resources,
+  page-compare, page-free-audit (seo.includeInSitemap=false, allowSearchEngineIndexing=false), uploaded
+  4 photos from assets/photos, set navigation.pageLinks (5 mutations). `seed:home` not run; it now
+  calls the same `syncPages` so a full re-seed recreates the pages and links.
+**Where** `feature/redesign` (PR #2); dataset od3wdv7x/production.
+**Why** Lead's review ("yeh pages bhi missing hai"). Advisor-reviewed: keep the live sitemap/nav clean.
+**Not done** Footer links to the pages, sitemap/indexing flags (launch), the client's extra audit-form
+fields, re-confirmation of Compare's competitor statements → CARRY-OVER.
+**Verified** tsc + lint clean (scripts type-checked too), build lists /about /compare /free-audit
+/resources as static ISR pages. Local prod server: each page 200, 1 h1, 0 heading skips, 0 unnamed
+controls, 0 duplicate ids, hero photo loaded, 0 console errors; overflow/clipped-text scan clean on
+4 pages × 11 widths (found and fixed: screen-reader labels escaping the table scroll box at ≤414 px);
+#pricing on /about lands on the homepage section, #demo on /compare stays on the page; full-page and
+390 px screenshots read back; homepage QA still clean. Live site after the write: sitemap.xml identical
+(one URL), live nav has no new links, /about etc. still 404 there, homepage content length unchanged.
+
 ### 2026-12-02 17:23 (+05) — Client-gap sections on the homepage + free-audit option; dataset patched append-only
 **What**
 - Six new CMS section types (full chain: schema, registry, section members, types, GROQ, component,

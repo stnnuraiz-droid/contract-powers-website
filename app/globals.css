@@ -4,6 +4,7 @@
 @import "./styles/security-pricing-faq-demo-footer.css" layer(components);
 @import "./styles/diligence-compare.css" layer(components);
 @import "./styles/story-resources.css" layer(components);
+@import "./styles/pages.css" layer(components);
 @import "./styles/layout-v4.css" layer(layout);
 
 /* Docs and agent notes mention class names as prose; never generate CSS from them. */

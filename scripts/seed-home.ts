@@ -16,6 +16,7 @@ import { createClient } from "@sanity/client";
 import { config as loadEnv } from "dotenv";
 
 import { NEW_FIELDS, NEW_SECTIONS } from "./content/home-additions";
+import { syncPages } from "./lib/sync-pages";
 
 loadEnv({ path: ".env.local" });
 
@@ -452,6 +453,10 @@ async function run() {
 
   await tx.commit();
   console.log("Seeded: navigation, footer, settings, page-home.");
+
+  // Pages beyond home + the header page links (re-added after the navigation reset above).
+  await syncPages(client, { apply: true, replace: true });
+  console.log("Seeded: about, resources, compare, free-audit.");
 }
 
 run().catch((error) => {

@@ -23,6 +23,12 @@ export const SETTINGS_QUERY = groq`
         label,
         url,
         openInNewTab
+      },
+      pageLinks[] {
+        _key,
+        label,
+        url,
+        openInNewTab
       }
     },
     footer-> {

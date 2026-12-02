@@ -232,6 +232,7 @@ export const SECTION_FIELDS = groq`
     companyPlaceholder,
     submitLabel,
     successMessage,
+    defaultInterest,
     interestLabel,
     demoOption,
     auditOption,

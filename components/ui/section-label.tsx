@@ -9,7 +9,7 @@ interface SectionLabelProps {
 }
 
 /** Acronyms kept upper-case when an all-caps CMS eyebrow is turned into sentence case. */
-const ACRONYMS = new Set(["ai", "m&a", "ppa", "ppas", "iso", "soc", "o&m", "bess", "lgia", "us", "sso", "saml", "api"]);
+const ACRONYMS = new Set(["ai", "faq", "m&a", "ppa", "ppas", "iso", "soc", "o&m", "bess", "lgia", "us", "sso", "saml", "api"]);
 
 /** Names with fixed casing, kept as written. */
 const PROPER_NAMES = new Map([["contractpower", "ContractPower"]]);

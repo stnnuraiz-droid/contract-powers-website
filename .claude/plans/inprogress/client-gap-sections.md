@@ -32,3 +32,19 @@ client's current site, use the advisor for decisions, and finish it completely.
 4. Content module + seed entries + patch script; dry run, then apply.
 5. Gate, browser QA (1440/1024/390, 11 widths, a11y, form mocked), live-site unchanged check.
 6. KB + change log + CARRY-OVER; push once; verify the share link.
+
+## Round 2: pages (lead asked: About, Resources, Compare, Free audit missing)
+- Route `app/[slug]/page.tsx` renders any CMS `page` by slug (home redirects to `/`); `PAGE_ORDER`
+  reordering is home-only (`reorder` prop).
+- New section types: `pageHeroSection` (h1 band with CMS photo), `tableSection` (sideways-scrolling
+  table, pinned row names, highlighted column), `cardsSection` (profile cards). Existing types reused:
+  story, values, resources, testimonial, logos, FAQ, demo form (new `defaultInterest`).
+- Pages (slugs mirror the client's URLs): `/about`, `/resources`, `/compare`, `/free-audit`. Content in
+  `scripts/content/pages.ts` + `page-compare.ts`; written by `scripts/patch-pages.ts` (create-only,
+  `--replace` touches only these four docs) via `scripts/lib/sync-pages.ts`, also called by the seed.
+- Live-site safety (advisor): new page docs have `includeInSitemap: false` and
+  `allowSearchEngineIndexing: false` (main has no `[slug]` route; the live sitemap would list 404s);
+  header links live in a new `navigation.pageLinks` field the live query does not read; CMS links like
+  `#pricing` on sub-pages are sent to the homepage section (`HashLinkFallback`).
+- Deferred: the client's extra audit-form fields (project name, contract types, current tracking
+  method); footer links to the pages (CMS footer is shared).
