@@ -1,0 +1,90 @@
+/**
+ * Section types added after the Figma inventory (client-site gap round; see
+ * .claude/plans/inprogress/client-gap-sections.md). Re-exported from
+ * `types/sections.ts`, which owns the `PageSection` union. Keep in sync with
+ * the schemas in `sanity/schemaTypes/sections/` and `SECTION_FIELDS`.
+ */
+
+interface SectionBase {
+  _key: string;
+}
+
+interface Cta {
+  label?: string;
+  url?: string;
+}
+
+export type RiskTone = "red" | "yellow" | "green";
+
+/** Due Diligence Risk Matrix. */
+export interface DiligenceSection extends SectionBase {
+  _type: "diligenceSection";
+  eyebrow?: string;
+  badge?: string;
+  heading?: string;
+  intro?: string;
+  ratings?: { _key: string; tone?: RiskTone; label?: string; description?: string }[];
+  points?: { _key: string; title?: string; description?: string }[];
+  stepsHeading?: string;
+  steps?: { _key: string; text?: string }[];
+  cta?: Cta;
+}
+
+export type ComparisonValue = "yes" | "no" | "partial" | "manual";
+
+/** Why ContractPower: us vs generic legal AI vs manual review. */
+export interface ComparisonSection extends SectionBase {
+  _type: "comparisonSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  oursLabel?: string;
+  genericLabel?: string;
+  manualLabel?: string;
+  rows?: { _key: string; capability?: string; ours?: ComparisonValue; generic?: ComparisonValue; manual?: ComparisonValue }[];
+}
+
+/** Feature-by-plan table shown under the pricing plans. */
+export interface PlanComparisonSection extends SectionBase {
+  _type: "planComparisonSection";
+  heading?: string;
+  plans?: string[];
+  groups?: { _key: string; title?: string; rows?: { _key: string; feature?: string; values?: string[] }[] }[];
+}
+
+/** Founder story. */
+export interface StorySection extends SectionBase {
+  _type: "storySection";
+  eyebrow?: string;
+  heading?: string;
+  paragraphs?: string[];
+  quote?: string;
+  founderName?: string;
+  founderRole?: string;
+  founderFormerly?: string;
+  founderInitials?: string;
+  founderLink?: Cta;
+  timeline?: { _key: string; period?: string; title?: string; description?: string }[];
+  stats?: { _key: string; value?: string; label?: string }[];
+}
+
+/** Company principles. */
+export interface ValuesSection extends SectionBase {
+  _type: "valuesSection";
+  eyebrow?: string;
+  heading?: string;
+  values?: { _key: string; title?: string; description?: string }[];
+}
+
+/** Articles + LinkedIn. */
+export interface ResourcesSection extends SectionBase {
+  _type: "resourcesSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  allLink?: Cta;
+  articles?: { _key: string; category?: string; date?: string; title?: string; summary?: string; url?: string }[];
+  socialTitle?: string;
+  socialText?: string;
+  socialLink?: Cta;
+}

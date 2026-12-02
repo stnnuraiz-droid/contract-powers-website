@@ -60,6 +60,25 @@ export const securitySection = defineType({
       ],
     }),
     defineField({
+      name: "facts",
+      title: "Security facts",
+      type: "array",
+      group: "security",
+      description: "Short facts shown in a row under the cards, e.g. Encryption / AES-256.",
+      validation: (rule) => rule.max(6),
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "securityFact",
+          fields: [
+            defineField({ name: "label", title: "Label", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "value", title: "Value", type: "string", validation: (rule) => rule.required() }),
+          ],
+          preview: { select: { title: "value", subtitle: "label" } },
+        }),
+      ],
+    }),
+    defineField({
       name: "integrationsLabel",
       title: "Integrations label",
       type: "string",

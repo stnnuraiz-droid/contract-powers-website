@@ -19,6 +19,8 @@ interface DemoFormSectionProps {
 export function DemoFormSectionComponent({ section, number }: DemoFormSectionProps) {
   return (
     <section id="demo" aria-labelledby="demo-heading" className="spine demo section-y">
+      {/* Target of the "free obligation audit" links: the form preselects the audit on #audit. */}
+      <span id="audit" aria-hidden="true" className="demo-anchor" />
       <div className="container-x">
         <SectionLabel number={number} text={section.eyebrow} />
 
@@ -39,7 +41,6 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
           </div>
 
           <div className="demo-formcol">
-            <p className="t-micro text-[var(--text-3)]">Request a demo</p>
             <DemoRequestForm
               labels={{
                 nameLabel: section.nameLabel ?? "Your name",
@@ -50,6 +51,11 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
                 companyPlaceholder: section.companyPlaceholder ?? "Company name",
                 submitLabel: section.submitLabel ?? "Request a demo",
                 successMessage: section.successMessage ?? "Thanks, we have your request and will be in touch shortly.",
+                interestLabel: section.interestLabel,
+                demoOption: section.demoOption,
+                auditOption: section.auditOption,
+                auditNote: section.auditNote,
+                auditSubmitLabel: section.auditSubmitLabel,
               }}
             />
           </div>

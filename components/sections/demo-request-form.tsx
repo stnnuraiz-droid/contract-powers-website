@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { AlertIcon, ArrowIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils/cn";
-import { type DemoRequestField, demoRequestSchema } from "@/lib/validation/demo-request";
+import { type DemoInterest, type DemoRequestField, demoRequestSchema } from "@/lib/validation/demo-request";
 
 export interface DemoFormLabels {
   nameLabel: string;
@@ -15,6 +15,12 @@ export interface DemoFormLabels {
   companyPlaceholder: string;
   submitLabel: string;
   successMessage: string;
+  /** Request type choice; shown only when both option labels are set. */
+  interestLabel?: string;
+  demoOption?: string;
+  auditOption?: string;
+  auditNote?: string;
+  auditSubmitLabel?: string;
 }
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -36,6 +42,29 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
+  const [interest, setInterest] = useState<DemoInterest>("demo");
+  const choice = labels.demoOption && labels.auditOption;
+  const audit = choice && interest === "audit";
+
+  // Links to #audit preselect the free obligation audit; links to #demo switch back.
+  // Clicks are watched directly because client-side links update the URL without
+  // a hashchange event; the hash check covers arriving with /#audit.
+  useEffect(() => {
+    const initial = window.setTimeout(() => {
+      if (window.location.hash === "#audit") setInterest("audit");
+    }, 0);
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      const href = link?.getAttribute("href") ?? "";
+      if (href.endsWith("#audit")) setInterest("audit");
+      else if (href.endsWith("#demo")) setInterest("demo");
+    };
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.clearTimeout(initial);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, []);
 
   const text: Record<DemoRequestField, { label: string; placeholder: string }> = {
     name: { label: labels.nameLabel, placeholder: labels.namePlaceholder },
@@ -91,6 +120,28 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
         aria-hidden={done ? true : undefined}
         inert={done}
       >
+        {choice ? (
+          <fieldset className="demo-interest">
+            <legend className="demo-label">{labels.interestLabel ?? "I'd like"}</legend>
+            <div className="demo-seg">
+              {(["demo", "audit"] as const).map((value) => (
+                <label key={value} className={cn("demo-seg-opt", interest === value && "is-on")}>
+                  <input
+                    type="radio"
+                    name="interest"
+                    value={value}
+                    checked={interest === value}
+                    onChange={() => setInterest(value)}
+                    className="sr-only"
+                  />
+                  {value === "demo" ? labels.demoOption : labels.auditOption}
+                </label>
+              ))}
+            </div>
+            {audit && labels.auditNote ? <p className="t-body-s demo-audit-note">{labels.auditNote}</p> : null}
+          </fieldset>
+        ) : null}
+
         {FIELDS.map((field) => {
           const id = `demo-${field.name}`;
           const error = errors[field.name];
@@ -134,13 +185,13 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
             </>
           ) : (
             <>
-              <span>{labels.submitLabel}</span>
+              <span>{audit ? (labels.auditSubmitLabel ?? labels.submitLabel) : labels.submitLabel}</span>
               <ArrowIcon className="btn-arrow" />
             </>
           )}
         </button>
 
-        <p className="t-caption demo-note text-[var(--text-3)]">We&rsquo;ll only use these details to arrange your&nbsp;demo.</p>
+        <p className="t-caption demo-note text-[var(--text-3)]">We&rsquo;ll only use these details to arrange your&nbsp;{audit ? "audit" : "demo"}.</p>
 
         <p role="status" aria-live="polite" className="demo-status">
           {status === "error" ? (

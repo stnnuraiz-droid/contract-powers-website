@@ -1,8 +1,9 @@
 import heroPhoto from "@/assets/photos/hero-renewable-golden-hour.jpg";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, TextLink } from "@/components/ui/button";
 import { CountUp } from "@/components/ui/count-up";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { SparkIcon } from "@/components/ui/icons";
+import { cn } from "@/lib/utils/cn";
 import type { HeroSection, SectionCta } from "@/types/sections";
 
 interface HeroSectionProps {
@@ -18,7 +19,7 @@ interface HeroSectionProps {
  * product screenshot). The photo is the LCP element: opaque from the first frame.
  */
 export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
-  const { eyebrow, heading, subheading, primaryCta, stats } = section;
+  const { eyebrow, heading, subheading, primaryCta, secondaryLink, stats } = section;
 
   return (
     <section className="hero theme-island relative isolate flex min-h-[clamp(720px,100svh,980px)] flex-col overflow-hidden bg-[var(--night-0)]">
@@ -40,7 +41,13 @@ export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
             {subheading}
           </p>
         ) : null}
-        <div className="enter mb-[48px] mt-[36px] flex w-full flex-col items-stretch justify-center gap-[12px] sm:w-auto sm:flex-row sm:items-center" style={{ ["--i" as string]: 2 }}>
+        <div
+          className={cn(
+            "enter mt-[36px] flex w-full flex-col items-stretch justify-center gap-[12px] sm:w-auto sm:flex-row sm:items-center",
+            secondaryLink?.label && secondaryLink.url ? "mb-[20px]" : "mb-[48px]",
+          )}
+          style={{ ["--i" as string]: 2 }}
+        >
           {primaryCta?.label && primaryCta?.url ? (
             <ButtonLink href={primaryCta.url} variant="primary" size="lg">
               {primaryCta.label}
@@ -52,6 +59,11 @@ export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
             </ButtonLink>
           ) : null}
         </div>
+        {secondaryLink?.label && secondaryLink.url ? (
+          <TextLink href={secondaryLink.url} className="hero-audit-link enter mb-[40px]">
+            {secondaryLink.label}
+          </TextLink>
+        ) : null}
 
         {/* Dock: proof points + a live AI answer in one bar along the bottom. */}
         <div className="hero-dock enter mt-auto w-full text-left" style={{ ["--i" as string]: 3 }}>

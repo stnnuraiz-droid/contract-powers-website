@@ -64,6 +64,29 @@ export const audienceSection = defineType({
         }),
       ],
     }),
+    defineField({
+      name: "moreRolesHeading",
+      title: "More roles heading",
+      type: "string",
+      description: "Small heading above the compact role cards, e.g. Also built for.",
+    }),
+    defineField({
+      name: "moreRoles",
+      title: "More roles (compact cards)",
+      type: "array",
+      validation: (rule) => rule.max(6),
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "audienceRole",
+          fields: [
+            defineField({ name: "role", title: "Role", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+          ],
+          preview: { select: { title: "role", subtitle: "description" } },
+        }),
+      ],
+    }),
   ],
   preview: {
     select: { title: "heading" },

@@ -2,14 +2,20 @@ import type { PageSection, SectionCta } from "@/types/sections";
 
 import { AboutCollageSectionComponent } from "./about-collage-section";
 import { AudienceSectionComponent } from "./audience-section";
+import { ComparisonSectionComponent } from "./comparison-section";
 import { DemoFormSectionComponent } from "./demo-form-section";
+import { DiligenceSectionComponent } from "./diligence-section";
 import { FaqSectionComponent } from "./faq-section";
 import { HeroSectionComponent } from "./hero-section";
 import { LogoStripSectionComponent } from "./logo-strip-section";
+import { PlanComparisonSectionComponent } from "./plan-comparison-section";
 import { PlatformSectionComponent } from "./platform-section";
 import { PricingSectionComponent } from "./pricing-section";
+import { ResourcesSectionComponent } from "./resources-section";
 import { SecuritySectionComponent } from "./security-section";
+import { StorySectionComponent } from "./story-section";
 import { TestimonialSectionComponent } from "./testimonial-section";
+import { ValuesSectionComponent } from "./values-section";
 import { VideoOverviewSectionComponent } from "./video-overview-section";
 
 interface SectionRendererProps {
@@ -18,21 +24,52 @@ interface SectionRendererProps {
   siteCta?: SectionCta;
 }
 
-/** Hero and the client logos are not numbered; every other section gets "§ NN" (design-spec §4). */
-const UNNUMBERED: ReadonlySet<PageSection["_type"]> = new Set(["heroSection", "logoStripSection"]);
+/**
+ * Not numbered: hero, client logos, the plan table (part of pricing) and values
+ * (continues the story). Every other section gets a number label.
+ */
+const UNNUMBERED: ReadonlySet<PageSection["_type"]> = new Set([
+  "heroSection",
+  "logoStripSection",
+  "planComparisonSection",
+  "valuesSection",
+]);
 
 /**
- * "Live Line" order puts the client logos directly under the hero (design-spec §5).
- * The live site still uses the CMS order (logos after About), so the move is done
- * here until the redesign ships and the CMS order is updated (CARRY-OVER).
+ * The redesign's page order. Until the redesign ships, the live site keeps the
+ * CMS order (logos after About; the newer section types appended at the end so
+ * the live page, which skips unknown types, is unchanged), so the order is
+ * applied here. Delete with the CMS reorder at launch (CARRY-OVER).
  */
+const PAGE_ORDER: readonly PageSection["_type"][] = [
+  "heroSection",
+  "logoStripSection",
+  "aboutCollageSection",
+  "platformSection",
+  "videoOverviewSection",
+  "diligenceSection",
+  "audienceSection",
+  "testimonialSection",
+  "securitySection",
+  "comparisonSection",
+  "pricingSection",
+  "planComparisonSection",
+  "faqSection",
+  "storySection",
+  "valuesSection",
+  "resourcesSection",
+  "demoFormSection",
+];
+
 function orderSections(sections: PageSection[]): PageSection[] {
-  const heroIndex = sections.findIndex((s) => s._type === "heroSection");
-  const logosIndex = sections.findIndex((s) => s._type === "logoStripSection");
-  if (heroIndex === -1 || logosIndex === -1 || logosIndex === heroIndex + 1) return sections;
-  const rest = sections.filter((_, i) => i !== logosIndex);
-  const insertAt = rest.findIndex((s) => s._type === "heroSection") + 1;
-  return [...rest.slice(0, insertAt), sections[logosIndex], ...rest.slice(insertAt)];
+  const rank = (s: PageSection) => {
+    const i = PAGE_ORDER.indexOf(s._type);
+    return i === -1 ? PAGE_ORDER.length : i;
+  };
+  return sections
+    .map((section, index) => ({ section, index }))
+    .sort((a, b) => rank(a.section) - rank(b.section) || a.index - b.index)
+    .map(({ section }) => section);
 }
 
 function renderSection(section: PageSection, number: number | undefined, siteCta: SectionCta | undefined) {
@@ -59,6 +96,18 @@ function renderSection(section: PageSection, number: number | undefined, siteCta
       return <FaqSectionComponent key={section._key} section={section} number={number} />;
     case "demoFormSection":
       return <DemoFormSectionComponent key={section._key} section={section} number={number} />;
+    case "diligenceSection":
+      return <DiligenceSectionComponent key={section._key} section={section} number={number} />;
+    case "comparisonSection":
+      return <ComparisonSectionComponent key={section._key} section={section} number={number} />;
+    case "planComparisonSection":
+      return <PlanComparisonSectionComponent key={section._key} section={section} />;
+    case "storySection":
+      return <StorySectionComponent key={section._key} section={section} number={number} />;
+    case "valuesSection":
+      return <ValuesSectionComponent key={section._key} section={section} number={number} />;
+    case "resourcesSection":
+      return <ResourcesSectionComponent key={section._key} section={section} number={number} />;
     default: {
       // Exhaustiveness guard: a new section type must add its case here
       // (the 6-step rule in .claude/rules/conventions.md).

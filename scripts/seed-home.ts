@@ -15,6 +15,8 @@ import path from "node:path";
 import { createClient } from "@sanity/client";
 import { config as loadEnv } from "dotenv";
 
+import { NEW_FIELDS, NEW_SECTIONS } from "./content/home-additions";
+
 loadEnv({ path: ".env.local" });
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
@@ -51,6 +53,11 @@ async function uploadImage(relPath: string, alt: string): Promise<ImageRef> {
   const assetId = existing?._id ?? (await client.assets.upload("image", createReadStream(absPath), { filename }))._id;
 
   return { _type: "image", asset: { _type: "reference", _ref: assetId }, alt };
+}
+
+/** Adds the client-gap fields (scripts/content/home-additions.ts) to the matching Figma sections. */
+function withNewFields<T extends { _type: string }>(sections: T[]): T[] {
+  return sections.map((section) => ({ ...section, ...(NEW_FIELDS[section._type] ?? {}) }));
 }
 
 async function run() {
@@ -204,7 +211,9 @@ async function run() {
       includeInSitemap: true,
     },
     publishedAt: new Date().toISOString(),
+    // The Figma sections, extended with the client-gap fields, then the client-gap sections.
     sections: [
+      ...withNewFields([
       {
         _key: "hero",
         _type: "heroSection",
@@ -436,6 +445,8 @@ async function run() {
         submitLabel: "Request a demo",
         successMessage: "Thanks, we have your request and will be in touch shortly.",
       },
+      ]),
+      ...NEW_SECTIONS,
     ],
   });
 

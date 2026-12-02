@@ -23,7 +23,8 @@ const ASSURANCE_ICONS: Record<AssuranceIcon, React.ComponentType<{ className?: s
  * found the abstract hub diagram unconvincing).
  */
 export function SecuritySectionComponent({ section, number }: SecuritySectionProps) {
-  const { heading, body, cta, assurances, integrationsLabel, integrations } = section;
+  const { heading, body, cta, assurances, facts, integrationsLabel, integrations } = section;
+  const factList = (facts ?? []).filter((fact) => fact.label && fact.value);
   const cards = assurances ?? [];
   const tiles = (integrations ?? []).filter((item) => item.name || item.logo?.asset);
 
@@ -66,6 +67,17 @@ export function SecuritySectionComponent({ section, number }: SecuritySectionPro
             </ul>
           ) : null}
         </div>
+
+        {factList.length > 0 ? (
+          <dl className="sec-facts" data-reveal>
+            {factList.map((fact) => (
+              <div key={fact._key} className="sec-fact">
+                <dt className="sec-fact-label">{fact.label}</dt>
+                <dd className="sec-fact-value">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
 
         {tiles.length > 0 ? (
           <div className="sec-integrations">

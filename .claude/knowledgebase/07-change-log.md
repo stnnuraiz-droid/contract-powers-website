@@ -1,3 +1,45 @@
+### 2026-12-02 17:23 (+05) — Client-gap sections on the homepage + free-audit option; dataset patched append-only
+**What**
+- Six new CMS section types (full chain: schema, registry, section members, types, GROQ, component,
+  renderer, seed): `diligenceSection` (risk matrix, ratings, 6 points, how it works, illustrative
+  register), `comparisonSection` (vs generic legal AI / manual review, raised "ours" column, cards on
+  phones), `planComparisonSection` (feature-by-plan table as a disclosure under pricing),
+  `storySection` (founder story, timeline, stats), `valuesSection` (joins the story sheet),
+  `resourcesSection` (2 articles + LinkedIn, external links in a new tab).
+- New fields on existing sections: hero `secondaryLink` ("Or start with a free obligation audit" →
+  #audit), audience `moreRoles` (tax equity & lenders, EPC & O&M, land teams), security `facts`
+  (AES-256, GDPR, 99.9% uptime, retention), demo form `interest` choice (demo / free audit). The API's
+  Zod schema accepts `interest: "demo" | "audit"`; the email subject/body say which.
+- Branch page order via `PAGE_ORDER` in section-renderer.tsx. SectionLabel keeps "ContractPower" cased.
+- Copy: client's facts (contractpower.ai), our wording, sentence case, no em dashes; design in our tokens.
+- **Dataset (production, page-home):** `scripts/patch-home-additions.ts --apply` appended the 6 sections
+  at the END of `sections[]` and set the 9 new fields only where missing (rev gwfUwCC… → 7kdtQWF…).
+  `seed:home` was deliberately NOT run (it replaces the whole document and has drifted from live).
+**Where** `feature/redesign` (PR #2); dataset od3wdv7x/production.
+**Why** Lead and developer asked for the sections the client's current site has and ours lacked
+(research/old-site-gap). Advisor-reviewed plan: append-only patch so the live site is untouched.
+**Not done** Edits to content the live site renders (tools 5→8, role 3 title, FAQ +2, plan CTAs,
+nav/footer links) → CARRY-OVER. Separate pages (About, Resources, Compare, Free Audit) are the next slice.
+**Verified** tsc + lint clean, build compiled. Live production homepage before/after the patch (after an
+ISR refresh, Age 3s): 11 sections, identical headings, identical content length (78,483), none of the new
+copy present. Local prod server: screenshots of every new section at 1440/1024/390 read back; QA script
+clean at 11 widths (no overflow/clipping, 1 h1, 0 heading skips, 0 unnamed controls, FAQ, form
+invalid/success with the API mocked, video plays, 0 console errors); audit flow: hero link → #audit,
+audit preselected, note + "Request my free audit" shown, mocked API received `interest: "audit"`;
+plan table opens (22 rows). Patch re-run reports nothing left to do.
+
+### 2026-12-02 16:39 (+05) — Investigation: section gap analysis against the client's current site
+**What** Compared contractpower.ai (18 sections + /compare, /free-audit, /resources, legal pages) with
+the redesign (12 sections). Missing: feature deep dives, risk-matrix diligence section, "vs generic
+legal AI" table, full plan comparison, founder story, values, resources/articles, free-audit offer;
+partial: modules (5 vs 8), roles (3 vs 6), pricing toggle/CTAs, FAQ (5 vs 7), security details,
+footer links. Dossier: `.claude/knowledgebase/research/old-site-gap/research.md`.
+**Where** KB only, branch `feature/redesign` (not pushed). No code changed.
+**Why** Developer asked what our design is missing before deciding next steps.
+**Not done** Nothing built; awaiting the developer's choice of which gaps to fill.
+**Verified** Playwright outline (headings, links) of both sites plus element screenshots of every
+client section, read back.
+
 ### 2026-11-30 14:52 (+05) — Layout pass: sheets, bento tools, centred heads
 **What**
 - Developer asked for a more presentable, "amazing" layout. The page read as one long dark column

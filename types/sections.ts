@@ -1,4 +1,23 @@
 import type { SanityImage } from "./sanity";
+import type {
+  ComparisonSection,
+  DiligenceSection,
+  PlanComparisonSection,
+  ResourcesSection,
+  StorySection,
+  ValuesSection,
+} from "./sections-extra";
+
+export type {
+  ComparisonSection,
+  ComparisonValue,
+  DiligenceSection,
+  PlanComparisonSection,
+  ResourcesSection,
+  RiskTone,
+  StorySection,
+  ValuesSection,
+} from "./sections-extra";
 
 /**
  * Page-builder section types. One interface per section — keep in sync with
@@ -30,6 +49,8 @@ export interface HeroSection extends SectionBase {
   heading?: string;
   subheading?: string;
   primaryCta?: SectionCta;
+  /** Quiet text link under the buttons (the free obligation audit). */
+  secondaryLink?: SectionCta;
   stats?: HeroStat[];
   backgroundImage?: SanityImage;
 }
@@ -117,6 +138,14 @@ export interface AudienceSection extends SectionBase {
   heading?: string;
   selectorLabel?: string;
   cards?: AudienceCard[];
+  moreRolesHeading?: string;
+  moreRoles?: AudienceRole[];
+}
+
+export interface AudienceRole {
+  _key: string;
+  role?: string;
+  description?: string;
 }
 
 export type PageSection =
@@ -130,7 +159,13 @@ export type PageSection =
   | SecuritySection
   | PricingSection
   | FaqSection
-  | DemoFormSection;
+  | DemoFormSection
+  | DiligenceSection
+  | ComparisonSection
+  | PlanComparisonSection
+  | StorySection
+  | ValuesSection
+  | ResourcesSection;
 
 /** 11 / Demo invitation + Form (Figma 82:910). */
 export interface DemoFormSection extends SectionBase {
@@ -147,6 +182,11 @@ export interface DemoFormSection extends SectionBase {
   companyPlaceholder?: string;
   submitLabel?: string;
   successMessage?: string;
+  interestLabel?: string;
+  demoOption?: string;
+  auditOption?: string;
+  auditNote?: string;
+  auditSubmitLabel?: string;
 }
 
 export interface FaqItem {
@@ -193,6 +233,12 @@ export interface Assurance {
   icon?: AssuranceIcon;
 }
 
+export interface SecurityFact {
+  _key: string;
+  label?: string;
+  value?: string;
+}
+
 export interface Integration {
   _key: string;
   name?: string;
@@ -206,6 +252,7 @@ export interface SecuritySection extends SectionBase {
   body?: string;
   cta?: SectionCta;
   assurances?: Assurance[];
+  facts?: SecurityFact[];
   integrationsLabel?: string;
   integrations?: Integration[];
 }

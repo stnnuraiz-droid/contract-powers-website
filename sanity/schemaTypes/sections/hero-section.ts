@@ -29,6 +29,10 @@ export const heroSection = defineType({
       rows: 2,
     }),
     ctaField("primaryCta", "Primary CTA"),
+    {
+      ...ctaField("secondaryLink", "Secondary text link"),
+      description: "Quiet link under the buttons, e.g. the free obligation audit (#audit).",
+    },
     defineField({
       name: "stats",
       title: "Stats",

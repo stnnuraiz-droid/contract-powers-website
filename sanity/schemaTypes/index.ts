@@ -4,15 +4,21 @@ import { footer } from "./footer";
 import { navigation } from "./navigation";
 import { page } from "./page";
 import { aboutCollageSection } from "./sections/about-collage-section";
+import { comparisonSection } from "./sections/comparison-section";
 import { audienceSection } from "./sections/audience-section";
 import { demoFormSection } from "./sections/demo-form-section";
+import { diligenceSection } from "./sections/diligence-section";
 import { faqSection } from "./sections/faq-section";
 import { heroSection } from "./sections/hero-section";
 import { logoStripSection } from "./sections/logo-strip-section";
+import { planComparisonSection } from "./sections/plan-comparison-section";
 import { platformSection } from "./sections/platform-section";
 import { pricingSection } from "./sections/pricing-section";
+import { resourcesSection } from "./sections/resources-section";
 import { securitySection } from "./sections/security-section";
+import { storySection } from "./sections/story-section";
 import { testimonialSection } from "./sections/testimonial-section";
+import { valuesSection } from "./sections/values-section";
 import { videoOverviewSection } from "./sections/video-overview-section";
 import { settings } from "./settings";
 
@@ -40,4 +46,10 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   pricingSection,
   faqSection,
   demoFormSection,
+  diligenceSection,
+  comparisonSection,
+  planComparisonSection,
+  storySection,
+  valuesSection,
+  resourcesSection,
 ];

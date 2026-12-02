@@ -16,4 +16,10 @@ export const pageBuilderSectionTypes = [
   { type: "pricingSection" },
   { type: "faqSection" },
   { type: "demoFormSection" },
+  { type: "diligenceSection" },
+  { type: "comparisonSection" },
+  { type: "planComparisonSection" },
+  { type: "storySection" },
+  { type: "valuesSection" },
+  { type: "resourcesSection" },
 ];

@@ -40,6 +40,18 @@ export const demoFormSection = defineType({
     defineField({ name: "companyLabel", title: "Company label", type: "string", group: "form", initialValue: "Company" }),
     defineField({ name: "companyPlaceholder", title: "Company placeholder", type: "string", group: "form", initialValue: "Company name" }),
     defineField({ name: "submitLabel", title: "Button label", type: "string", group: "form", initialValue: "Request a demo" }),
+    defineField({ name: "interestLabel", title: "Request type label", type: "string", group: "form", initialValue: "I'd like" }),
+    defineField({ name: "demoOption", title: "Demo option label", type: "string", group: "form", initialValue: "A demo" }),
+    defineField({ name: "auditOption", title: "Audit option label", type: "string", group: "form", initialValue: "A free obligation audit" }),
+    defineField({
+      name: "auditNote",
+      title: "Audit note",
+      type: "text",
+      rows: 3,
+      group: "form",
+      description: "Shown when the visitor picks the free audit.",
+    }),
+    defineField({ name: "auditSubmitLabel", title: "Audit button label", type: "string", group: "form", initialValue: "Request my free audit" }),
     defineField({
       name: "successMessage",
       title: "Success message",

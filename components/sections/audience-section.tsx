@@ -119,6 +119,7 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
  */
 export function AudienceSectionComponent({ section, number }: AudienceSectionProps) {
   const cards = section.cards ?? [];
+  const moreRoles = (section.moreRoles ?? []).filter((role) => role.role);
 
   return (
     <section id="solutions" className="spine relative bg-[var(--night-0)]">
@@ -126,7 +127,7 @@ export function AudienceSectionComponent({ section, number }: AudienceSectionPro
         <div className="section-head-center" data-reveal>
           <SectionLabel number={number} text={section.selectorLabel} />
           {section.heading ? <h2 className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]">{section.heading}</h2> : null}
-          <p className="t-lead mt-[20px] text-[var(--text-2)]">One workspace, three ways in.</p>
+          <p className="t-lead mt-[20px] text-[var(--text-2)]">One workspace for every team that touches a contract.</p>
         </div>
 
         {cards.length > 0 ? (
@@ -136,6 +137,20 @@ export function AudienceSectionComponent({ section, number }: AudienceSectionPro
                 <AudienceCardView key={card._key} card={card} index={index} />
               ))}
             </AudienceTabs>
+          </div>
+        ) : null}
+
+        {moreRoles.length > 0 ? (
+          <div className="aud-more" data-reveal>
+            {section.moreRolesHeading ? <h3 className="aud-more-title">{section.moreRolesHeading}</h3> : null}
+            <ul className="aud-more-grid" role="list">
+              {moreRoles.map((role) => (
+                <li key={role._key} className="aud-more-card">
+                  <span className="aud-more-role">{role.role}</span>
+                  {role.description ? <p className="t-body-s aud-more-desc">{role.description}</p> : null}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
       </div>

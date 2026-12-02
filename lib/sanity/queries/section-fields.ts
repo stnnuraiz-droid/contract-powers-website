@@ -1,5 +1,7 @@
 import { groq } from "next-sanity";
 
+import { EXTRA_SECTION_FIELDS } from "./section-fields-extra";
+
 /**
  * Projection for every page-builder section. One conditional block per
  * section type — keep in sync with `sanity/schemaTypes/shared/section-members.ts`,
@@ -15,6 +17,10 @@ export const SECTION_FIELDS = groq`
     heading,
     subheading,
     primaryCta {
+      label,
+      url
+    },
+    secondaryLink {
       label,
       url
     },
@@ -128,6 +134,12 @@ export const SECTION_FIELDS = groq`
         hotspot,
         crop
       }
+    },
+    moreRolesHeading,
+    moreRoles[] {
+      _key,
+      role,
+      description
     }
   },
   _type == "testimonialSection" => {
@@ -156,6 +168,11 @@ export const SECTION_FIELDS = groq`
       title,
       description,
       icon
+    },
+    facts[] {
+      _key,
+      label,
+      value
     },
     integrationsLabel,
     integrations[] {
@@ -214,6 +231,12 @@ export const SECTION_FIELDS = groq`
     companyLabel,
     companyPlaceholder,
     submitLabel,
-    successMessage
-  }
+    successMessage,
+    interestLabel,
+    demoOption,
+    auditOption,
+    auditNote,
+    auditSubmitLabel
+  },
+  ${EXTRA_SECTION_FIELDS}
 `;
