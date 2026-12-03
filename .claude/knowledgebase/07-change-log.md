@@ -1,3 +1,34 @@
+### 2026-12-03 14:39 (+05) — "Book a demo" works every time; one bar on small screens in the feature tour
+**What**
+- Same-page jump links (`#demo`, `#pricing`, `#audit`, tour chapters, skip link) are now scrolled by
+  `hash-link-fallback.tsx` instead of the Next.js router. Cause: the router ignores a `<Link>` click whose
+  hash is already in the address bar, so "Book a demo" did nothing the second time (or on a page opened
+  at `/#demo`) until another anchor changed the address; it also built `/#solutions#demo`. The handler
+  pushes a clean `/#demo`, scrolls on the next frame (the mobile menu releases its scroll lock first),
+  and on keyboard activation moves focus to the target (sections and `#main` get `tabindex=-1`, no ring;
+  the hidden `#audit` marker hands focus to its section). Cross-page `#pricing` fallback unchanged.
+- Responsive sweep (from the developer's 375×667 screenshot): under 1024px the site header slides away
+  while the Platform features chapters are read, and the chapter bar sticks at 12px in its place
+  (`data-tour-reading` set by `tour-nav.tsx`; the header is back outside the tour, with the menu open, or
+  when keyboard focus moves into it). The header pill now blurs what scrolls under it (text read through
+  it). The chapter bar fades the edge that has more pills behind it (its chrome moved to a new
+  `.ft-nav-bar` wrapper so the mask only touches the pills); phone pills get 12px side padding.
+**Where** `feature/redesign` (PR #2): hash-link-fallback.tsx, tour-nav.tsx, feature-tour.css,
+globals.css; KB design-spec §5.1, lessons/testing.md (#repeat-clicks, #device-heights), rules/testing.md.
+No dataset change.
+**Why** Developer: "Book a demo" buttons did not work until another button was clicked; make sure the
+site is responsive on mobile, tablet, laptop and large screens.
+**Not done** The 11px small-caps labels (design type scale) stay; the 2-of-4 last logo row at 768 stays
+(earlier layout); tap targets were checked to the WCAG 24px floor only (text links are 24px tall).
+A dark round button at the right edge of the developer's screenshot is not part of the site (the only
+fixed-position element is the skip link): a browser extension or the Vercel toolbar.
+**Verified** gate green. Local prod server: click test 18/18 (before 12/18; header twice, hero, starting
+at `/`, `/#solutions` and `/#demo`, desktop and phone); phone menu "Book a demo" twice, footer link, back
+button, skip link by keyboard (focus on #main), keyboard hero link (focus on #demo, no ring); header
+hand-off 16/16 (phone, landscape, tablet; desktop unchanged; top bar 19% → 9% of a 375×667 screen,
+33% → 16% of 667×375); device matrix 19 devices × 5 pages (360×740 to 2560×1440, touch, DPR, landscape phones and tablets): no overflow, nothing past the edge, no clipped or overlapping text, no target under 24px; homepage QA clean (11 widths, a11y, FAQ, mocked form, video), 4 pages clean incl. /about → #pricing, 19-width scan clean; tour test 14/14, round-4 test 11/11; phone, landscape,
+tablet and laptop screenshots read.
+
 ### 2026-12-03 11:17 (+05) — Compact footer: towers band tucked behind the links
 **What** The footer's towers photo band no longer sits in its own strip below the links. From 768 px it
 slides up behind the bottom of the link area (the band's top is transparent, links keep z-index 4);

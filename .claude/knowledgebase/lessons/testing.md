@@ -33,3 +33,20 @@ the `next start -p 3605` process by its command line if it is still there.
 ## Never send a valid demo request from a test unless SMTP is known to be absent (2026-11-19)
 A valid POST to `/api/demo-request` emails the real recipient when `.env.local` holds SMTP values.
 Browser tests mock the route (`page.route`); curl tests use invalid, honeypot or oversized bodies.
+
+<a id="repeat-clicks"></a>
+## Click a jump link twice, not once (2026-12-03)
+Every test clicked "Book a demo" on a freshly loaded page, and it always worked. The developer clicked
+it, scrolled back up and clicked again: nothing. The Next.js router ignores a click on a `<Link>` whose
+hash is already in the address bar (and it appended a hash to an existing one: `/#solutions#demo`).
+Same-page jump links are now scrolled by `hash-link-fallback.tsx`; the test clicks each one twice and
+also starts from `/#demo` and `/#solutions`.
+
+<a id="device-heights"></a>
+## Widths are not devices: emulate phones, short screens and landscape (2026-12-03)
+The 19-width scan ran at a 900px-tall desktop viewport, so it never showed what the developer saw on
+a 375×667 phone: the header and the sticky chapter bar stacked (124px, a third of a landscape phone)
+with page text reading through the gaps. The responsive pass now runs under device emulation (touch,
+DPR, real heights incl. 667×375 landscape) and reads viewport screenshots at those sizes. Note: one
+Chrome full-page screenshot repeats itself past ~16,384px (the phone homepage is 39,000px); capture
+it in clipped chunks.

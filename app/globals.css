@@ -355,6 +355,11 @@ body {
   border-radius: 4px;
 }
 
+/* Jump-link targets take focus for keyboard users (hash-link-fallback.tsx) without a ring around a whole section. */
+:where(main, section, .site-main)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 section[id],
 [id].anchor {
   scroll-margin-top: 96px;
@@ -1141,6 +1146,8 @@ section[id],
   background: rgb(var(--panel-rgb) / 0.9);
   border: 1px solid var(--line-2);
   box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(var(--fg-rgb) / 0.05);
+  /* Blur what scrolls underneath, so page text never reads through the bar. */
+  backdrop-filter: blur(16px) saturate(140%);
 }
 @media (min-width: 1024px) {
   .nav-pill {

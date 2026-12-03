@@ -19,6 +19,8 @@ form validation) exercised in the browser; no console errors or failed network r
 - Every browser check first asserts the page rendered (11 sections) — never measure an error overlay. (why: lessons/testing.md#render-check)
 - After stopping a `next start` task on Windows, confirm the port is free before building. (why: lessons/testing.md#windows-orphan-server)
 - Valid demo-form submissions only with the route mocked or SMTP known absent. (why: lessons/testing.md#no-real-sends)
+- Click every same-page jump link twice (the second time with its hash already in the address bar). (why: lessons/testing.md#repeat-clicks)
+- Responsive checks run under device emulation (touch, DPR, real heights incl. landscape phones), not only widths. (why: lessons/testing.md#device-heights)
 
 ## Definition of done
 - Gate all-green.

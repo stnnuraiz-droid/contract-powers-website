@@ -18,6 +18,33 @@ interface TourNavProps {
 export function TourNav({ items, label }: TourNavProps) {
   const [active, setActive] = useState<string | null>(null);
   const listRef = useRef<HTMLOListElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  // While the chapters are being read, flag the page: under 1024px the CSS slides the
+  // site header away so the chapter bar takes its place (one bar on a small screen, not two).
+  useEffect(() => {
+    const tour = navRef.current?.parentElement;
+    if (!tour) return;
+    const root = document.documentElement;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = tour.getBoundingClientRect();
+      root.toggleAttribute("data-tour-reading", rect.top < 80 && rect.bottom > 140);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+      root.removeAttribute("data-tour-reading");
+    };
+  }, []);
 
   useEffect(() => {
     const chapters = items.map((item) => document.getElementById(item.id)).filter((el): el is HTMLElement => el !== null);
@@ -34,6 +61,25 @@ export function TourNav({ items, label }: TourNavProps) {
     return () => observer.disconnect();
   }, [items]);
 
+  // Fade the edge that has more pills behind it, so a cut-off pill reads as "scroll for more".
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      list.toggleAttribute("data-more-start", list.scrollLeft > 2);
+      list.toggleAttribute("data-more-end", list.scrollLeft < max - 2);
+    };
+    update();
+    list.addEventListener("scroll", update, { passive: true });
+    const resize = new ResizeObserver(update);
+    resize.observe(list);
+    return () => {
+      list.removeEventListener("scroll", update);
+      resize.disconnect();
+    };
+  }, []);
+
   // Keep the current pill visible inside the horizontally scrolling bar (never scrolls the page).
   useEffect(() => {
     const list = listRef.current;
@@ -45,22 +91,24 @@ export function TourNav({ items, label }: TourNavProps) {
   }, [active]);
 
   return (
-    <nav className="ft-nav" aria-label={label}>
-      <ol ref={listRef} className="ft-nav-list">
-        {items.map((item) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              data-target={item.id}
-              aria-current={active === item.id ? "true" : undefined}
-              className={cn("ft-nav-pill", active === item.id && "is-active")}
-            >
-              <span className="ft-nav-num">{item.number}</span>
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ol>
+    <nav ref={navRef} className="ft-nav" aria-label={label}>
+      <div className="ft-nav-bar">
+        <ol ref={listRef} className="ft-nav-list">
+          {items.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                data-target={item.id}
+                aria-current={active === item.id ? "true" : undefined}
+                className={cn("ft-nav-pill", active === item.id && "is-active")}
+              >
+                <span className="ft-nav-num">{item.number}</span>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
     </nav>
   );
 }

@@ -165,21 +165,35 @@ a.ft-card-in:hover {
   margin-bottom: 24px;
   pointer-events: none;
 }
-.ft-nav-list {
-  display: flex;
-  gap: 4px;
+.ft-nav-bar {
   max-width: 100%;
-  margin: 0;
   padding: 5px;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
   border-radius: 999px;
   background: rgb(var(--panel-rgb) / 0.88);
   border: 1px solid var(--line-2);
   box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.6);
   backdrop-filter: blur(12px);
   pointer-events: auto;
+}
+/* The pills scroll inside the bar; the edge with more pills behind it fades (tour-nav.tsx sets the flags). */
+.ft-nav-list {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.ft-nav-list[data-more-start] {
+  --fade-start: 32px;
+}
+.ft-nav-list[data-more-end] {
+  --fade-end: 32px;
 }
 .ft-nav-list::-webkit-scrollbar {
   display: none;
@@ -246,6 +260,31 @@ a.ft-card-in:hover {
   }
   .ft-chapter.is-flipped .ft-visual {
     order: -1;
+  }
+}
+@media (max-width: 639px) {
+  .ft-nav-pill {
+    padding: 0 12px;
+  }
+}
+/* Phones and portrait tablets: one bar, not two. While the chapters are read
+   (tour-nav.tsx sets data-tour-reading) the site header slides away and the
+   chapter bar sticks where the header was. It comes back outside the tour, when
+   the menu is open, or when keyboard focus moves into it. */
+@media (max-width: 1023px) {
+  .ft-nav {
+    top: 12px;
+  }
+  .ft-chapter {
+    scroll-margin-top: 88px;
+  }
+  :root[data-tour-reading] .site-header:not(.is-open, :focus-within) {
+    translate: 0 calc(-100% - 40px);
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: translate 280ms var(--ease-std);
   }
 }
 .ft-kicker {

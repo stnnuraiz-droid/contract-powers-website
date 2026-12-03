@@ -262,6 +262,13 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - Sheet: opaque `night-0`, full height below the header. Links in Display M at stretch 112%, each prefixed with a Micro index "01–03" **[code]**, separated by 1px `line-1`, rows 72 tall.
   - Bottom: "Log in" secondary + CTA primary lg, full width.
   - Focus trap, Esc closes and returns focus, body scroll lock.
+  - **As built (2026-12-03):** the header is the floating pill (`.nav-pill`, 0.9 panel + `backdrop-filter:
+    blur(16px) saturate(140%)` so text never reads through it). Inside the Platform features tour the
+    header slides up (280 ms, none with reduced motion) and the tour's chapter bar sticks at 12px in its
+    place: one bar on a small screen, not two (`data-tour-reading` on `<html>`, set by `tour-nav.tsx`
+    while the tour spans the top of the screen). It stays when the menu is open or focus is inside it.
+- **Same-page links (`#demo`, `#pricing`, chapters, skip link):** scrolled by `hash-link-fallback.tsx`, not
+  the Next.js router, which ignores a click whose hash is already in the address bar.
 - **1280:** nav gap 28.
 - **1024–1279:** nav left-aligned 48px after the logo (no viewport centring), gap 24; "Log in" stays.
 
