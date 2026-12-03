@@ -5,11 +5,15 @@
  *   · new section types are appended at the END of `sections[]` (the live
  *     site skips unknown types, and appending keeps its numbering intact);
  *   · new fields are set on existing sections only where missing (the live
- *     site's query does not read them).
+ *     site's query does not read them);
+ *   · --refresh=<type>[,<type>] rewrites an already appended section of a NEW
+ *     type (the live site never renders those) with the current content;
+ *     any other type is refused.
  * Content: scripts/content/home-additions.ts.
  *
  * Run: npx tsx scripts/patch-home-additions.ts            (dry run)
  *      npx tsx scripts/patch-home-additions.ts --apply    (writes)
+ *      npx tsx scripts/patch-home-additions.ts --apply --refresh=featureTourSection
  * Needs SANITY_API_WRITE_TOKEN in .env.local (never committed).
  */
 import { createClient } from "@sanity/client";
@@ -20,6 +24,12 @@ import { NEW_FIELDS, NEW_SECTIONS } from "./content/home-additions";
 loadEnv({ path: ".env.local" });
 
 const apply = process.argv.includes("--apply");
+const refreshArg = process.argv.find((arg) => arg.startsWith("--refresh="));
+const refreshTypes = new Set(refreshArg ? refreshArg.slice("--refresh=".length).split(",") : []);
+const newTypes = new Set(NEW_SECTIONS.map((section) => section._type));
+for (const type of refreshTypes) {
+  if (!newTypes.has(type)) throw new Error(`--refresh only accepts new section types (${[...newTypes].join(", ")}); got ${type}.`);
+}
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production";
 const token = process.env.SANITY_API_WRITE_TOKEN;
@@ -40,6 +50,13 @@ async function run() {
   const types = new Set(page.sections.map((s) => s._type));
   const toAppend = NEW_SECTIONS.filter((section) => !types.has(section._type));
 
+  const refresh: Record<string, unknown> = {};
+  for (const section of page.sections) {
+    if (!refreshTypes.has(section._type)) continue;
+    const content = NEW_SECTIONS.find((candidate) => candidate._type === section._type);
+    if (content) refresh[`sections[_key=="${section._key}"]`] = { ...content, _key: section._key };
+  }
+
   const setIfMissing: Record<string, unknown> = {};
   for (const section of page.sections) {
     const fields = NEW_FIELDS[section._type];
@@ -54,6 +71,7 @@ async function run() {
   console.log(`Dataset "${dataset}", document ${page._id} (rev ${page._rev})`);
   console.log(`Existing sections (${page.sections.length}): ${page.sections.map((s) => s._type).join(", ")}`);
   console.log(`Append (${toAppend.length}): ${toAppend.map((s) => s._type).join(", ") || "nothing"}`);
+  console.log(`Refresh (${Object.keys(refresh).length}): ${Object.keys(refresh).join(", ") || "nothing"}`);
   console.log(`Set if missing (${Object.keys(setIfMissing).length}): ${Object.keys(setIfMissing).join(", ") || "nothing"}`);
   if (draft) console.warn(`WARNING: an unpublished draft (${draft}) exists; publishing it from the Studio would drop these additions.`);
 
@@ -61,12 +79,13 @@ async function run() {
     console.log("Dry run. Re-run with --apply to write.");
     return;
   }
-  if (toAppend.length === 0 && Object.keys(setIfMissing).length === 0) {
+  if (toAppend.length === 0 && Object.keys(setIfMissing).length === 0 && Object.keys(refresh).length === 0) {
     console.log("Nothing to do.");
     return;
   }
 
   let patch = client.patch(page._id).ifRevisionId(page._rev);
+  if (Object.keys(refresh).length > 0) patch = patch.set(refresh);
   if (Object.keys(setIfMissing).length > 0) patch = patch.setIfMissing(setIfMissing);
   if (toAppend.length > 0) patch = patch.insert("after", "sections[-1]", toAppend);
   const result = await patch.commit();

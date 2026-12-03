@@ -6,6 +6,7 @@ import { CardsSectionComponent } from "./cards-section";
 import { ComparisonSectionComponent } from "./comparison-section";
 import { DemoFormSectionComponent } from "./demo-form-section";
 import { DiligenceSectionComponent } from "./diligence-section";
+import { FeatureTourSectionComponent } from "./feature-tour-section";
 import { FaqSectionComponent } from "./faq-section";
 import { HeroSectionComponent } from "./hero-section";
 import { LogoStripSectionComponent } from "./logo-strip-section";
@@ -39,6 +40,7 @@ const UNNUMBERED: ReadonlySet<PageSection["_type"]> = new Set([
   "logoStripSection",
   "planComparisonSection",
   "valuesSection",
+  "featureTourSection",
 ]);
 
 /**
@@ -52,6 +54,7 @@ const PAGE_ORDER: readonly PageSection["_type"][] = [
   "logoStripSection",
   "aboutCollageSection",
   "platformSection",
+  "featureTourSection",
   "videoOverviewSection",
   "diligenceSection",
   "audienceSection",
@@ -118,6 +121,8 @@ function renderSection(section: PageSection, number: number | undefined, siteCta
       return <PageHeroSectionComponent key={section._key} section={section} />;
     case "tableSection":
       return <TableSectionComponent key={section._key} section={section} number={number} />;
+    case "featureTourSection":
+      return <FeatureTourSectionComponent key={section._key} section={section} />;
     case "cardsSection":
       return <CardsSectionComponent key={section._key} section={section} number={number} />;
     default: {

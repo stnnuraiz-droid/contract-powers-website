@@ -23,7 +23,7 @@ export const platformSection = defineType({
   groups: [
     { name: "message", title: "Message", default: true },
     { name: "preview", title: "Dashboard preview" },
-    { name: "tools", title: "Tool cards" },
+    { name: "tools", title: "Tool cards (current site)" },
   ],
   fields: [
     defineField({ name: "eyebrow", title: "Eyebrow", type: "string", group: "message" }),
@@ -68,7 +68,13 @@ export const platformSection = defineType({
       description: "Wide product screenshot; the frame shows its left part.",
       fields: [defineField({ name: "alt", title: "Alt text", type: "string" })],
     }),
-    defineField({ name: "toolsHeading", title: "Tools heading", type: "string", group: "tools" }),
+    defineField({
+      name: "toolsHeading",
+      title: "Tools heading",
+      type: "string",
+      group: "tools",
+      description: "Current site only. The redesign lists the modules in the Platform features section.",
+    }),
     defineField({
       name: "tools",
       title: "Tool cards",

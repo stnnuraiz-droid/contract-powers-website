@@ -1,0 +1,372 @@
+/*
+ * Platform features tour: overview cards, sticky chapter bar and the chapters
+ * (text beside an illustrative preview, alternating sides). Tokens only.
+ * Previews: feature-previews.css.
+ */
+
+/* ── Head ───────────────────────────────────────────── */
+.ft-h2 {
+  margin: 20px 0 0;
+  color: var(--text-1);
+}
+.ft-intro {
+  margin: 20px 0 0;
+  color: var(--text-2);
+}
+
+/* ── Overview cards ─────────────────────────────────── */
+.ft-index {
+  display: grid;
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Phones: a swipeable row (the chapters below repeat the detail), the next card peeking in. */
+@media (max-width: 639px) {
+  .ft-index {
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--margin));
+    padding: 0 var(--margin) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+  }
+  .ft-index::-webkit-scrollbar {
+    display: none;
+  }
+  .ft-index > .ft-card {
+    scroll-snap-align: start;
+    /* The scroll-driven reveal would track this row's scroller, not the page. */
+    animation: none;
+  }
+}
+@media (min-width: 640px) {
+  .ft-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .ft-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ft-card-in {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface-1);
+  border: 1px solid var(--line-1);
+  color: inherit;
+  transition:
+    border-color 200ms var(--ease-std),
+    translate 250ms var(--ease-out);
+}
+a.ft-card-in:hover {
+  border-color: rgb(var(--accent-rgb) / 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.ft-card-in:hover {
+    translate: 0 -3px;
+  }
+}
+.ft-card-new .ft-card-in {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(var(--accent-rgb) / 0.12), transparent 60%),
+    var(--surface-1);
+  border-color: rgb(var(--accent-rgb) / 0.35);
+}
+.ft-card-roadmap .ft-card-in {
+  background: transparent;
+  border: 1px dashed var(--line-2);
+}
+.ft-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.ft-card-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.ft-card-label.is-new,
+.ft-card-label.is-roadmap {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.ft-card-label.is-new {
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--current);
+}
+.ft-card-label.is-roadmap {
+  border: 1px solid var(--line-2);
+}
+.ft-card-title {
+  color: var(--text-1);
+}
+.ft-card-summary {
+  color: var(--text-2);
+}
+.ft-card-tags,
+.ft-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ft-card-tags > span,
+.ft-tags > li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgb(var(--fg-rgb) / 0.04);
+  border: 1px solid var(--line-1);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.ft-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--current);
+}
+.ft-card-more svg {
+  rotate: 90deg;
+}
+
+/* ── Chapter bar (sticky) ───────────────────────────── */
+.ft-tour {
+  margin-top: clamp(72px, 9vw, 120px);
+}
+.ft-nav {
+  position: sticky;
+  top: calc(var(--header-h) + 12px);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  pointer-events: none;
+}
+.ft-nav-list {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  background: rgb(var(--panel-rgb) / 0.88);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+.ft-nav-list::-webkit-scrollbar {
+  display: none;
+}
+.ft-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition:
+    color 160ms var(--ease-std),
+    background-color 160ms var(--ease-std);
+}
+.ft-nav-pill:hover {
+  color: var(--text-1);
+  background: rgb(var(--fg-rgb) / 0.06);
+}
+.ft-nav-pill.is-active {
+  background: var(--current);
+  color: var(--on-current);
+}
+.ft-nav-num {
+  font-size: 12px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Chapters ───────────────────────────────────────── */
+.ft-chapters {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-chapter {
+  scroll-margin-top: calc(var(--header-h) + 80px);
+  display: grid;
+  gap: 40px;
+  padding: clamp(20px, 4vw, 56px);
+  border-radius: clamp(24px, 3vw, 36px);
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgb(var(--accent-rgb) / 0.07), transparent 70%),
+    var(--surface-1);
+  border: 1px solid var(--line-1);
+}
+@media (min-width: 1024px) {
+  .ft-chapter {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 48px 56px;
+  }
+  .ft-chapter.is-flipped {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    background:
+      radial-gradient(60% 70% at 0% 0%, rgb(var(--accent-rgb) / 0.07), transparent 70%),
+      var(--surface-1);
+  }
+  .ft-chapter.is-flipped .ft-visual {
+    order: -1;
+  }
+}
+.ft-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ft-kicker-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--current);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ft-kicker-name {
+  font-weight: 600;
+  color: var(--text-1);
+}
+.ft-kicker-cat {
+  color: var(--text-3);
+}
+.ft-kicker-cat::before {
+  content: "·";
+  margin-right: 10px;
+}
+.ft-title {
+  margin: 18px 0 0;
+  color: var(--text-1);
+}
+.ft-body {
+  margin: 16px 0 0;
+  color: var(--text-2);
+}
+/* Points: a full-width row of soft tiles under the text and preview. */
+.ft-points {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .ft-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+/* Two columns: an odd last tile takes the full row instead of sitting alone. */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .ft-points li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .ft-points {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1280px) {
+  .ft-points {
+    grid-template-columns: repeat(var(--pts, 3), minmax(0, 1fr));
+  }
+}
+/* Phones: a compact list, mark beside the text. Wider: soft tiles, mark on top. */
+.ft-points li {
+  display: flex;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .ft-points li {
+    flex-direction: column;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgb(var(--fg-rgb) / 0.025);
+    border: 1px solid var(--line-1);
+  }
+}
+.ft-points p {
+  margin: 0;
+  color: var(--text-2);
+}
+.ft-points b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.ft-point-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb) / 0.12);
+  color: var(--current);
+}
+.ft-point-mark svg {
+  width: 12px;
+  height: 12px;
+}
+.ft-tags {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Phones: the points below say the same, so the tags give way to save height. */
+@media (max-width: 639px) {
+  .ft-tags {
+    display: none;
+  }
+}
+.ft-link {
+  margin-top: 24px;
+}

@@ -9,7 +9,7 @@ interface IconProps {
   className?: string;
 }
 
-function Svg({
+export function Svg({
   className,
   children,
   size = 20,

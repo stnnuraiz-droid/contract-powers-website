@@ -131,3 +131,43 @@ export interface CardsSection extends SectionBase {
     notes?: { _key: string; label?: string; text?: string }[];
   }[];
 }
+
+export type FeaturePreview = "clauseSense" | "tracker" | "fileManager" | "diligence" | "powerReg" | "agents" | "executive";
+
+/** One module explained in the platform feature tour. */
+export interface FeatureTourItem {
+  _key: string;
+  navLabel?: string;
+  category?: string;
+  title?: string;
+  summary?: string;
+  body?: string;
+  points?: { _key: string; title?: string; text?: string }[];
+  tags?: string[];
+  preview?: FeaturePreview;
+  link?: Cta;
+}
+
+/** An overview card without a chapter (a new module shown elsewhere, or one on the roadmap). */
+export interface FeatureTourExtra {
+  _key: string;
+  tone?: "new" | "roadmap";
+  icon?: "riskMatrix" | "amendments";
+  badge?: string;
+  title?: string;
+  summary?: string;
+  tags?: string[];
+  link?: Cta;
+}
+
+/** Platform features: an overview of every module, then each one in turn. */
+export interface FeatureTourSection extends SectionBase {
+  _type: "featureTourSection";
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  previewBadge?: string;
+  moreLabel?: string;
+  features?: FeatureTourItem[];
+  extras?: FeatureTourExtra[];
+}

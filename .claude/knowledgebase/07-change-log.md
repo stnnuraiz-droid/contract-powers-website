@@ -1,3 +1,40 @@
+### 2026-12-03 09:35 (+05) — Platform features tour: overview of every module, then the 7 features one by one
+**What**
+- New section type `featureTourSection` (full chain: schema, registry, section members, types, GROQ,
+  component, renderer, seed content), unnumbered, placed right after Platform. Overview of 9 cards
+  (New: due diligence risk matrix → #diligence; 01–07 linking to their chapters; Amendment management
+  marked "On the roadmap", not linked), then 7 chapters: ClauseSense AI engine, Tracker, File manager,
+  Diligence module, PowerReg, Pre-made agents, Executive dashboard. Each chapter: kicker, headline,
+  body, tags, link, an illustrative product preview built in HTML/CSS (fictional Westline portfolio,
+  "Illustrative data" badge, hidden from screen readers) and a full-width row of point tiles.
+- Sticky chapter bar with scroll-spy (`aria-current`; plain anchors without JS; the active chip is
+  scrolled into the bar on phones). Phones: the overview becomes a swipe row, points a compact list,
+  tags hidden; odd point tiles span the row at 2-column widths. Previews adapt via container queries.
+- The redesign's 5-card tools bento is removed (component + CSS); its modules are all in the tour.
+  `platformSection.tools` stays in the schema and dataset because the live site renders it (query and
+  types no longer read it on this branch). New icons (ClauseSense, Tracker, Executive, Amendment).
+- `patch-home-additions.ts` gains `--refresh=<type>`, which rewrites an appended section of a NEW
+  type only (other types are refused; tested with platformSection).
+- **Dataset (production, page-home):** appended `featureTourSection` at the END of `sections[]`
+  (rev 7kdtQWF… → dJOlVhT…), then `--refresh=featureTourSection` for a copy fix (→ yQU7zAU…).
+**Where** `feature/redesign` (PR #2); dataset od3wdv7x/production.
+**Why** Developer: the client's site introduces the platform features briefly, then explains each of
+its 7 features in turn; add them and improve the design further. Advisor-reviewed: new section type
+(live-safe), only client-published facts (agents and amendments kept thin, amendments flagged roadmap),
+executive chapter shows compliance by project so it does not repeat the product window.
+**Not done** Removing `tools` from the schema/dataset and repointing the Platform link (launch);
+confirming the roadmap/benchmark/ISO claims with the client → CARRY-OVER.
+**Verified** tsc + lint + build green. Local prod server: tour test 14/14 (9 cards, 7 chapters/previews/
+pills, no duplicate ids, card 03 and pill 05 land below the sticky bar, scroll-spy follows clicks and
+manual scroll, risk-matrix card reaches #diligence, Tracker audit link preselects the audit, previews
+aria-hidden, 0 console errors, phone swipe row with no page overflow, active chip scrolled into view);
+19-width scan clean; homepage QA clean at 11 widths (1 h1, 0 heading skips, 0 unnamed controls, FAQ,
+mocked form, video); 4 pages QA clean. Screenshots read at 1440/1024/768/390/320 (wrong turns fixed:
+5-point chapters left a short preview beside a long column → points moved to a full-width row; 3,000 px
+phone overview → swipe row; chip centring used offsetLeft → now measured from the bar). Live site after
+the write and an ISR refresh (Age 0, then 3): 11 sections, identical headings and text length (3,956),
+no tour copy, sitemap identical (one URL).
+
 ### 2026-12-02 17:47 (+05) — Pages: About, Resources, Compare, Free audit (+ header links); dataset write create-only
 **What**
 - Lead flagged four pages missing versus the client's site. New dynamic route `app/[slug]/page.tsx`

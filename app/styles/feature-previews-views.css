@@ -1,0 +1,379 @@
+/*
+ * Feature tour previews, per view (tracker, files, diligence, agents, executive) and the
+ * narrow-frame rules. Shared pieces and the frame: feature-previews.css. Tokens only.
+ */
+
+/* ── Tracker ────────────────────────────────────────── */
+.fp-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.fp-kpis.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fp-kpi {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(var(--fg-rgb) / 0.025);
+  border: 1px solid var(--line-1);
+}
+.fp-kpi-label {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fp-kpi-value {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fp-kpi .fp-meter {
+  height: 3px;
+}
+.fp-kpi .fp-meter i {
+  background: var(--ok);
+}
+.fp-item {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--critical) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--critical) 30%, transparent);
+}
+.fp-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.fp-item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.fp-item-grid dt {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-3);
+}
+.fp-item-grid dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-1);
+}
+.fp-rem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 11px;
+  line-height: 14px;
+}
+.fp-rem svg {
+  width: 11px;
+  height: 11px;
+}
+.fp-rem.is-sent {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+}
+.fp-rem.is-next {
+  color: var(--current);
+  border-color: rgb(var(--accent-rgb) / 0.4);
+  background: rgb(var(--accent-rgb) / 0.1);
+}
+.fp-tasks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-1);
+}
+.fp-tasks em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.fp-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+/* ── File manager ───────────────────────────────────── */
+.fp-crumbs {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.fp-crumbs span {
+  margin: 0 4px;
+  opacity: 0.6;
+}
+.fp-crumbs b {
+  font-weight: 500;
+  color: var(--text-1);
+}
+.fp-file-icon {
+  flex: none;
+  width: 20px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--line-2);
+  background: rgb(var(--fg-rgb) / 0.04);
+}
+.fp-modal {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--line-2);
+}
+.fp-modal-title {
+  font-weight: 600;
+  color: var(--text-1);
+}
+.fp-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.fp-option.is-on {
+  color: var(--text-1);
+}
+.fp-radio {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+}
+.fp-option.is-on .fp-radio {
+  border-color: var(--current);
+  background: var(--current);
+  box-shadow: inset 0 0 0 3px var(--surface-3);
+}
+
+/* ── Diligence and PowerReg ─────────────────────────── */
+.fp-ask {
+  justify-self: end;
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 12px 12px 4px 12px;
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--text-1);
+}
+.fp-answer {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgb(var(--fg-rgb) / 0.025);
+  border: 1px solid var(--line-1);
+}
+.fp-answer b {
+  font-weight: 600;
+  color: var(--text-1);
+}
+.fp-answer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fp-cites {
+  display: flex;
+  flex-wrap: wrap;
+}
+.fp-cites li {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgb(var(--accent-rgb) / 0.08);
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--current);
+  white-space: nowrap;
+}
+.fp-defined {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.fp-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--input);
+  border: 1px solid var(--line-2);
+  color: var(--text-1);
+}
+.fp-search svg {
+  flex: none;
+  color: var(--text-3);
+}
+
+/* ── Agents ─────────────────────────────────────────── */
+.fp-agent-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-2);
+}
+.fp-agent-mark svg {
+  width: 12px;
+  height: 12px;
+}
+.fp-agent.is-done .fp-agent-mark {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+}
+.fp-agent.is-running .fp-agent-mark {
+  border-color: var(--current);
+  border-top-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fp-agent.is-running .fp-agent-mark {
+    animation: fp-spin 1.1s linear infinite;
+  }
+}
+@keyframes fp-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.fp-agent-state {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.fp-agent.is-done .fp-agent-state {
+  color: var(--ok);
+}
+.fp-agent.is-running .fp-agent-state {
+  color: var(--current);
+}
+.fp-agent-state .fp-meter {
+  width: 56px;
+}
+
+/* ── Executive ──────────────────────────────────────── */
+.fp-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 24px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.fp-bars-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fp-bars-track {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.fp-bars-track i {
+  display: block;
+  min-width: 0;
+}
+.fp-bars-track .is-overdue {
+  background: var(--critical);
+}
+.fp-bars-track .is-risk {
+  background: var(--high);
+}
+.fp-bars-track .is-ok {
+  background: color-mix(in srgb, var(--ok) 70%, transparent);
+}
+.fp-bars-total {
+  text-align: right;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.fp-exception {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--critical) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--critical) 35%, transparent);
+}
+.fp-exception .fp-row-title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Narrow frames (phones, small tablets) ──────────── */
+@container (max-width: 440px) {
+  .fp-body {
+    padding: 12px;
+  }
+  .fp-badge,
+  .fp-type {
+    display: none;
+  }
+  .fp-row,
+  .fp-agent {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .fp-clauseSense .fp-row-side {
+    width: 100%;
+    padding-left: 13px;
+  }
+  .fp-kpis,
+  .fp-kpis.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fp-bars li {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 4px 10px;
+  }
+  .fp-bars-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .fp-tasks em {
+    display: none;
+  }
+}

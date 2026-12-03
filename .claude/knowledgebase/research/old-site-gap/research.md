@@ -41,3 +41,9 @@ Only ours: product video overview, demo request form with email delivery, photo-
 - Pages added on the redesign branch: /about, /resources, /compare, /free-audit (same slugs as the
   client's site). Compare carries the client's own April 2026 vendor assessments with their
   methodology note; the lead/client should re-confirm them before launch.
+- 2026-12-03: platform overview + feature deep dives closed by the `featureTourSection` (9 overview
+  cards, 7 chapters with illustrative previews). Client content captured from contractpower.ai the same
+  day: overview = New risk matrix + 7 numbered modules (07 Amendment management is "ROADMAP"); deep
+  dives exist for 5 (ClauseSense AI engine, Tracker, File manager, Diligence, PowerReg), executive detail
+  sits in their "Executive insights" section, agents/amendments have the overview blurb only. Our
+  numbering is consistent between overview and chapters (theirs is not).

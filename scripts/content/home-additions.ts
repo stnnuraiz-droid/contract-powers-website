@@ -6,6 +6,8 @@
  * `patch-home-additions.ts` (append-only patch of the live dataset).
  */
 
+import { FEATURE_TOUR } from "./home-feature-tour";
+
 const item = <T extends object>(type: string, key: string, fields: T) => ({ _type: type, _key: key, ...fields });
 
 /** New page-builder sections, in the order they are appended to `sections[]`. */
@@ -218,6 +220,7 @@ export const NEW_SECTIONS = [
     socialText: "Product updates and commentary on AI in renewable energy, from people who have managed the contracts.",
     socialLink: { label: "Follow on LinkedIn", url: "https://www.linkedin.com/company/contractpower/" },
   },
+  FEATURE_TOUR,
 ];
 
 export { NEW_FIELDS } from "./home-fields";

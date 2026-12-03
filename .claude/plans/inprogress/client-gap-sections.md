@@ -48,3 +48,28 @@ client's current site, use the advisor for decisions, and finish it completely.
   `#pricing` on sub-pages are sent to the homepage section (`HashLinkFallback`).
 - Deferred: the client's extra audit-form fields (project name, contract types, current tracking
   method); footer links to the pages (CMS footer is shared).
+
+## Round 3: platform features + one-by-one feature tour (developer, 2026-12-03)
+Developer: the client's site defines the platform features briefly (overview grid), then each one in
+turn (deep dives with product UI); add all 7 and improve the design further.
+- Client content mapped (Playwright text capture, 2026-12-03): overview = NEW risk matrix + 01 ClauseSense
+  Tracker, 02 File Manager, 03 Diligence, 04 PowerReg, 05 Pre-made agents, 06 Executive dashboard (new),
+  07 Amendment management (ROADMAP). Deep dives exist only for ClauseSense AI engine, Tracker, File
+  Manager, Diligence, PowerReg; the executive detail sits in their "Executive insights" section; agents
+  and amendments have the overview blurb only.
+- **New section type `featureTourSection`** (unnumbered, placed right after Platform): an overview
+  index (the 7 chapters plus two extra cards: "New" risk matrix linking to #diligence, "On the roadmap"
+  amendment management, not presented as shipped) and 7 chapters: ClauseSense AI engine, Tracker, File
+  manager, Diligence module, PowerReg, Pre-made agents, Executive dashboard. Index cards derive from
+  the chapters (one source in the CMS). Sticky chapter pills with scroll-spy (plain anchors without JS).
+- Agents and executive chapters stay thin: only facts the client publishes. Executive chapter shows
+  compliance by project + exceptions (a view the product window above does not show) to avoid repeating it.
+- Previews: illustrative HTML/CSS product UI in our existing preview language (fictional Westline
+  portfolio from the product window), labelled illustrative; no OS window chrome, no old-site blue,
+  no condensed caps, no "FEATURE 01 / 07" numbering style.
+- The redesign's platform bento (5 `tools`) is replaced by the tour's index (it covered the same
+  modules). `platformSection.tools` stays in the CMS untouched because the live site renders it.
+- Dataset: append the new section via `patch-home-additions.ts` (append-only, dry run then --apply);
+  live homepage snapshot before/after.
+- **Done 2026-12-03** (see change log): tour built and appended; bento removed; phone layout (swipe row,
+  compact points), sticky chapter bar with scroll-spy; `--refresh=<type>` for redesign-only sections.

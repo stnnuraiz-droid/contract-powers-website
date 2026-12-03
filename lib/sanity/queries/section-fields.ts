@@ -89,13 +89,6 @@ export const SECTION_FIELDS = groq`
       alt,
       hotspot,
       crop
-    },
-    toolsHeading,
-    tools[] {
-      _key,
-      title,
-      description,
-      icon
     }
   },
   _type == "videoOverviewSection" => {

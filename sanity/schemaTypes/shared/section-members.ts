@@ -25,4 +25,5 @@ export const pageBuilderSectionTypes = [
   { type: "pageHeroSection" },
   { type: "tableSection" },
   { type: "cardsSection" },
+  { type: "featureTourSection" },
 ];

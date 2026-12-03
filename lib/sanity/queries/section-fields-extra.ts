@@ -84,6 +84,26 @@ export const EXTRA_SECTION_FIELDS = groq`
     },
     note
   },
+  _type == "featureTourSection" => {
+    eyebrow,
+    heading,
+    intro,
+    previewBadge,
+    moreLabel,
+    features[] {
+      _key,
+      navLabel,
+      category,
+      title,
+      summary,
+      body,
+      points[] { _key, title, text },
+      tags,
+      preview,
+      link { label, url }
+    },
+    extras[] { _key, tone, icon, badge, title, summary, tags, link { label, url } }
+  },
   _type == "cardsSection" => {
     eyebrow,
     heading,

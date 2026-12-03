@@ -3,6 +3,7 @@ import type {
   CardsSection,
   ComparisonSection,
   DiligenceSection,
+  FeatureTourSection,
   PageHeroSection,
   PlanComparisonSection,
   ResourcesSection,
@@ -16,6 +17,10 @@ export type {
   ComparisonSection,
   ComparisonValue,
   DiligenceSection,
+  FeaturePreview,
+  FeatureTourExtra,
+  FeatureTourItem,
+  FeatureTourSection,
   PageHeroSection,
   PlanComparisonSection,
   ResourcesSection,
@@ -87,15 +92,6 @@ export interface LogoStripSection extends SectionBase {
   logos?: CustomerLogo[];
 }
 
-export type PlatformToolIcon = "fileManager" | "dueDiligence" | "powerReg" | "agents" | "riskMatrix";
-
-export interface PlatformTool {
-  _key: string;
-  title?: string;
-  description?: string;
-  icon?: PlatformToolIcon;
-}
-
 /** 04 / Focused dashboard crop (Figma 128:261). */
 export interface PlatformSection extends SectionBase {
   _type: "platformSection";
@@ -107,8 +103,6 @@ export interface PlatformSection extends SectionBase {
   previewLabel?: string;
   previewBadge?: string;
   dashboardImage?: SanityImage;
-  toolsHeading?: string;
-  tools?: PlatformTool[];
 }
 
 export interface WorkflowStep {
@@ -174,7 +168,8 @@ export type PageSection =
   | ResourcesSection
   | PageHeroSection
   | TableSection
-  | CardsSection;
+  | CardsSection
+  | FeatureTourSection;
 
 /** 11 / Demo invitation + Form (Figma 82:910). */
 export interface DemoFormSection extends SectionBase {

@@ -1,0 +1,253 @@
+/*
+ * Illustrative product views in the features tour (components/sections/feature-tour/previews-*.tsx).
+ * Product UI on the shared tones (.pill, .pw-tone-*, .pw-avatar); the frame is a container,
+ * so each view adapts to its own width rather than the viewport. Tokens only.
+ */
+
+/* ── Frame ──────────────────────────────────────────── */
+.fp {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / var(--shadow-a));
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+.fp-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-1);
+  background: rgb(var(--fg-rgb) / 0.02);
+}
+.fp-bar-title {
+  flex: none;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.fp-bar-meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fp-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.fp-body {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.fp p {
+  margin: 0;
+}
+
+/* ── Shared pieces ──────────────────────────────────── */
+.fp-rows,
+.fp-tasks,
+.fp-agents,
+.fp-bars,
+.fp-cites {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fp-row,
+.fp-agent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(var(--fg-rgb) / 0.025);
+  border: 1px solid var(--line-1);
+}
+.fp-row.is-flagged {
+  background: color-mix(in srgb, var(--high) 6%, transparent);
+  border-color: color-mix(in srgb, var(--high) 40%, transparent);
+}
+.fp-rail {
+  align-self: stretch;
+  flex: none;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+.fp-row-main {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.fp-row-title,
+.fp-row-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fp-row-title {
+  font-weight: 500;
+  color: var(--text-1);
+}
+.fp-row-sub {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.fp-row-sub.pw-tone-high {
+  color: var(--high);
+}
+.fp-row-side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.fp .pill {
+  height: 20px;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.fp-type {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgb(var(--fg-rgb) / 0.05);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-2);
+}
+.fp-clause {
+  font-size: 12px;
+  color: var(--current);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fp-meter {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--fg-rgb) / 0.08);
+}
+.fp-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--current);
+}
+.fp-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+.fp-progress-text {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.fp-progress-count {
+  font-weight: 600;
+  color: var(--ok);
+}
+.fp-progress .fp-meter,
+.fp-stack {
+  grid-column: 1 / -1;
+}
+.fp-filters,
+.fp-stack,
+.fp-reminders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fp-filter {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+.fp-filter.is-on {
+  background: var(--current);
+  border-color: transparent;
+  color: var(--on-current);
+  font-weight: 600;
+}
+.fp-stack > span {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgb(var(--fg-rgb) / 0.05);
+  font-size: 11px;
+  line-height: 16px;
+}
+.fp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.fp-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+.fp-btn.is-primary {
+  background: var(--current);
+  border-color: transparent;
+  color: var(--on-current);
+}
+.fp-tabs,
+.fp-seg {
+  display: flex;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgb(var(--fg-rgb) / 0.04);
+}
+.fp-tab,
+.fp-seg > span {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.fp-tab.is-on,
+.fp-seg > .is-on {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+.fp-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+}
