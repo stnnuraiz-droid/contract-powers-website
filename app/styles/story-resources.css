@@ -389,6 +389,13 @@
   font-weight: 600;
   color: var(--text-1);
 }
+/* 320–359px phones: "compliant" is wider than the half-width cell at 20px. */
+@media (max-width: 359px) {
+  .sec-fact-value {
+    font-size: 17px;
+    line-height: 22px;
+  }
+}
 
 /* Demo form: demo / free audit choice */
 .demo-anchor {

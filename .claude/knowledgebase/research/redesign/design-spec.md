@@ -263,10 +263,16 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - Bottom: "Log in" secondary + CTA primary lg, full width.
   - Focus trap, Esc closes and returns focus, body scroll lock.
   - **As built (2026-12-03):** the header is the floating pill (`.nav-pill`, 0.9 panel + `backdrop-filter:
-    blur(16px) saturate(140%)` so text never reads through it). Inside the Platform features tour the
-    header slides up (280 ms, none with reduced motion) and the tour's chapter bar sticks at 12px in its
-    place: one bar on a small screen, not two (`data-tour-reading` on `<html>`, set by `tour-nav.tsx`
-    while the tour spans the top of the screen). It stays when the menu is open or focus is inside it.
+    blur(16px) saturate(140%)` so text never reads through it). Inside the Platform features tour, at
+    every width, the header slides up (280 ms, none with reduced motion) and the tour's chapter bar sticks
+    at 12px in its place: one bar, not two (`data-tour-reading` on `<html>`, set by
+    `tour-nav-hooks.ts` while the tour spans the top of the screen). It stays when the menu is open or
+    when keyboard focus is inside it (`:has(:focus-visible)`; a link focused by a mouse click does not
+    count, which is what kept it on screen after "Book a demo" before).
+  - **Chapter bar sizes to its room** (container queries on `.ft-nav`): ≥1120px every chapter by name;
+    480–1119px numbered circles with the current chapter named (names stay for screen readers, `title`
+    on hover); <480px one button "05 PowerReg ⌄" (`aria-expanded`) that opens the full list (Esc and a tap
+    outside close it). Nothing is cut off; the sideways scroll + edge fade remains only as a fallback.
 - **Same-page links (`#demo`, `#pricing`, chapters, skip link):** scrolled by `hash-link-fallback.tsx`, not
   the Next.js router, which ignores a click whose hash is already in the address bar.
 - **1280:** nav gap 28.
@@ -342,6 +348,13 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - 1024: caption cell 1fr.
   - 768: caption full-width row above, logos 4-up (cells 88 tall).
   - 390: caption above, 2×2 grid with hairlines, 80-tall cells.
+- **As built (2026-12-03): the marquee.** Nine logos: the six CMS logos plus MN8 Energy, Atlas Renewable
+  Energy and EDF (from the client's current site, code-owned in `assets/logos/` until launch because the
+  live site shares the dataset; skipped once the CMS has a logo with the same first word). Caption cell
+  240px with the 32×32 pause button (`aria-pressed`) on the left from 1024, a row above below that; the
+  track runs `translate` −50% over 4.5 s per logo (≈40 s, ~39 px/s), pauses on hover; the copy is
+  `aria-hidden` + `inert`; reduced motion shows one still, wrapped list and no button. MN8 (a solid
+  box) is drawn at 0.8× its optical size.
 
 ### 5.4 §01 About (CMS `aboutCollageSection`)
 
@@ -572,6 +585,10 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - 1024: 472 / 472, H2 44.
   - 768: stacked; photo 704×360 with text overlay; form padding 40.
   - 390: photo 350×420 (H2 34); form padding 24; inputs stay 48 tall.
+- **As built (2026-12-03): landing.** A jump to `#demo` or `#audit` lands with the label just under the
+  header on desktop, and the frame fits the screen (`--demo-fit`: clamp(540px, 100svh − 200px, 680px);
+  form padding 32 on screens 820px tall or less). Phones and tablets stack the photo above the form, so
+  the jump lands on the form (`--demo-land` in the demo CSS); the phone photo half is 340 tall.
 
 ### 5.13 Footer (CMS `footer` + settings)
 

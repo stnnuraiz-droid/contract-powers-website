@@ -157,8 +157,9 @@ a.ft-card-in:hover {
   margin-top: clamp(72px, 9vw, 120px);
 }
 .ft-nav {
+  container-type: inline-size;
   position: sticky;
-  top: calc(var(--header-h) + 12px);
+  top: 12px;
   z-index: 20;
   display: flex;
   justify-content: center;
@@ -236,7 +237,7 @@ a.ft-card-in:hover {
   list-style: none;
 }
 .ft-chapter {
-  scroll-margin-top: calc(var(--header-h) + 80px);
+  scroll-margin-top: 88px;
   display: grid;
   gap: 40px;
   padding: clamp(20px, 4vw, 56px);
@@ -262,29 +263,109 @@ a.ft-card-in:hover {
     order: -1;
   }
 }
-@media (max-width: 639px) {
-  .ft-nav-pill {
-    padding: 0 12px;
-  }
+/* One bar at the top, every width: while the chapters are read (tour-nav-hooks.ts
+   sets data-tour-reading) the site header slides away and the chapter bar sticks
+   where it was. The header comes back outside the tour, with the menu open, or when
+   keyboard focus moves into it (a link focused by a mouse click does not count). */
+:root[data-tour-reading] .site-header:not(.is-open, :has(:focus-visible)) {
+  translate: 0 calc(-100% - 40px);
 }
-/* Phones and portrait tablets: one bar, not two. While the chapters are read
-   (tour-nav.tsx sets data-tour-reading) the site header slides away and the
-   chapter bar sticks where the header was. It comes back outside the tour, when
-   the menu is open, or when keyboard focus moves into it. */
-@media (max-width: 1023px) {
-  .ft-nav {
-    top: 12px;
-  }
-  .ft-chapter {
-    scroll-margin-top: 88px;
-  }
-  :root[data-tour-reading] .site-header:not(.is-open, :focus-within) {
-    translate: 0 calc(-100% - 40px);
-  }
-}
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .site-header {
     transition: translate 280ms var(--ease-std);
+  }
+}
+
+/* The bar fits the room it has (the container is the tour's width): every
+   chapter by name when they fit, otherwise the two compact forms below. */
+.ft-nav-picker {
+  display: none;
+}
+/* Not every name fits: numbered circles, the current chapter named. */
+@container (min-width: 480px) and (max-width: 1119.98px) {
+  .ft-nav-pill:not(.is-active) {
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+  }
+  .ft-nav-pill:not(.is-active) .ft-nav-num {
+    font-size: 13px;
+    opacity: 1;
+  }
+  .ft-nav-pill:not(.is-active) .ft-nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Phones: one button names the current chapter and opens the full list. */
+@container (max-width: 479.98px) {
+  .ft-nav-bar {
+    position: relative;
+    width: 100%;
+  }
+  .ft-nav-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    text-align: left;
+    transition: background-color 160ms var(--ease-std);
+  }
+  .ft-nav-picker:hover {
+    background: rgb(var(--fg-rgb) / 0.06);
+  }
+  .ft-nav-picker .ft-nav-num {
+    color: var(--current);
+    opacity: 1;
+  }
+  .ft-nav-picker-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ft-nav-chevron {
+    flex: none;
+    color: var(--text-2);
+    transition: rotate 200ms var(--ease-std);
+  }
+  .ft-nav-bar.is-open .ft-nav-chevron {
+    rotate: 180deg;
+  }
+  .ft-nav-list {
+    display: none;
+  }
+  .ft-nav-bar.is-open .ft-nav-list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 20px;
+    overflow: visible;
+    mask-image: none;
+    background: rgb(var(--panel-rgb) / 0.96);
+    border: 1px solid var(--line-2);
+    box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(12px);
+  }
+  .ft-nav-bar.is-open .ft-nav-pill {
+    display: flex;
+    height: 44px;
+    border-radius: 14px;
   }
 }
 .ft-kicker {

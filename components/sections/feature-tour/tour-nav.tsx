@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 
+import { ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils/cn";
+
+import { useActiveChapter, useDismiss, usePillRow, useTourReading } from "./tour-nav-hooks";
 
 interface TourNavProps {
   items: { id: string; label: string; number: string }[];
@@ -11,99 +14,61 @@ interface TourNavProps {
 }
 
 /**
- * Sticky chapter bar for the feature tour. Plain anchor links (they work
- * without JavaScript); the chapter in view is marked with `aria-current` and
- * scrolled into the bar on narrow screens.
+ * Sticky chapter bar for the feature tour; while the chapters are read it takes
+ * the site header's place at the top of the screen. Plain anchor links (they
+ * work without JavaScript); the chapter in view is marked with `aria-current`.
+ *
+ * The bar sizes itself to the room it has (container queries in feature-tour.css):
+ * every chapter by name when they fit; otherwise numbered circles with the
+ * current chapter named; on a phone one button naming the current chapter that
+ * opens the full list. Nothing is ever cut off.
  */
 export function TourNav({ items, label }: TourNavProps) {
-  const [active, setActive] = useState<string | null>(null);
-  const listRef = useRef<HTMLOListElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
 
-  // While the chapters are being read, flag the page: under 1024px the CSS slides the
-  // site header away so the chapter bar takes its place (one bar on a small screen, not two).
-  useEffect(() => {
-    const tour = navRef.current?.parentElement;
-    if (!tour) return;
-    const root = document.documentElement;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = tour.getBoundingClientRect();
-      root.toggleAttribute("data-tour-reading", rect.top < 80 && rect.bottom > 140);
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      cancelAnimationFrame(frame);
-      root.removeAttribute("data-tour-reading");
-    };
-  }, []);
+  const active = useActiveChapter(items.map((item) => item.id));
+  useTourReading(navRef);
+  usePillRow(listRef, active);
+  useDismiss(open, close, barRef, buttonRef);
 
-  useEffect(() => {
-    const chapters = items.map((item) => document.getElementById(item.id)).filter((el): el is HTMLElement => el !== null);
-    if (chapters.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      // A band across the middle of the viewport decides which chapter is "current".
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    chapters.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [items]);
-
-  // Fade the edge that has more pills behind it, so a cut-off pill reads as "scroll for more".
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const update = () => {
-      const max = list.scrollWidth - list.clientWidth;
-      list.toggleAttribute("data-more-start", list.scrollLeft > 2);
-      list.toggleAttribute("data-more-end", list.scrollLeft < max - 2);
-    };
-    update();
-    list.addEventListener("scroll", update, { passive: true });
-    const resize = new ResizeObserver(update);
-    resize.observe(list);
-    return () => {
-      list.removeEventListener("scroll", update);
-      resize.disconnect();
-    };
-  }, []);
-
-  // Keep the current pill visible inside the horizontally scrolling bar (never scrolls the page).
-  useEffect(() => {
-    const list = listRef.current;
-    const pill = active ? list?.querySelector<HTMLElement>(`[data-target="${active}"]`) : null;
-    if (!list || !pill) return;
-    const offset = pill.getBoundingClientRect().left - list.getBoundingClientRect().left;
-    const left = list.scrollLeft + offset - (list.clientWidth - pill.offsetWidth) / 2;
-    list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [active]);
+  const current = items.find((item) => item.id === active) ?? items[0];
+  if (!current) return null;
 
   return (
     <nav ref={navRef} className="ft-nav" aria-label={label}>
-      <div className="ft-nav-bar">
-        <ol ref={listRef} className="ft-nav-list">
+      <div ref={barRef} className={cn("ft-nav-bar", open && "is-open")}>
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen((value) => !value)}
+          className="ft-nav-picker"
+        >
+          <span className="sr-only">Chapter </span>
+          <span className="ft-nav-num">{current.number}</span>{" "}
+          <span className="ft-nav-picker-label">{current.label}</span>
+          <ChevronDownIcon className="ft-nav-chevron" />
+        </button>
+        <ol id={listId} ref={listRef} className="ft-nav-list">
           {items.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 data-target={item.id}
+                title={item.label}
                 aria-current={active === item.id ? "true" : undefined}
+                onClick={close}
                 className={cn("ft-nav-pill", active === item.id && "is-active")}
               >
-                <span className="ft-nav-num">{item.number}</span>
-                {item.label}
+                <span className="ft-nav-num">{item.number}</span>{" "}
+                <span className="ft-nav-label">{item.label}</span>
               </a>
             </li>
           ))}

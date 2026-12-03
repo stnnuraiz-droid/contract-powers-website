@@ -450,6 +450,16 @@
     color: var(--text-3);
   }
 }
+/* 320–359px phones: "ContractPower" is wider than a third of the card at 11px. */
+@media (max-width: 359px) {
+  .cmp-table td::before {
+    font-size: 10px;
+  }
+  .cmp-table tbody td,
+  .cmp-table tbody tr:last-child td.cmp-ours {
+    padding-inline: 2px;
+  }
+}
 
 /* ═════════════════════════ Plan comparison (under pricing) ═════════════════════════ */
 

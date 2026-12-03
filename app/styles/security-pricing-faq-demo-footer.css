@@ -708,7 +708,30 @@
 /* ══════════════════════════════ §09 Demo ══════════════════════════════ */
 
 .demo {
+  /* Height of the photo half (drives the photo plate); on desktop the frame fits
+     the screen under the header and label, 540–680px. */
+  --demo-h: 340px;
+  --demo-fit: clamp(540px, calc(100svh - 200px), 680px);
+  /* Where a jump to #demo or #audit lands. Phones and tablets stack the photo
+     above the form, so the jump goes to the form (66px = label + its gap). */
+  --demo-land: calc(var(--header-h) + 16px - var(--section-y) - 66px - var(--demo-h));
   background: var(--night-0);
+}
+@media (min-width: 768px) {
+  .demo {
+    --demo-h: 440px;
+  }
+}
+/* Desktop: the label lands just under the header and the whole frame is in view. */
+@media (min-width: 1024px) {
+  .demo {
+    --demo-h: var(--demo-fit);
+    --demo-land: calc(var(--header-h) + 24px - var(--section-y));
+  }
+}
+section#demo,
+.demo .demo-anchor {
+  scroll-margin-top: var(--demo-land);
 }
 .demo .demo-panel {
   display: grid;
@@ -722,13 +745,12 @@
 @media (min-width: 1024px) {
   .demo .demo-panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: 680px;
+    min-height: var(--demo-fit);
   }
 }
 
 /* Left: graded photograph + pitch */
 .demo .demo-visual {
-  --demo-h: 420px; /* design height of the half (drives the photo plate) */
   position: relative;
   isolation: isolate;
   display: flex;
@@ -737,16 +759,6 @@
   min-height: var(--demo-h);
   overflow: hidden;
   container-type: inline-size;
-}
-@media (min-width: 768px) {
-  .demo .demo-visual {
-    --demo-h: 440px;
-  }
-}
-@media (min-width: 1024px) {
-  .demo .demo-visual {
-    --demo-h: 680px;
-  }
 }
 /*
  * Photo plate: keeps the photo's 3:2 shape, anchored to the bottom, 1.35× the
@@ -860,6 +872,12 @@
 @media (min-width: 1280px) {
   .demo .demo-formcol {
     padding: 56px;
+  }
+}
+/* Short laptop screens (768px tall and less): a tighter form so the frame fits. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .demo .demo-formcol {
+    padding-block: 32px;
   }
 }
 

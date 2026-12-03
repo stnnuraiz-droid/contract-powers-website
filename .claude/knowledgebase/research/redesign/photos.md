@@ -35,3 +35,16 @@ opened); saved from images.pexels.com at 1200 px, Pexels License.
 
 Rejected: 6961110 (lone worker, mostly sky), 8441821 (EXIF "All rights reserved"), 7499043 (surveyor,
 bins and fence in frame).
+
+## Client logos added 2026-12-03 (download approved by the developer)
+The logo strip lists every company on the client's current site. Three were not in the CMS; their files
+were taken from the client's own site (contractpower.ai serves them at `/logos/`), converted to
+transparent PNGs (white background removed: alpha = distance from white; trimmed) and saved in
+`assets/logos/`. They are small (225 px square sources), fine at the strip's 20–32 px height; ask the
+client for vector/mono versions (CARRY-OVER).
+
+| Company | Source file | Saved as |
+|---|---|---|
+| MN8 Energy | contractpower.ai/logos/MN8.jpeg (225×225, orange box) | `assets/logos/mn8-energy.png` (225×127, letters knocked out) |
+| Atlas Renewable Energy | contractpower.ai/logos/Atlas_Energy.png (225×225) | `assets/logos/atlas-renewable-energy.png` (220×152) |
+| EDF | contractpower.ai/logos/EDF.png (283×178) | `assets/logos/edf.png` (261×114) |

@@ -21,6 +21,7 @@ form validation) exercised in the browser; no console errors or failed network r
 - Valid demo-form submissions only with the route mocked or SMTP known absent. (why: lessons/testing.md#no-real-sends)
 - Click every same-page jump link twice (the second time with its hash already in the address bar). (why: lessons/testing.md#repeat-clicks)
 - Responsive checks run under device emulation (touch, DPR, real heights incl. landscape phones), not only widths. (why: lessons/testing.md#device-heights)
+- Test sticky/hidden-header behaviour after a mouse click on a header button, not only from a fresh load. (why: lessons/testing.md#focus-after-click)
 
 ## Definition of done
 - Gate all-green.

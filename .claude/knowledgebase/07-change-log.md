@@ -1,3 +1,46 @@
+### 2026-12-03 16:17 (+05) — One chapter bar at every width, demo jumps land on the form, scrolling client logos
+**What**
+- Feature tour bar: the site header now slides away inside the tour at every width (was under 1024px only),
+  and it no longer stays on screen after a mouse click on one of its buttons. Cause, checked on the
+  deployed preview: the header was kept visible while it held focus (`:focus-within`), and a clicked
+  "Book a demo" link keeps focus; now only keyboard focus counts (`:has(:focus-visible)`).
+- The chapter bar sizes itself to its room (container queries on `.ft-nav`): ≥1120px every chapter by
+  name; 480–1119px numbered circles with the current chapter named (names kept for screen readers, title
+  on hover); under 480px one button "05 PowerReg ⌄" that opens the full list (Esc, a tap outside or a
+  pick closes it). Nothing is cut off at any width. Hooks moved to `feature-tour/tour-nav-hooks.ts`;
+  a space between number and name so screen readers say "05 PowerReg", not "05PowerReg".
+- "Book a demo" landing: on desktop the label lands just under the header and the frame fits the screen
+  (height clamp(540px, 100svh − 200px, 680px); tighter form padding on screens ≤ 820px tall); on phones
+  and tablets (photo stacked above the form) the jump lands on the form. `#audit` lands the same way.
+  Phone photo half 420 → 340px.
+- Client logos: the static grid is now a slow marquee (≈40 s loop, ~39 px/s, pauses on hover, a pause
+  button for WCAG 2.2.2, reduced motion = one still wrapped list; the copy is aria-hidden + inert) with
+  nine companies: the six CMS logos plus MN8 Energy, Atlas Renewable Energy and EDF, downloaded from the
+  client's site (contractpower.ai/logos/, developer approved), turned into transparent marks in
+  `assets/logos/` and kept in code until launch (live site shares the dataset). Our look stays (one soft
+  white on dark), not the old site's white cards.
+- 320–359px phones: "ContractPower" in the comparison cards and "GDPR compliant" in the security facts
+  overflowed their boxes; one step smaller there.
+**Where** `feature/redesign` (PR #2): tour-nav.tsx, tour-nav-hooks.ts (new), logo-strip-section.tsx,
+logo-marquee-toggle.tsx (new), assets/logos/*, feature-tour.css, globals.css,
+security-pricing-faq-demo-footer.css, diligence-compare.css, story-resources.css; KB design-spec
+§5.1/§5.3/§5.12, photos.md (logo sources), lessons/testing.md (#focus-after-click), rules/testing.md,
+CARRY-OVER (logos to CMS at launch; vector logos). No dataset change.
+**Why** Developer: the feature bar still stacked under the header on mobile, tablet and large screens;
+"Book a demo" scrolled to half the section; show all the client's companies with a moving strip like
+the old site.
+**Not done** The 3 logos are 225px sources (fine at 20–32px tall); vector versions asked for in
+CARRY-OVER. The frame is 16px taller than a 1280×720 screen (the button is in view).
+**Verified** gate green. Local prod server: header hand-off 35/35 at 375×667, 412×968, 667×375, 768×1024,
+1024×768, 1366×768 and 1920×1080 (one bar, nothing clipped, back outside the tour, stays away after a
+click on the header "Book a demo", back on keyboard focus); the previous build on the preview fails that
+click case (header 68px on screen); tour test 17/17 (phone button names the chapter, opens all 7 by name,
+Esc closes and returns focus, picking a chapter closes the list and lands below the bar); round-4 test
+11/11; demo landing at 9 sizes: button in view everywhere, frame fully in view at 1920/1440/1366/1024,
+form at the top on phones and tablets; logos: 9 loaded, moves ~39 px/s, button pauses and resumes,
+reduced motion still; click tests 18/18 + menu, footer, back button, keyboard; homepage QA and 4 pages
+clean; 19-width scan clean; device matrix 19 devices × 5 pages clean (no overflow, nothing past the edge, no clipped or overlapping text, no target under 24px); /about → #pricing lands on pricing (~3 s smooth scroll, same as the previous build; the page test now waits 3.5 s).
+
 ### 2026-12-03 14:39 (+05) — "Book a demo" works every time; one bar on small screens in the feature tour
 **What**
 - Same-page jump links (`#demo`, `#pricing`, `#audit`, tour chapters, skip link) are now scrolled by

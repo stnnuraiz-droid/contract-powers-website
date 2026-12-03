@@ -50,3 +50,11 @@ with page text reading through the gaps. The responsive pass now runs under devi
 DPR, real heights incl. 667×375 landscape) and reads viewport screenshots at those sizes. Note: one
 Chrome full-page screenshot repeats itself past ~16,384px (the phone homepage is 39,000px); capture
 it in clipped chunks.
+
+<a id="focus-after-click"></a>
+## A mouse click leaves focus on the link (2026-12-03)
+The header was meant to slide away in the feature tour unless it held focus (`:focus-within`, for
+keyboard users). Every test scrolled straight into the tour, so it passed; the developer clicked the
+header's "Book a demo" first, and the clicked link kept focus, so the header stayed on top of the chapter
+bar. Keep a hidden-until-focused element visible only for keyboard focus (`:has(:focus-visible)`), and
+test interactions in the order a person does them: click something, then scroll.
