@@ -1,3 +1,11 @@
+### 2026-12-03 16:30 (+05) — Client logos load up front
+**What** The logo strip's images now load eagerly (`loading="eager"` in logo-strip-section.tsx) instead of
+lazily. **Where** `feature/redesign` (PR #2). **Why** The preview check of the previous entry found 3–7 of
+9 logos loaded on arrival: lazy images only load as they near the screen, so a logo could pop in as the
+row slides it into view (slow phones). Nine small files right under the hero. **Verified** gate green;
+local prod: 9/9 logos loaded on arrival at 412 and 1440 (was 3 and 6 on the preview), marquee moves,
+pauses and resumes, reduced motion still; homepage QA clean.
+
 ### 2026-12-03 16:17 (+05) — One chapter bar at every width, demo jumps land on the form, scrolling client logos
 **What**
 - Feature tour bar: the site header now slides away inside the tour at every width (was under 1024px only),

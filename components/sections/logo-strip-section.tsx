@@ -51,6 +51,8 @@ function LogoItem({ logo, copy }: { logo: Logo; copy: boolean }) {
       alt={copy ? "" : logo.name}
       width={width}
       height={height}
+      // Small files near the top of the page: load all up front so none pops in as the row moves.
+      loading="eager"
       unoptimized
       className="client-logo object-contain"
       style={{ height, width: "auto" }}
