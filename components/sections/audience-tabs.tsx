@@ -65,7 +65,7 @@ export function AudienceTabs({ label, roles, children }: AudienceTabsProps) {
   return (
     <div>
       {isTabs ? (
-        <div role="tablist" aria-label={label || "Role"} onKeyDown={onKeyDown} className="aud-tablist">
+        <div role="tablist" aria-label={label || "Role"} onKeyDown={onKeyDown} className={roles.length > 3 ? "aud-tablist is-wrapped" : "aud-tablist"}>
           {roles.map((role, index) => {
             const selected = index === active;
             return (

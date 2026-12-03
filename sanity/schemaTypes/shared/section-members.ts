@@ -26,4 +26,5 @@ export const pageBuilderSectionTypes = [
   { type: "tableSection" },
   { type: "cardsSection" },
   { type: "featureTourSection" },
+  { type: "auditCtaSection" },
 ];

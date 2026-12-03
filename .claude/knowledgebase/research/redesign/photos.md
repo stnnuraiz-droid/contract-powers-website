@@ -22,3 +22,16 @@ Verified pages 2026-11-19. Direct Pexels URL: `https://images.pexels.com/photos/
 
 No free utility-scale BESS photo found (only Unsplash+ premium) — use substation/grid instead, or an
 illustration. Daylight people shots should get a light warm/brand grade to match the set; never full-bleed.
+
+## Added 2026-12-03 (extra role cards 04–06; download approved by the developer)
+Found via web search (pexels.com shows a bot check to automated browsers, so pages were not
+opened); saved from images.pexels.com at 1200 px, Pexels License.
+
+| Use | id | Subject | File | Page |
+|---|---|---|---|---|
+| Audience 4, tax equity & lenders | 7433837 | hands over financial charts and a calculator at a meeting table | `assets/photos/role-tax-equity.jpg` (1200×800) | https://www.pexels.com/photo/people-looking-at-a-document-7433837/ |
+| Audience 5, EPC & O&M teams | 6961085 | crew in hi-vis installing solar panels | `assets/photos/role-epc-om.jpg` (1200×800) | https://www.pexels.com/photo/solar-technicians-installing-solar-panels-6961085/ |
+| Audience 6, land teams | 3030296 | aerial view of farmland parcels | `assets/photos/role-land.jpg` (1200×674) | https://www.pexels.com/photo/aerial-view-of-plots-of-farm-land-3030296/ |
+
+Rejected: 6961110 (lone worker, mostly sky), 8441821 (EXIF "All rights reserved"), 7499043 (surveyor,
+bins and fence in frame).

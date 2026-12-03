@@ -1,3 +1,35 @@
+### 2026-12-03 10:30 (+05) — Six role cards in one design + free obligation audit band
+**What**
+- Roles: the three extra roles (tax equity & lenders, EPC & O&M teams, land teams) are now full photo
+  cards like the main three (04–06: number, illustrative telemetry chip, photo, title, description,
+  link) in one six-card grid; the compact "Also built for" list and its CSS are removed. Extra-role
+  data still comes from `moreRoles` (redesign-only); new optional `title`/`link` fields, the link
+  defaulting to the main cards' link (#demo). Telemetry moved to `audience-telemetry.tsx` with three
+  new chips (defined terms linked across 3 sets, NTP to COD 6/9 milestones, 4 lease renewals due).
+  Tablet tabs (768–1023) wrap to 3 × 2. Role pills render in sentence case like every site label
+  (CMS has "Asset Management"); EPC/NTP/COD/RTO added to the kept acronyms.
+- New photos (developer approved the download): Pexels 7433837, 6961085, 3030296 at 1200 px in
+  `assets/photos/role-*.jpg`; logged in research/redesign/photos.md.
+- Free-audit band: new `auditCtaSection` (full chain), unnumbered, right before the demo form:
+  "No commitment required", "Get a free obligation audit.", the 72-hour offer (Free audit page facts),
+  "Claim your free audit" → #audit (form preselects the audit), "Book a demo" → #demo, four assurances,
+  beside an illustrative sample result (41 in your list / 58 in the contracts / 17 missing, three
+  findings with verdicts) reusing the feature preview frame.
+- **Dataset (production, page-home):** `patch-home-additions --apply` appended `auditCtaSection`
+  (→ rev 7kdtQWF…owS3LL); re-run: nothing to do. No change to `audienceSection` data.
+**Where** `feature/redesign` (PR #2); dataset od3wdv7x/production.
+**Why** Developer: give the extra roles the same look as the main cards, and add the old site's
+free-audit call to action (in our design).
+**Not done** CMS tidy at launch (role casing, unused `moreRolesHeading`) → CARRY-OVER.
+**Verified** tsc + lint + build green. Local prod server: round-4 test 11/11 (6 cards, 6 chips,
+6 photos loaded, 2 rows at 1440, sentence-case pills, all links #demo, band between Resources and the
+form and unnumbered, sample aria-hidden, "Claim your free audit" lands on the form with the audit
+selected, "Book a demo" selects demo, 0 console errors; at 820 px 6 tabs in 2 rows, none clipped, one
+panel shown, End key reaches Land teams). Tour test 14/14, homepage QA clean at 11 widths, 19-width
+scan clean over roles, band and tour, 4 pages clean. Screenshots read at 1440/820/390 (an empty-looking
+tablet photo was lazy-load timing in the capture; verified loaded). Live site after the write and an
+ISR refresh (Age 0, then 3): 11 sections, identical headings and text length, sitemap identical.
+
 ### 2026-12-03 09:35 (+05) — Platform features tour: overview of every module, then the 7 features one by one
 **What**
 - New section type `featureTourSection` (full chain: schema, registry, section members, types, GROQ,

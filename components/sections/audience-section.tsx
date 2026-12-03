@@ -1,14 +1,18 @@
 import Link from "next/link";
 
 import roleAssetManagement from "@/assets/photos/role-asset-management.jpg";
+import roleEpcOm from "@/assets/photos/role-epc-om.jpg";
+import roleLand from "@/assets/photos/role-land.jpg";
 import roleLegalFinance from "@/assets/photos/role-legal-finance.jpg";
 import roleMnaDevelopment from "@/assets/photos/role-mna-development.jpg";
+import roleTaxEquity from "@/assets/photos/role-tax-equity.jpg";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { ArrowIcon } from "@/components/ui/icons";
-import { SectionLabel } from "@/components/ui/section-label";
+import { SectionLabel, toSentenceCase } from "@/components/ui/section-label";
 import type { AudienceCard, AudienceSection } from "@/types/sections";
 
 import { AudienceTabs } from "./audience-tabs";
+import { Telemetry } from "./audience-telemetry";
 
 interface AudienceSectionProps {
   section: AudienceSection;
@@ -18,57 +22,16 @@ interface AudienceSectionProps {
 /**
  * Local art-directed photos by card order (design-spec §5.0). CMS card images are
  * ignored on purpose: the live site shares the CMS and still shows the old assets.
+ * Cards 04–06 are the extra roles (research/redesign/photos.md).
  */
 const PHOTOS = [
   { src: roleAssetManagement, exposure: 0.95, position: "85% 20%" },
   { src: roleMnaDevelopment, exposure: 0.95, position: "45% 25%" },
   { src: roleLegalFinance, exposure: 0.85, position: "50% 50%" },
+  { src: roleTaxEquity, exposure: 0.9, position: "45% 50%" },
+  { src: roleEpcOm, exposure: 0.8, position: "62% 55%" },
+  { src: roleLand, exposure: 0.85, position: "50% 50%" },
 ] as const;
-
-/** Illustrative telemetry per role (design-spec §5.7, code-owned micro-copy). */
-function Telemetry({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <div aria-hidden="true" className="aud-tele glass">
-        <p className="aud-tele-label t-micro">Next 30 days</p>
-        <p className="aud-tele-value">
-          <b>23</b> obligations
-        </p>
-        <div className="aud-bars">
-          {[38, 54, 30, 68, 46, 100].map((height, i) => (
-            <i key={i} style={{ height: `${height}%` }} data-now={i === 5 ? "" : undefined} />
-          ))}
-        </div>
-      </div>
-    );
-  }
-  if (index === 1) {
-    return (
-      <div aria-hidden="true" className="aud-tele glass">
-        <p className="aud-tele-label t-micro">Data room</p>
-        <p className="aud-tele-value">
-          <b>96</b> / 100 reviewed
-        </p>
-        <div className="aud-progress">
-          <i style={{ width: "96%" }} />
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div aria-hidden="true" className="aud-tele glass">
-      <p className="aud-tele-label t-micro">Risk matrix</p>
-      <p className="aud-tele-value">
-        <b>3</b> high · <b>7</b> medium
-      </p>
-      <div className="aud-dots">
-        {Array.from({ length: 10 }, (_, i) => (
-          <i key={i} data-level={i < 3 ? "high" : "medium"} />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function AudienceCardView({ card, index }: { card: AudienceCard; index: number }) {
   const photo = PHOTOS[index % PHOTOS.length];
@@ -87,7 +50,8 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
         {card.role ? (
           <p aria-hidden="true" className="aud-role glass">
             <span className="num-badge">{indexLabel}</span>
-            <span>{card.role}</span>
+            {/* Sentence case like every label on the site (the CMS has "Asset Management"). */}
+            <span>{toSentenceCase(card.role)}</span>
           </p>
         ) : null}
         <Telemetry index={index} />
@@ -113,13 +77,23 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
 }
 
 /**
- * §04 Audience (design-spec §5.7): three photo cards, one per role. Each card is
- * a single stretched link; telemetry chips are always visible (touch parity).
- * Stacked at 390, tabs at 768–1023 (island), three-up from 1024.
+ * §04 Audience (design-spec §5.7): one photo card per role, the CMS `cards` first,
+ * then the extra roles (`moreRoles`, read only by the redesign) in the same design.
+ * Each card is a single stretched link; telemetry chips are always visible (touch
+ * parity). Stacked at 390, tabs at 768–1023 (island), three-up from 1024.
  */
 export function AudienceSectionComponent({ section, number }: AudienceSectionProps) {
-  const cards = section.cards ?? [];
-  const moreRoles = (section.moreRoles ?? []).filter((role) => role.role);
+  const mainCards = section.cards ?? [];
+  const extraCards: AudienceCard[] = (section.moreRoles ?? [])
+    .filter((role) => role.role)
+    .map((role) => ({
+      _key: role._key,
+      role: role.role,
+      title: role.title ?? role.role,
+      description: role.description,
+      link: role.link?.url ? role.link : mainCards[0]?.link,
+    }));
+  const cards = [...mainCards, ...extraCards];
 
   return (
     <section id="solutions" className="spine relative bg-[var(--night-0)]">
@@ -132,25 +106,11 @@ export function AudienceSectionComponent({ section, number }: AudienceSectionPro
 
         {cards.length > 0 ? (
           <div className="mt-[48px] lg:mt-[64px]">
-            <AudienceTabs label={section.selectorLabel} roles={cards.map((card) => ({ key: card._key, label: card.role ?? "" }))}>
+            <AudienceTabs label={section.selectorLabel} roles={cards.map((card) => ({ key: card._key, label: toSentenceCase(card.role ?? "") }))}>
               {cards.map((card, index) => (
                 <AudienceCardView key={card._key} card={card} index={index} />
               ))}
             </AudienceTabs>
-          </div>
-        ) : null}
-
-        {moreRoles.length > 0 ? (
-          <div className="aud-more" data-reveal>
-            {section.moreRolesHeading ? <h3 className="aud-more-title">{section.moreRolesHeading}</h3> : null}
-            <ul className="aud-more-grid" role="list">
-              {moreRoles.map((role) => (
-                <li key={role._key} className="aud-more-card">
-                  <span className="aud-more-role">{role.role}</span>
-                  {role.description ? <p className="t-body-s aud-more-desc">{role.description}</p> : null}
-                </li>
-              ))}
-            </ul>
           </div>
         ) : null}
       </div>

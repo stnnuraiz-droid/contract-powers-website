@@ -132,7 +132,9 @@ export const SECTION_FIELDS = groq`
     moreRoles[] {
       _key,
       role,
-      description
+      title,
+      description,
+      link { label, url }
     }
   },
   _type == "testimonialSection" => {

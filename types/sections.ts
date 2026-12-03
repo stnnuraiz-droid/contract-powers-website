@@ -1,5 +1,6 @@
 import type { SanityImage } from "./sanity";
 import type {
+  AuditCtaSection,
   CardsSection,
   ComparisonSection,
   DiligenceSection,
@@ -13,6 +14,7 @@ import type {
 } from "./sections-extra";
 
 export type {
+  AuditCtaSection,
   CardsSection,
   ComparisonSection,
   ComparisonValue,
@@ -145,7 +147,9 @@ export interface AudienceSection extends SectionBase {
 export interface AudienceRole {
   _key: string;
   role?: string;
+  title?: string;
   description?: string;
+  link?: SectionCta;
 }
 
 export type PageSection =
@@ -169,7 +173,8 @@ export type PageSection =
   | PageHeroSection
   | TableSection
   | CardsSection
-  | FeatureTourSection;
+  | FeatureTourSection
+  | AuditCtaSection;
 
 /** 11 / Demo invitation + Form (Figma 82:910). */
 export interface DemoFormSection extends SectionBase {

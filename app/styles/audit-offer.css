@@ -1,0 +1,109 @@
+/*
+ * Free obligation audit offer (components/sections/audit-cta-section.tsx): copy and buttons
+ * beside an illustrative sample result that reuses the feature preview frame (.fp-*).
+ * The panel itself is a .sheet (layout-v4.css). Tokens only.
+ */
+.ac-inner {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .ac-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+}
+.ac-title {
+  margin: 20px 0 0;
+  color: var(--text-1);
+}
+.ac-body {
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: var(--text-2);
+}
+.ac-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 32px;
+}
+@media (min-width: 640px) {
+  .ac-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+.ac-assure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ac-assure li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+.ac-assure svg {
+  flex: none;
+  color: var(--current);
+}
+
+/* Sample result */
+.ac-score {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ac-score > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(var(--fg-rgb) / 0.025);
+  border: 1px solid var(--line-1);
+}
+.ac-score span {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-3);
+}
+.ac-score b {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+.ac-score .is-gap {
+  border-color: color-mix(in srgb, var(--critical) 35%, transparent);
+  background: color-mix(in srgb, var(--critical) 6%, transparent);
+}
+.ac-score .is-gap b {
+  color: var(--critical);
+}
+.ac-meter {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.ac-meter i {
+  display: block;
+  min-width: 0;
+  background: color-mix(in srgb, var(--ok) 70%, transparent);
+}
+.ac-meter i:last-child {
+  background: var(--critical);
+}

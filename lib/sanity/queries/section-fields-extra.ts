@@ -104,6 +104,15 @@ export const EXTRA_SECTION_FIELDS = groq`
     },
     extras[] { _key, tone, icon, badge, title, summary, tags, link { label, url } }
   },
+  _type == "auditCtaSection" => {
+    eyebrow,
+    heading,
+    body,
+    primaryCta { label, url },
+    secondaryCta { label, url },
+    assurances,
+    sampleBadge
+  },
   _type == "cardsSection" => {
     eyebrow,
     heading,

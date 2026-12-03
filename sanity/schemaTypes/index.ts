@@ -10,6 +10,7 @@ import { audienceSection } from "./sections/audience-section";
 import { demoFormSection } from "./sections/demo-form-section";
 import { diligenceSection } from "./sections/diligence-section";
 import { featureTourSection } from "./sections/feature-tour-section";
+import { auditCtaSection } from "./sections/audit-cta-section";
 import { faqSection } from "./sections/faq-section";
 import { heroSection } from "./sections/hero-section";
 import { logoStripSection } from "./sections/logo-strip-section";
@@ -60,4 +61,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   tableSection,
   cardsSection,
   featureTourSection,
+  auditCtaSection,
 ];

@@ -2,6 +2,7 @@ import type { PageSection, SectionCta } from "@/types/sections";
 
 import { AboutCollageSectionComponent } from "./about-collage-section";
 import { AudienceSectionComponent } from "./audience-section";
+import { AuditCtaSectionComponent } from "./audit-cta-section";
 import { CardsSectionComponent } from "./cards-section";
 import { ComparisonSectionComponent } from "./comparison-section";
 import { DemoFormSectionComponent } from "./demo-form-section";
@@ -31,8 +32,9 @@ interface SectionRendererProps {
 }
 
 /**
- * Not numbered: hero, client logos, the plan table (part of pricing) and values
- * (continues the story). Every other section gets a number label.
+ * Not numbered: hero, client logos, the plan table (part of pricing), values
+ * (continues the story), the feature tour (continues Platform) and the free-audit
+ * band. Every other section gets a number label.
  */
 const UNNUMBERED: ReadonlySet<PageSection["_type"]> = new Set([
   "heroSection",
@@ -41,6 +43,7 @@ const UNNUMBERED: ReadonlySet<PageSection["_type"]> = new Set([
   "planComparisonSection",
   "valuesSection",
   "featureTourSection",
+  "auditCtaSection",
 ]);
 
 /**
@@ -67,6 +70,7 @@ const PAGE_ORDER: readonly PageSection["_type"][] = [
   "storySection",
   "valuesSection",
   "resourcesSection",
+  "auditCtaSection",
   "demoFormSection",
 ];
 
@@ -121,6 +125,8 @@ function renderSection(section: PageSection, number: number | undefined, siteCta
       return <PageHeroSectionComponent key={section._key} section={section} />;
     case "tableSection":
       return <TableSectionComponent key={section._key} section={section} number={number} />;
+    case "auditCtaSection":
+      return <AuditCtaSectionComponent key={section._key} section={section} />;
     case "featureTourSection":
       return <FeatureTourSectionComponent key={section._key} section={section} />;
     case "cardsSection":

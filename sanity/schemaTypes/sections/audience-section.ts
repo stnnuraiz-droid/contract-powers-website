@@ -68,11 +68,11 @@ export const audienceSection = defineType({
       name: "moreRolesHeading",
       title: "More roles heading",
       type: "string",
-      description: "Small heading above the compact role cards, e.g. Also built for.",
+      description: "Current site only. The redesign shows the extra roles as full cards after the main three, without a heading.",
     }),
     defineField({
       name: "moreRoles",
-      title: "More roles (compact cards)",
+      title: "More roles (cards 04 onward)",
       type: "array",
       validation: (rule) => rule.max(6),
       of: [
@@ -81,7 +81,9 @@ export const audienceSection = defineType({
           name: "audienceRole",
           fields: [
             defineField({ name: "role", title: "Role", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "title", title: "Card title", type: "string", description: "Optional; the role is used when empty." }),
             defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+            ctaField("link", "Link (optional; the main cards' link is used when empty)"),
           ],
           preview: { select: { title: "role", subtitle: "description" } },
         }),

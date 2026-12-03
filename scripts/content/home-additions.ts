@@ -6,6 +6,7 @@
  * `patch-home-additions.ts` (append-only patch of the live dataset).
  */
 
+import { AUDIT_OFFER } from "./home-audit-offer";
 import { FEATURE_TOUR } from "./home-feature-tour";
 
 const item = <T extends object>(type: string, key: string, fields: T) => ({ _type: type, _key: key, ...fields });
@@ -221,6 +222,7 @@ export const NEW_SECTIONS = [
     socialLink: { label: "Follow on LinkedIn", url: "https://www.linkedin.com/company/contractpower/" },
   },
   FEATURE_TOUR,
+  AUDIT_OFFER,
 ];
 
 export { NEW_FIELDS } from "./home-fields";

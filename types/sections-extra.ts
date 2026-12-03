@@ -171,3 +171,15 @@ export interface FeatureTourSection extends SectionBase {
   features?: FeatureTourItem[];
   extras?: FeatureTourExtra[];
 }
+
+/** Free obligation audit offer (band before the demo form). */
+export interface AuditCtaSection extends SectionBase {
+  _type: "auditCtaSection";
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  primaryCta?: Cta;
+  secondaryCta?: Cta;
+  assurances?: string[];
+  sampleBadge?: string;
+}

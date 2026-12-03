@@ -73,3 +73,19 @@ turn (deep dives with product UI); add all 7 and improve the design further.
   live homepage snapshot before/after.
 - **Done 2026-12-03** (see change log): tour built and appended; bento removed; phone layout (swipe row,
   compact points), sticky chapter bar with scroll-spy; `--refresh=<type>` for redesign-only sections.
+
+## Round 4: all six roles as photo cards + free-audit band (developer, 2026-12-03)
+- **Roles:** the three "Also built for" roles (tax equity & lenders, EPC & O&M, land) become full photo
+  cards like the main three (number badge, telemetry chip, photo, title, description, link), one grid of
+  six. Component-level only: `cards` (live) untouched; the extras still come from `moreRoles` (new
+  optional `title`/`link` on the schema, link defaulting to the main cards' link). New Pexels photos
+  (developer approved the download): 6961085 crew on solar panels (EPC & O&M), 7433837 finance charts
+  (tax equity & lenders), 3030296 aerial land parcels (land). Tabs at 768–1023 wrap to 3 × 2. The
+  compact `.aud-more` list and its heading are retired.
+- **Free-audit band:** new `auditCtaSection` (unnumbered) right before the demo form: no-commitment
+  eyebrow, heading, the 72-hour offer (facts from the Free audit page), "Claim your free audit" → #audit
+  (form preselects the audit), "Book a demo" → #demo, assurance row (SOC 2 Type II, zero training,
+  GDPR, 14-day Base trial), beside an illustrative audit result card. Our tokens, no blue, no caps.
+- Dataset: append via `patch-home-additions` (dry run, --apply, idempotent), live before/after.
+- **Done 2026-12-03** (see change log): six role cards, band appended; developer approved the photo
+  download.
