@@ -1048,14 +1048,19 @@
 .foot {
   --spine-x: calc(max(0px, (100% - var(--content-max) - 2 * var(--margin)) / 2) + var(--margin) / 2 - 0.5px);
   position: relative;
-  padding-top: 72px;
+  padding-top: 56px;
   background: var(--night-0);
   border-top: 1px solid var(--line-1);
 }
 @media (min-width: 1024px) {
   .foot {
-    padding-top: 96px;
+    padding-top: 72px;
   }
+}
+/* Links and CTA stay above the towers band, which tucks up behind them (compact footer). */
+.foot > .container-x {
+  position: relative;
+  z-index: 4;
 }
 
 /* The spine ends here: a stem and the ground symbol at the spine's x. */
@@ -1184,24 +1189,26 @@
   opacity: 1;
 }
 
-/* Towers band — graded, masked fade from the top, legal bar overlaid on its lower edge. */
+/* Towers band — graded, masked fade from the top, legal bar overlaid on its lower edge.
+   From 768 it slides up behind the bottom of the link area (its top is transparent),
+   so the photo stays without adding an empty strip. */
 .foot .foot-band {
-  --band-h: 200px;
+  --band-h: 180px;
   position: relative;
   height: var(--band-h);
-  margin-top: 64px;
+  margin-top: 8px;
   overflow: hidden;
   container-type: inline-size;
 }
 @media (min-width: 768px) {
   .foot .foot-band {
-    --band-h: 280px;
-    margin-top: 80px;
+    --band-h: 220px;
+    margin-top: -56px;
   }
 }
 @media (min-width: 1024px) {
   .foot .foot-band {
-    margin-top: 96px;
+    margin-top: -72px;
   }
 }
 .foot .foot-media {

@@ -1,3 +1,15 @@
+### 2026-12-03 11:17 (+05) — Compact footer: towers band tucked behind the links
+**What** The footer's towers photo band no longer sits in its own strip below the links. From 768 px it
+slides up behind the bottom of the link area (the band's top is transparent, links keep z-index 4);
+band 280 → 220 px (180 px on phones, where the lead asked for presence), top padding 96 → 72 px
+(72 → 56 on phones). CSS only (`security-pricing-faq-demo-footer.css`).
+**Where** `feature/redesign` (PR #2). No dataset change.
+**Why** Developer: the footer took too much space (a mostly empty photo strip).
+**Verified** gate green; local prod server, footer height 687 → 435 px at 1024/1440, 823 → 611 at 768,
+861 → 769 at 390; gap from the last link to the legal bar 311 → 83 px (desktop); every footer link
+passes an elementFromPoint hit test (nothing covers them); screenshots read at 1440 and 390; 19-width
+scan clean; homepage QA clean (11 widths, a11y, FAQ, mocked form, video); 4 pages clean.
+
 ### 2026-12-03 10:30 (+05) — Six role cards in one design + free obligation audit band
 **What**
 - Roles: the three extra roles (tax equity & lenders, EPC & O&M teams, land teams) are now full photo
