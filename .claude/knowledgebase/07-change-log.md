@@ -1,3 +1,19 @@
+### 2026-12-04 12:10 (+05) — The round button on the preview link is Vercel's toolbar, not the site
+**What** Investigation only. The developer asked to remove a dark round button (Vercel triangle + menu
+lines) that they and their senior see on the preview share link. It is the Vercel Toolbar (preview
+comments and tools), which Vercel injects into preview deployments: the preview HTML loads
+`https://vercel.live/_next-live/feedback/feedback.js`; the repo has no toolbar code (only the CSP
+`frame-src https://vercel.live` allowance in next.config.ts); production
+(contract-powers-website.vercel.app, our title and CSP) serves no reference to it, so site visitors never
+see it. **Not done** No code change, because the setting lives in the developer's Vercel project:
+Settings > General > Vercel Toolbar > Pre-Production Deployments > Off (fallback: env
+`VERCEL_PREVIEW_FEEDBACK_ENABLED=0` on Preview). A viewer can also hide it for themselves with the `.`
+key or the toolbar menu's "Disable for Session". The developer decides, because turning it off also
+removes preview comments for reviewers. **Where** Vercel project settings (developer's account); KB
+change log only. **Why** Developer: "why is this icon here ... i want it to be removed". **Verified**
+Playwright on the share link: the feedback.js request is present; `curl` on both production addresses:
+0 matches for vercel.live in the HTML. Docs: vercel.com/docs/vercel-toolbar/managing-toolbar.
+
 ### 2026-12-03 16:30 (+05) — Client logos load up front
 **What** The logo strip's images now load eagerly (`loading="eager"` in logo-strip-section.tsx) instead of
 lazily. **Where** `feature/redesign` (PR #2). **Why** The preview check of the previous entry found 3–7 of
