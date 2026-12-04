@@ -1,16 +1,17 @@
-### 2026-12-04 12:10 (+05) — The round button on the preview link is Vercel's toolbar, not the site
-**What** Investigation only. The developer asked to remove a dark round button (Vercel triangle + menu
+### 2026-12-04 12:10 (+05) — Vercel toolbar (round button on the preview link) switched off
+**What** The developer asked to remove a dark round button (Vercel triangle + menu
 lines) that they and their senior see on the preview share link. It is the Vercel Toolbar (preview
 comments and tools), which Vercel injects into preview deployments: the preview HTML loads
 `https://vercel.live/_next-live/feedback/feedback.js`; the repo has no toolbar code (only the CSP
 `frame-src https://vercel.live` allowance in next.config.ts); production
 (contract-powers-website.vercel.app, our title and CSP) serves no reference to it, so site visitors never
-see it. **Not done** No code change, because the setting lives in the developer's Vercel project:
-Settings > General > Vercel Toolbar > Pre-Production Deployments > Off (fallback: env
-`VERCEL_PREVIEW_FEEDBACK_ENABLED=0` on Preview). A viewer can also hide it for themselves with the `.`
-key or the toolbar menu's "Disable for Session". The developer decides, because turning it off also
-removes preview comments for reviewers. **Where** Vercel project settings (developer's account); KB
-change log only. **Why** Developer: "why is this icon here ... i want it to be removed". **Verified**
+see it. **Done (developer asked to remove it permanently)** In the developer's Vercel project, Settings > General >
+Vercel Toolbar: Pre-Production Deployments and Production Deployments both set Default > Off and saved
+(this also ends preview comments). Vercel applies it to new deployments only; its "Redeploy" button was
+not used (it would redeploy production); this push makes the new preview. Production picks it up at its
+next deploy (visitors never saw it there). A Vercel 2FA prompt appeared on the way and was set to "Remind
+Me in 1 Day" (no security setting changed; the developer should set up 2FA). No code change. **Where**
+Vercel project settings (developer's account); KB change log, CARRY-OVER. **Why** Developer: "why is this icon here ... i want it to be removed". **Verified**
 Playwright on the share link: the feedback.js request is present; `curl` on both production addresses:
 0 matches for vercel.live in the HTML. Docs: vercel.com/docs/vercel-toolbar/managing-toolbar.
 
