@@ -13,7 +13,9 @@ next deploy (visitors never saw it there). A Vercel 2FA prompt appeared on the w
 Me in 1 Day" (no security setting changed; the developer should set up 2FA). No code change. **Where**
 Vercel project settings (developer's account); KB change log, CARRY-OVER. **Why** Developer: "why is this icon here ... i want it to be removed". **Verified**
 Playwright on the share link: the feedback.js request is present; `curl` on both production addresses:
-0 matches for vercel.live in the HTML. Docs: vercel.com/docs/vercel-toolbar/managing-toolbar.
+0 matches for vercel.live in the HTML. After the setting and the new preview (a519ef7, Vercel "Deployment has
+completed"): the share link renders (our title) at 412x968 and 1366x768 with 0 requests to vercel.live
+(was 1). Docs: vercel.com/docs/vercel-toolbar/managing-toolbar.
 
 ### 2026-12-03 16:30 (+05) — Client logos load up front
 **What** The logo strip's images now load eagerly (`loading="eager"` in logo-strip-section.tsx) instead of
