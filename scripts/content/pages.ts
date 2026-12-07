@@ -6,6 +6,8 @@
  * has no route for them yet): flip `seo` at launch (CARRY-OVER).
  * Used by `scripts/patch-pages.ts` (and kept in step with `seed-home.ts`).
  */
+import { DEMO_BOOKING_URL, FREE_AUDIT_PATH } from "../../constants/site-links";
+
 import { NEW_SECTIONS } from "./home-additions";
 import { COMPARE_SECTIONS } from "./page-compare";
 
@@ -65,8 +67,8 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
         eyebrow: "About ContractPower",
         heading: "Built by people who managed the contracts.",
         intro: "ContractPower began inside a 482 MW solar project. Today it helps renewable energy teams understand every agreement in their portfolio, with every answer cited to the clause.",
-        primaryCta: { label: "Book a demo", url: "#demo" },
-        secondaryCta: { label: "Start with a free audit", url: "/free-audit" },
+        primaryCta: { label: "Book a demo", url: DEMO_BOOKING_URL },
+        secondaryCta: { label: "Start with a free audit", url: FREE_AUDIT_PATH },
         image: images.about,
       }),
       newSection("storySection"),
@@ -92,7 +94,7 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
         eyebrow: "Vendor evaluation",
         heading: "ContractPower vs Radian Digital vs Power Factors vs building in-house",
         intro: "A factual comparison of the realistic options for renewable energy asset managers evaluating contract intelligence software, plus a build-versus-buy cost framework for IPPs weighing an internal tool.",
-        primaryCta: { label: "Book a walkthrough", url: "#demo" },
+        primaryCta: { label: "Book a walkthrough", url: DEMO_BOOKING_URL },
         meta: "Published by ContractPower · Last updated 22 April 2026 · For asset managers, VPs of Asset Management and heads of Commercial Operations at IPPs, utilities and investor-operators.",
         image: images.compare,
       }),

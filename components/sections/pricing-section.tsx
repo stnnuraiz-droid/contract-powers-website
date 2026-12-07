@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { CheckIcon } from "@/components/ui/icons";
 import { SectionLabel } from "@/components/ui/section-label";
 import { cn } from "@/lib/utils/cn";
+import { bookingUrl } from "@/lib/utils/site-links";
 import type { PricingPlan, PricingSection } from "@/types/sections";
 
 interface PricingSectionProps {
@@ -83,7 +84,7 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
 
       {plan.cta?.label && plan.cta?.url ? (
         <div className="price-cta">
-          <ButtonLink href={plan.cta.url} variant={highlighted ? "primary" : "secondary"} size="lg" className="w-full">
+          <ButtonLink href={bookingUrl(plan.cta.url)} variant={highlighted ? "primary" : "secondary"} size="lg" className="w-full">
             {plan.cta.label}
           </ButtonLink>
         </div>

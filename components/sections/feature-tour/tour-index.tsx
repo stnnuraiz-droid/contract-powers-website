@@ -1,6 +1,7 @@
 import { AmendmentIcon, ClauseSenseIcon, ExecutiveIcon, TrackerIcon } from "@/components/ui/feature-icons";
 import { AgentsIcon, ArrowIcon, DueDiligenceIcon, FileManagerIcon, PowerRegIcon, RiskMatrixIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils/cn";
+import { opensNewTab } from "@/lib/utils/site-links";
 import type { FeaturePreview, FeatureTourExtra, FeatureTourItem } from "@/types/sections";
 
 type IconKey = FeaturePreview | NonNullable<FeatureTourExtra["icon"]>;
@@ -59,8 +60,9 @@ function Card({ icon, label, title, summary, tags, href, more, tone }: CardProps
   return (
     <li className={cn("ft-card", tone && `ft-card-${tone}`)} data-reveal>
       {href ? (
-        <a href={href} className="ft-card-in">
+        <a href={href} className="ft-card-in" {...(opensNewTab(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {body}
+          {opensNewTab(href) ? <span className="sr-only"> (opens in a new tab)</span> : null}
         </a>
       ) : (
         <div className="ft-card-in">{body}</div>

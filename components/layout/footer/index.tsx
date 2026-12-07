@@ -5,10 +5,30 @@ import logoWhite from "@/assets/brand/contractpower-logo-white.svg";
 import towersPhoto from "@/assets/photos/towers-sunset.jpg";
 import { ButtonLink } from "@/components/ui/button";
 import { GradedPhoto } from "@/components/ui/graded-photo";
+import { bookingUrl, footerLinkUrl, opensNewTab } from "@/lib/utils/site-links";
 import type { Settings } from "@/types/settings";
 
 interface FooterProps {
   settings: Settings | null;
+}
+
+interface FooterLinkProps {
+  label?: string;
+  url?: string;
+  newTab?: boolean;
+  className: string;
+}
+
+/** One footer link; placeholders take the old site's destination (lib/utils/site-links.ts). */
+function FooterLink({ label, url, newTab, className }: FooterLinkProps) {
+  const href = footerLinkUrl(label, url);
+  const blank = newTab || opensNewTab(href);
+  return (
+    <Link href={href} target={blank ? "_blank" : undefined} rel={blank ? "noopener noreferrer" : undefined} className={className}>
+      {label}
+      {blank ? <span className="sr-only"> (opens in a new tab)</span> : null}
+    </Link>
+  );
 }
 
 /**
@@ -31,7 +51,7 @@ export function Footer({ settings }: FooterProps) {
             </Link>
             {footer?.brandDescription ? <p className="foot-desc">{footer.brandDescription}</p> : null}
             {footer?.ctaLabel && footer?.ctaUrl ? (
-              <ButtonLink href={footer.ctaUrl} variant="primary" size="md" className="foot-cta">
+              <ButtonLink href={bookingUrl(footer.ctaUrl)} variant="primary" size="md" className="foot-cta">
                 {footer.ctaLabel}
               </ButtonLink>
             ) : null}
@@ -45,14 +65,7 @@ export function Footer({ settings }: FooterProps) {
                   <ul>
                     {(column.links ?? []).map((link) => (
                       <li key={link._key}>
-                        <Link
-                          href={link.url ?? "#"}
-                          target={link.openInNewTab ? "_blank" : undefined}
-                          rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-                          className="foot-link"
-                        >
-                          {link.label}
-                        </Link>
+                        <FooterLink label={link.label} url={link.url} newTab={link.openInNewTab} className="foot-link" />
                       </li>
                     ))}
                   </ul>
@@ -77,9 +90,7 @@ export function Footer({ settings }: FooterProps) {
               <ul className="foot-legal">
                 {legalLinks.map((link) => (
                   <li key={link._key}>
-                    <Link href={link.url ?? "#"} className="foot-legal-link t-caption">
-                      {link.label}
-                    </Link>
+                    <FooterLink label={link.label} url={link.url} className="foot-legal-link t-caption" />
                   </li>
                 ))}
               </ul>

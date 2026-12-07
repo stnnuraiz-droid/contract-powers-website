@@ -6,6 +6,8 @@
  * `patch-home-additions.ts` (append-only patch of the live dataset).
  */
 
+import { DEMO_BOOKING_URL } from "../../constants/site-links";
+
 import { AUDIT_OFFER } from "./home-audit-offer";
 import { FEATURE_TOUR } from "./home-feature-tour";
 
@@ -59,7 +61,7 @@ export const NEW_SECTIONS = [
       item("diligenceStep", "s3", { text: "Every item is scored red, yellow or green, citing the exact clause." }),
       item("diligenceStep", "s4", { text: "Review, assign and export." }),
     ],
-    cta: { label: "See the risk matrix in a demo", url: "#demo" },
+    cta: { label: "See the risk matrix in a demo", url: DEMO_BOOKING_URL },
   },
   {
     _type: "comparisonSection",

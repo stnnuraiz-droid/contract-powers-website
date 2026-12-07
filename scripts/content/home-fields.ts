@@ -3,12 +3,14 @@
  * Facts from contractpower.ai; our wording, sentence case, no em dashes.
  */
 
+import { FREE_AUDIT_PATH } from "../../constants/site-links";
+
 const item = <T extends object>(type: string, key: string, fields: T) => ({ _type: type, _key: key, ...fields });
 
 /** New fields on existing sections, keyed by section `_type` (set only where missing). */
 export const NEW_FIELDS: Record<string, Record<string, unknown>> = {
   heroSection: {
-    secondaryLink: { label: "Or start with a free obligation audit", url: "#audit" },
+    secondaryLink: { label: "Or start with a free obligation audit", url: FREE_AUDIT_PATH },
   },
   audienceSection: {
     moreRolesHeading: "Also built for",

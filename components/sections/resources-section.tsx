@@ -66,7 +66,6 @@ export function ResourcesSectionComponent({ section, number }: ResourcesSectionP
               {section.socialText ? <span className="t-body-s rs-summary">{section.socialText}</span> : null}
               <ButtonLink href={social.url} size="sm" external className="rs-follow">
                 {social.label ?? "Follow"}
-                <span className="sr-only"> (opens in a new tab)</span>
               </ButtonLink>
             </li>
           ) : null}

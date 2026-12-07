@@ -5,6 +5,8 @@
  * case, no em dashes. Agents and amendments carry only what the client publishes.
  */
 
+import { DEMO_BOOKING_URL, FREE_AUDIT_PATH } from "../../constants/site-links";
+
 const item = <T extends object>(type: string, key: string, fields: T) => ({ _type: type, _key: key, ...fields });
 const point = (key: string, title: string, text: string) => item("featureTourPoint", key, { title, text });
 
@@ -50,7 +52,7 @@ export const FEATURE_TOUR = {
       ],
       tags: ["Items, tasks, calendar", "Auto-reschedule", "Milestone anchors"],
       preview: "tracker",
-      link: { label: "Check your list with a free audit", url: "#audit" },
+      link: { label: "Check your list with a free audit", url: FREE_AUDIT_PATH },
     }),
     item("featureTourItem", "files", {
       navLabel: "File manager",
@@ -125,7 +127,7 @@ export const FEATURE_TOUR = {
       ],
       tags: ["KPI strip", "Compliance by project", "Drilldown"],
       preview: "executive",
-      link: { label: "Book a walkthrough", url: "#demo" },
+      link: { label: "Book a walkthrough", url: DEMO_BOOKING_URL },
     }),
   ],
   extras: [

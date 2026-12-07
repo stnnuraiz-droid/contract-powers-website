@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import logoWhite from "@/assets/brand/contractpower-logo-white.svg";
 import { ArrowIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils/cn";
+import { opensNewTab } from "@/lib/utils/site-links";
 import type { NavigationItem } from "@/types/settings";
 
 export interface HeaderProps {
@@ -28,6 +29,9 @@ export interface HeaderProps {
 export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  // "Book a demo" opens the HubSpot scheduler in a new tab, like the old site's "Book a walkthrough".
+  const ctaTab = opensNewTab(ctaUrl) ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
+  const ctaNote = opensNewTab(ctaUrl) ? <span className="sr-only"> (opens in a new tab)</span> : null;
   const sheetRef = useRef<HTMLDivElement>(null);
 
   // Mobile sheet: Esc closes (focus back to the toggle), Tab is trapped, the page doesn't scroll behind it.
@@ -110,8 +114,11 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
               </Link>
             ) : null}
             {/* Below 360px the logo, CTA and menu button don't fit one row; the CTA stays in the menu sheet. */}
-            <Link href={ctaUrl} className={cn("btn btn-primary btn-sm max-[359px]:hidden", open && "max-lg:hidden")}>
-              <span>{ctaLabel}</span>
+            <Link href={ctaUrl} {...ctaTab} className={cn("btn btn-primary btn-sm max-[359px]:hidden", open && "max-lg:hidden")}>
+              <span>
+                {ctaLabel}
+                {ctaNote}
+              </span>
               <ArrowIcon className="btn-arrow" />
             </Link>
             <button
@@ -159,8 +166,11 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
                 <span>Log in</span>
               </Link>
             ) : null}
-            <Link href={ctaUrl} className="btn btn-primary btn-lg w-full">
-              <span>{ctaLabel}</span>
+            <Link href={ctaUrl} {...ctaTab} className="btn btn-primary btn-lg w-full">
+              <span>
+                {ctaLabel}
+                {ctaNote}
+              </span>
               <ArrowIcon className="btn-arrow" />
             </Link>
           </div>

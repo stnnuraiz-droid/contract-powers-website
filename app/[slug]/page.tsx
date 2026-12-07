@@ -8,6 +8,7 @@ import { getPageBySlug, getPageSlugs } from "@/lib/sanity/pages";
 import { getSettings } from "@/lib/sanity/settings";
 import { buildPageMetadata } from "@/lib/seo/build-page-metadata";
 import { getSiteUrl } from "@/lib/seo/site-url";
+import { bookingUrl } from "@/lib/utils/site-links";
 
 export const revalidate = 60;
 
@@ -51,7 +52,7 @@ export default async function CmsPage({ params }: PageProps) {
     <main>
       <SectionRenderer
         sections={page.sections}
-        siteCta={{ label: settings?.headerCtaLabel ?? "Book a demo", url: settings?.headerCtaUrl ?? "#demo" }}
+        siteCta={{ label: settings?.headerCtaLabel ?? "Book a demo", url: bookingUrl(settings?.headerCtaUrl) }}
       />
     </main>
   );

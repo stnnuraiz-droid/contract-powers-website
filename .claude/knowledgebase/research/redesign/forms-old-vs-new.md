@@ -30,8 +30,35 @@ scratchpad `oldsite/inspect-forms.cjs`, `count-forms-new.cjs`.
 1. The old audit form also asked project name, contract types, tracking method and notes; ours asks only
    name, email, company. Add them if the audit team needs them before sending the NDA.
 2. Old "Book a demo" let the visitor book a time in HubSpot directly; ours sends an email and someone
-   replies. Keep the HubSpot link (or embed it) if the client wants self-booking.
+   replies. Keep the HubSpot link (or embed it) if the client wants self-booking. **Done 2026-12-07:** "Book a demo" buttons now open the HubSpot scheduler (see below).
 3. Old leads land in the `audit_requests` table and HubSpot; ours land in an inbox only. If the client
    works from that table or HubSpot, our route should also write there.
 4. Not tested (it would mean reading the client's data): whether that table blocks public reads. Ask the
    client to confirm its row-level security, since the old page writes to it with a public key.
+
+## Buttons copied from the old site (2026-12-07, developer: "use their pattern for other buttons")
+Rule: a button gets the destination of its old-site counterpart. Old "Book a Demo", "Book a walkthrough"
+and "See the Risk Matrix in Action" open Bryan Villano's HubSpot scheduler; old "free audit" buttons open
+the /free-audit page; the old site's other demo-ish buttons ("See it extract…", "See the Tracker…",
+pricing, FAQ "Contact us") went to its in-page #demo band, so ours stay on our #demo form. HubSpot and the
+old legal pages open in a new tab (like the old /compare "Book a walkthrough"); Log in replaces the page
+(like the old "Sign In"). Destinations live in `constants/site-links.ts`.
+
+| New-site button (where) | Old-site counterpart | Now goes to |
+|---|---|---|
+| Book a demo (header, hero, pricing, audit band, footer CTA, footer "Book a Demo", About hero) | Book a Demo → | HubSpot scheduler (new tab) |
+| Book a walkthrough (Compare hero, tour: Executive dashboard) | Book a walkthrough → (/compare) | HubSpot scheduler (new tab) |
+| See the risk matrix in a demo (diligence) | See the Risk Matrix in Action → | HubSpot scheduler (new tab) |
+| Or start with a free obligation audit (hero), Claim your free audit (audit band), Check your list with a free audit (tour: Tracker) | Get a free obligation audit / Claim your free audit → / Not sure your list is complete? | /free-audit |
+| Claim your free audit (on /free-audit) | Claim your free audit → (#audit-form) | the form on the page, "Free audit" picked |
+| Log in (header, menu, footer) | Sign In | app.contractpower.ai/login (same tab) |
+| Contact (footer) | Contact | mailto:sales@contractpower.ai |
+| Privacy Policy, Terms of Use (footer) | same | contractpower.ai/privacy-policy, /terms-of-use (old site's pages, new tab; must move here before launch) |
+| Resources (footer) | All Articles | /resources (was #platform) |
+| Explore obligation tracking, Explore the workflow, Explore security, See it read a real contract, Bring a data room to your demo, Still deciding? Talk to us | See it extract… / See the Tracker… / See File Manager… / pricing / Contact us, all → #demo band | unchanged: our #demo form |
+
+Where each link lives: links only the redesign renders (diligence, feature tour, audit band, the hero's
+audit link, the four pages) were changed in the CMS (`scripts/content/*`, patch scripts); links the live
+site also renders (settings header CTA and Log in, pricing CTA, footer) keep their placeholders in the
+dataset and are swapped in code by `lib/utils/site-links.ts` until launch (CARRY-OVER).
+

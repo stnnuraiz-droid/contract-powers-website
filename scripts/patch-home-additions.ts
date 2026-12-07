@@ -8,12 +8,16 @@
  *     site's query does not read them);
  *   · --refresh=<type>[,<type>] rewrites an already appended section of a NEW
  *     type (the live site never renders those) with the current content;
- *     any other type is refused.
+ *     any other type is refused;
+ *   · --set-fields=<type>.<field>[,…] overwrites one of the NEW fields (listed
+ *     in NEW_FIELDS, so the live site's query never reads it) with the current
+ *     content; any other field is refused.
  * Content: scripts/content/home-additions.ts.
  *
  * Run: npx tsx scripts/patch-home-additions.ts            (dry run)
  *      npx tsx scripts/patch-home-additions.ts --apply    (writes)
  *      npx tsx scripts/patch-home-additions.ts --apply --refresh=featureTourSection
+ *      npx tsx scripts/patch-home-additions.ts --apply --set-fields=heroSection.secondaryLink
  * Needs SANITY_API_WRITE_TOKEN in .env.local (never committed).
  */
 import { createClient } from "@sanity/client";
@@ -30,6 +34,14 @@ const newTypes = new Set(NEW_SECTIONS.map((section) => section._type));
 for (const type of refreshTypes) {
   if (!newTypes.has(type)) throw new Error(`--refresh only accepts new section types (${[...newTypes].join(", ")}); got ${type}.`);
 }
+const setFieldsArg = process.argv.find((arg) => arg.startsWith("--set-fields="));
+const setFields = (setFieldsArg ? setFieldsArg.slice("--set-fields=".length).split(",") : []).map((spec) => {
+  const [type, field] = spec.split(".");
+  if (!type || !field || NEW_FIELDS[type]?.[field] === undefined) {
+    throw new Error(`--set-fields only accepts new fields (<type>.<field> from NEW_FIELDS); got ${spec}.`);
+  }
+  return { type, field };
+});
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production";
 const token = process.env.SANITY_API_WRITE_TOKEN;
@@ -55,6 +67,12 @@ async function run() {
     if (!refreshTypes.has(section._type)) continue;
     const content = NEW_SECTIONS.find((candidate) => candidate._type === section._type);
     if (content) refresh[`sections[_key=="${section._key}"]`] = { ...content, _key: section._key };
+  }
+
+  for (const section of page.sections) {
+    for (const { type, field } of setFields) {
+      if (section._type === type) refresh[`sections[_key=="${section._key}"].${field}`] = NEW_FIELDS[type][field];
+    }
   }
 
   const setIfMissing: Record<string, unknown> = {};

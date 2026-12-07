@@ -8,6 +8,7 @@ import { getSettings } from "@/lib/sanity/settings";
 import { buildPageMetadata } from "@/lib/seo/build-page-metadata";
 import { serializeJsonLd } from "@/lib/seo/serialize-json-ld";
 import { getSiteUrl } from "@/lib/seo/site-url";
+import { bookingUrl } from "@/lib/utils/site-links";
 
 export const revalidate = 60;
 
@@ -59,7 +60,7 @@ export default async function HomePage() {
       <SectionRenderer
         sections={page.sections}
         reorder
-        siteCta={{ label: settings?.headerCtaLabel ?? "Book a demo", url: settings?.headerCtaUrl ?? "#demo" }}
+        siteCta={{ label: settings?.headerCtaLabel ?? "Book a demo", url: bookingUrl(settings?.headerCtaUrl) }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organization) }} />
     </main>

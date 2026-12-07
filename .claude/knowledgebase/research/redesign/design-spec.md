@@ -252,6 +252,10 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - Logo (the mandated SVG, unaltered) rendered at **131×48** (≥1024) / **109×40** (<1024).
   - CMS nav is centred on the viewport (absolute `left: 50%`): UI 14/20 `text-2`, gap 32, each link a 36px-tall target. Hover `text-1`. The active section (optional tiny IO island) gets a 4px lit node 6px below the label.
   - Right group: "Log in" **[code label]** as a text link (UI 14, `text-2`), gap 24, then the primary **sm** button (settings `headerCtaLabel`).
+  - **As built (2026-12-07): destinations copied from the old site.** "Book a demo" opens the HubSpot scheduler in a
+    new tab (screen readers hear "(opens in a new tab)"); "Log in" goes to app.contractpower.ai/login. The
+    settings fields still hold "#demo"/"#" (the live site reads them); `lib/utils/site-links.ts` swaps them.
+    Full button map: research/redesign/forms-old-vs-new.md.
 - **Top state:** transparent, plus a hero scrim gradient `night-0` .45 → 0 over 160px behind it.
 - **Scrolled state, pure CSS:**
   - A `::before` layer (`rgb(5 8 14 / .72)` + `backdrop-filter: blur(16px) saturate(160%)` + bottom 1px `line-1`) animates opacity 0→1 via `animation-timeline: scroll(root)`, `animation-range: 0 80px`.
@@ -273,7 +277,7 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
     480–1119px numbered circles with the current chapter named (names stay for screen readers, `title`
     on hover); <480px one button "05 PowerReg ⌄" (`aria-expanded`) that opens the full list (Esc and a tap
     outside close it). Nothing is cut off; the sideways scroll + edge fade remains only as a fallback.
-- **Same-page links (`#demo`, `#pricing`, chapters, skip link):** scrolled by `hash-link-fallback.tsx`, not
+- **Same-page links (`#demo` for the "Explore…"/"Talk to us" links, `#pricing`, chapters, skip link):** scrolled by `hash-link-fallback.tsx`, not
   the Next.js router, which ignores a click whose hash is already in the address bar.
 - **1280:** nav gap 28.
 - **1024–1279:** nav left-aligned 48px after the logo (no viewport centring), gap 24; "Log in" stays.

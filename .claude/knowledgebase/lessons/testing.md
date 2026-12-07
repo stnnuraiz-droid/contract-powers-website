@@ -58,3 +58,10 @@ keyboard users). Every test scrolled straight into the tour, so it passed; the d
 header's "Book a demo" first, and the clicked link kept focus, so the header stayed on top of the chapter
 bar. Keep a hidden-until-focused element visible only for keyboard focus (`:has(:focus-visible)`), and
 test interactions in the order a person does them: click something, then scroll.
+
+<a id="new-tab-background"></a>
+## A link that opens a new tab pauses the old one in tests (2026-12-07)
+After "Book a demo" started opening the HubSpot scheduler in a new tab, the header hand-off test failed at
+two sizes: the site's tab went to the background, where the browser stops running `requestAnimationFrame`,
+so the scroll handler never updated. Not a site bug (a person comes back to a visible tab). In a test that
+clicks a new-tab link: wait for the popup, close it and `bringToFront()` the site's page before measuring.

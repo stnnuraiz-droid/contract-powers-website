@@ -1,3 +1,40 @@
+### 2026-12-07 12:59 (+05) — Buttons copied from the old site: "Book a demo" opens Bryan's HubSpot scheduler
+**What** Every button now goes where its old-site counterpart does (map in research/redesign/forms-old-vs-new.md).
+"Book a demo" (header, menu, hero, pricing, audit band, footer CTA, footer "Book a Demo", About hero), "Book
+a walkthrough" (Compare hero, tour Executive dashboard) and "See the risk matrix in a demo" open
+`meetings-na2.hubspot.com/bryan-villano` in a new tab with "(opens in a new tab)" for screen readers. The
+free-audit links (hero, audit band, tour Tracker) open /free-audit; on that page "Claim your free audit"
+still scrolls to the form with "Free audit" picked. Log in (header, menu, footer) →
+app.contractpower.ai/login (same tab); footer Contact → mailto:sales@contractpower.ai; Privacy Policy and
+Terms of Use → the old site's pages (new tab); footer Resources → /resources (was #platform). Kept on our
+#demo form because the old site kept their counterparts on its in-page #demo band: Explore obligation
+tracking, Explore the workflow, Explore security, See it read a real contract, Bring a data room to your
+demo, Still deciding? Talk to us. How: links only the redesign renders were changed in the CMS
+(`scripts/content/*`; `patch-home-additions --refresh=diligenceSection,featureTourSection,auditCtaSection
+--set-fields=heroSection.secondaryLink`, a new narrow option that only accepts NEW_FIELDS; `patch-pages
+--replace`); links the live site also renders keep "#demo"/"#" in the dataset and are swapped in code
+(`lib/utils/site-links.ts`, URLs in `constants/site-links.ts`). ButtonLink/TextLink, the header CTA, footer
+links and tour cards open other sites in a new tab. **Not done** No embed of HubSpot (a link, like the old
+site; no CSP change). The form keeps its Demo option. Privacy/Terms point at the old site and must move here
+before launch (CARRY-OVER blocker); shared CMS links to be set at launch (CARRY-OVER). **Wrong turn** The
+first hand-off test run failed at 2 sizes: the new tab pushed the site's tab to the background, where
+requestAnimationFrame stops; a test artifact, fixed in the test (lessons/testing.md#new-tab-background).
+**Where** `feature/redesign` (PR #2): constants/site-links.ts, lib/utils/site-links.ts (new), button.tsx,
+header, footer, layout, page.tsx, [slug]/page.tsx, pricing-section, tour-index, resources-section,
+scripts/content/*, patch-home-additions.ts; dataset od3wdv7x/production: home page sections diligence,
+featureTour, auditOffer and hero.secondaryLink, and the four page documents (redesign-only; the live site
+skips them). KB research forms-old-vs-new.md, design-spec §5.1, CARRY-OVER, lessons + rules/testing.md.
+**Why** Developer: "book a demo on their site is giving this [HubSpot calendar] use their pattern for other
+buttons as well". **Verified** gate green. A read-only diff of dataset vs content files before writing
+showed only the link URLs (plus publishedAt on the pages); dry runs listed 4 refreshes and 4 page
+replacements; applied (home rev 6qs9WWtENKvYL0ZWXK8rKk, 4 page mutations). Local prod: link check 46/46
+(destination, new-tab attributes and screen-reader note on every copied button across 5 pages; header click
+opens the HubSpot scheduler in a new tab and the site tab stays; hero audit link lands on /free-audit; its
+CTA shows the form with "Free audit" picked); hand-off 42/42 at 7 sizes; tour 17/17 (audit check updated to
+/free-audit); homepage QA clean (mocked form success); page QA clean, Compare "Talk to us" still lands on the
+form; 19-width scan clean. Live site after its 1-minute refresh: unchanged (0 HubSpot/free-audit/login
+links; still "#demo" and "#").
+
 ### 2026-12-07 12:26 (+05) — Forms: old site vs new site, and where the old site's data goes
 **What** Investigation. Old site: 1 form (/free-audit), 7 questions, sent straight from the browser into the
 client's Lovable Cloud (Supabase) table `audit_requests`; "Book a demo" there is a HubSpot meetings link,
