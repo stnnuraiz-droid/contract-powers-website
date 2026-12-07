@@ -33,7 +33,8 @@ opens the HubSpot scheduler in a new tab and the site tab stays; hero audit link
 CTA shows the form with "Free audit" picked); hand-off 42/42 at 7 sizes; tour 17/17 (audit check updated to
 /free-audit); homepage QA clean (mocked form success); page QA clean, Compare "Talk to us" still lands on the
 form; 19-width scan clean. Live site after its 1-minute refresh: unchanged (0 HubSpot/free-audit/login
-links; still "#demo" and "#").
+links; still "#demo" and "#"). Preview (39460cb, Vercel success): link check 46/46; phone 390x844: the menu's
+"Book a demo" opens "Meet with Bryan Villano" (HubSpot) in a new tab, menu Log in → app sign-in.
 
 ### 2026-12-07 12:26 (+05) — Forms: old site vs new site, and where the old site's data goes
 **What** Investigation. Old site: 1 form (/free-audit), 7 questions, sent straight from the browser into the
