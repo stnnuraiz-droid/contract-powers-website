@@ -593,6 +593,16 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   header on desktop, and the frame fits the screen (`--demo-fit`: clamp(540px, 100svh − 200px, 680px);
   form padding 32 on screens 820px tall or less). Phones and tablets stack the photo above the form, so
   the jump lands on the form (`--demo-land` in the demo CSS); the phone photo half is 340 tall.
+- **As built (2026-12-07): the free audit form.** The developer asked for the old contractpower.ai
+  /free-audit form: no demo / audit choice (demos are booked in HubSpot), and its seven questions in its
+  order: name and work email, company and project name (two per row once the form column is 480px or
+  wider, one column below), "Contract types you'll send" (six chips, pick one or more), "How do you
+  track obligations today?" (select, "Choose one"), "Anything we should know" (optional, 2,000
+  characters). Button "Claim your free audit"; under the privacy caption a text link "Prefer a live demo
+  first? Book a demo" opens the HubSpot scheduler in a new tab (the old site's band paired "Claim your free
+  audit" with "Book a Demo" the same way). Our tokens and type, not the old site's look. The frame is now
+  taller than the screen on desktop (about 1,190px at 1440); the jump still lands with the label under the
+  header.
 
 ### 5.13 Footer (CMS `footer` + settings)
 

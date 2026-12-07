@@ -3,34 +3,50 @@ import type { DemoRequestPayload } from "@/lib/validation/demo-request";
 import { escapeHtml } from "./escape-html";
 import { sendMail } from "./send-mail";
 
-/** Emails a demo or free-audit request to the team inbox; Reply-To is the requester. */
-export async function sendDemoRequestEmail(payload: DemoRequestPayload): Promise<void> {
-  const submittedAt = new Date().toLocaleString("en-US", { timeZone: "UTC", hour12: false });
+const KIND = "Free obligation audit request";
+
+/** The audit request as an email: subject, plain text and HTML (every visitor value escaped). */
+export function composeDemoRequestEmail(payload: DemoRequestPayload, submittedAt: string) {
   // Subject is a single header line: collapse any whitespace the visitor typed.
   const sender = `${payload.name} (${payload.company})`.replace(/\s+/g, " ");
-  // `interest` is a validated enum, never free text.
-  const kind = payload.interest === "audit" ? "Free obligation audit request" : "Demo request";
+  const notes = payload.notes?.trim() || "None";
+  // One-line answers stay on one line, so a typed line break can't fake extra lines in the email.
+  const rows = (
+    [
+      ["Name", payload.name],
+      ["Work email", payload.email],
+      ["Company", payload.company],
+      ["Project name", payload.projectName],
+      ["Contract types", payload.contractTypes.join(", ")],
+      ["Tracks obligations with", payload.trackingMethod],
+    ] as const
+  ).map(([label, value]) => [label, value.replace(/\s+/g, " ")] as const);
 
   const text = [
-    `New ${kind.toLowerCase()}`,
+    `New ${KIND.toLowerCase()}`,
     "",
-    `Name: ${payload.name}`,
-    `Work email: ${payload.email}`,
-    `Company: ${payload.company}`,
-    `Request: ${kind}`,
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    "",
+    "Anything we should know:",
+    notes,
     "",
     `Submitted: ${submittedAt} (UTC)`,
   ].join("\n");
 
   const html = `
-    <h2>New ${escapeHtml(kind.toLowerCase())}</h2>
-    <p><strong>Name:</strong> ${escapeHtml(payload.name)}</p>
-    <p><strong>Work email:</strong> ${escapeHtml(payload.email)}</p>
-    <p><strong>Company:</strong> ${escapeHtml(payload.company)}</p>
-    <p><strong>Request:</strong> ${escapeHtml(kind)}</p>
+    <h2>New ${escapeHtml(KIND.toLowerCase())}</h2>
+    ${rows.map(([label, value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`).join("\n    ")}
+    <p><strong>Anything we should know:</strong><br />${escapeHtml(notes).replace(/\r?\n/g, "<br />")}</p>
     <hr />
     <p><strong>Submitted:</strong> ${escapeHtml(submittedAt)} (UTC)</p>
   `.trim();
 
-  await sendMail({ replyTo: payload.email, subject: `${kind} · ${sender}`, text, html });
+  return { subject: `${KIND} · ${sender}`, text, html };
+}
+
+/** Emails a free obligation audit request to the team inbox; Reply-To is the requester. */
+export async function sendDemoRequestEmail(payload: DemoRequestPayload): Promise<void> {
+  const submittedAt = new Date().toLocaleString("en-US", { timeZone: "UTC", hour12: false });
+  const { subject, text, html } = composeDemoRequestEmail(payload, submittedAt);
+  await sendMail({ replyTo: payload.email, subject, text, html });
 }

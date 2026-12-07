@@ -189,14 +189,20 @@ export interface DemoFormSection extends SectionBase {
   emailPlaceholder?: string;
   companyLabel?: string;
   companyPlaceholder?: string;
+  /** Shared with the live site (it still renders the demo form). */
   submitLabel?: string;
   successMessage?: string;
-  defaultInterest?: "demo" | "audit";
-  interestLabel?: string;
-  demoOption?: string;
-  auditOption?: string;
-  auditNote?: string;
+  /** Redesign only: the free audit questions copied from the old /free-audit form. */
+  projectLabel?: string;
+  projectPlaceholder?: string;
+  contractTypesLabel?: string;
+  trackingLabel?: string;
+  trackingPlaceholder?: string;
+  notesLabel?: string;
+  notesPlaceholder?: string;
   auditSubmitLabel?: string;
+  auditSuccessMessage?: string;
+  demoLinkLabel?: string;
 }
 
 export interface FaqItem {

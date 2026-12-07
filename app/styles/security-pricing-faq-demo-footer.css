@@ -898,9 +898,6 @@ section#demo,
   opacity: 0;
   visibility: hidden;
 }
-.demo .demo-field + .demo-field {
-  margin-top: 20px;
-}
 .demo .demo-label {
   display: block;
   margin-bottom: 8px;

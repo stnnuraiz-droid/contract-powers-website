@@ -1,6 +1,7 @@
 import demoPhoto from "@/assets/photos/towers-sunset.jpg";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { SectionLabel } from "@/components/ui/section-label";
+import { DEMO_BOOKING_URL } from "@/constants/site-links";
 import type { DemoFormSection } from "@/types/sections";
 
 import { DemoRequestForm } from "./demo-request-form";
@@ -12,14 +13,15 @@ interface DemoFormSectionProps {
 
 /**
  * §09 Demo (design-spec §5.12): a two-panel frame, graded photograph with the
- * pitch on the left and the form on the right. Anchor #demo is the target of
- * every "Book a demo" CTA. The section label sits above the frame so its node
- * can stay on the page spine.
+ * pitch on the left and the free audit form on the right (the old site's
+ * /free-audit questions; demos are booked in HubSpot, linked under the form).
+ * Anchors #demo and #audit land here. The section label sits above the frame
+ * so its node can stay on the page spine.
  */
 export function DemoFormSectionComponent({ section, number }: DemoFormSectionProps) {
   return (
     <section id="demo" aria-labelledby="demo-heading" className="spine demo section-y">
-      {/* Target of the "free obligation audit" links: the form preselects the audit on #audit. */}
+      {/* Target of the "free obligation audit" links on the same page. */}
       <span id="audit" aria-hidden="true" className="demo-anchor" />
       <div className="container-x">
         <SectionLabel number={number} text={section.eyebrow} />
@@ -49,14 +51,17 @@ export function DemoFormSectionComponent({ section, number }: DemoFormSectionPro
                 emailPlaceholder: section.emailPlaceholder ?? "you@company.com",
                 companyLabel: section.companyLabel ?? "Company",
                 companyPlaceholder: section.companyPlaceholder ?? "Company name",
-                submitLabel: section.submitLabel ?? "Request a demo",
-                successMessage: section.successMessage ?? "Thanks, we have your request and will be in touch shortly.",
-                defaultInterest: section.defaultInterest,
-                interestLabel: section.interestLabel,
-                demoOption: section.demoOption,
-                auditOption: section.auditOption,
-                auditNote: section.auditNote,
-                auditSubmitLabel: section.auditSubmitLabel,
+                projectLabel: section.projectLabel ?? "Project name",
+                projectPlaceholder: section.projectPlaceholder ?? "e.g. Cedar Ridge Wind",
+                contractTypesLabel: section.contractTypesLabel ?? "Contract types you'll send",
+                trackingLabel: section.trackingLabel ?? "How do you track obligations today?",
+                trackingPlaceholder: section.trackingPlaceholder ?? "Choose one",
+                notesLabel: section.notesLabel ?? "Anything we should know",
+                notesPlaceholder: section.notesPlaceholder ?? "Optional",
+                // The shared submitLabel and successMessage still say "demo" for the live site.
+                submitLabel: section.auditSubmitLabel ?? "Claim your free audit",
+                successMessage: section.auditSuccessMessage ?? "Thanks. We'll email you an NDA and an upload link within one business day.",
+                demoLink: { label: section.demoLinkLabel ?? "Prefer a live demo first? Book a demo", url: DEMO_BOOKING_URL },
               }}
             />
           </div>

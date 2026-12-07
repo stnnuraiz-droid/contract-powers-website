@@ -1,7 +1,7 @@
 /*
  * Sections added from the client-site gap round, part 2: our story, values,
  * resources, plus the additions to existing sections (compact roles, security
- * facts, the demo/audit choice, the hero's audit link). Tokens only.
+ * facts, the free audit form questions, the hero's audit link). Tokens only.
  */
 
 /* ═════════════════════════ Our story ═════════════════════════ */
@@ -397,7 +397,7 @@
   }
 }
 
-/* Demo form: demo / free audit choice */
+/* Demo form: the free audit questions (the old /free-audit form) */
 .demo-anchor {
   position: absolute;
   top: 0;
@@ -406,54 +406,110 @@
   height: 1px;
   scroll-margin-top: 24px;
 }
-.demo-interest {
+/* Two fields per row once the form column is wide enough (tablet, desktop ≥ 1280). */
+.demo .demo-stage {
+  container: demo-form / inline-size;
+}
+.demo .demo-fields {
+  display: grid;
+  gap: 20px;
+}
+.demo .demo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@container demo-form (min-width: 480px) {
+  .demo .demo-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Contract types: checkboxes drawn as chips */
+.demo .demo-chips-field {
   min-width: 0;
-  margin: 0 0 24px;
+  margin: 0;
   padding: 0;
   border: 0;
 }
-.demo-seg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  margin-top: 8px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--surface-1);
-  border: 1px solid var(--line-2);
+.demo .demo-chips-field > legend {
+  padding: 0;
 }
-.demo-seg-opt {
+.demo .demo-chips {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.demo .demo-chip {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   min-height: 40px;
-  padding: 8px 12px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
+  background: var(--input);
   font-size: 14px;
   line-height: 18px;
   font-weight: 500;
-  text-align: center;
   color: var(--text-2);
   cursor: pointer;
+  user-select: none;
   transition:
     background-color 150ms var(--ease-std),
+    border-color 150ms var(--ease-std),
     color 150ms var(--ease-std);
 }
-.demo-seg-opt.is-on {
-  background: var(--current);
-  color: var(--on-current);
+.demo .demo-chip:hover {
+  color: var(--text-1);
+  border-color: #7a8696;
+}
+.demo .demo-chip:has(input:checked) {
+  background: rgb(var(--accent-rgb) / 0.14);
+  border-color: var(--current);
+  color: var(--text-1);
   font-weight: 600;
 }
-.demo-seg-opt:has(input:focus-visible) {
+.demo .demo-chip:has(input:focus-visible) {
   outline: 2px solid var(--current);
   outline-offset: 2px;
 }
-.demo-audit-note {
-  margin: 12px 0 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: rgb(var(--accent-rgb) / 0.08);
+.demo .demo-chips-field[aria-invalid="true"] .demo-chip:not(:has(input:checked)) {
+  border-color: var(--critical);
+}
+/* Tracking method: native select with our chevron */
+.demo .demo-select {
+  position: relative;
+}
+.demo .demo-select .demo-input {
+  padding-right: 40px;
+  appearance: none;
+  cursor: pointer;
+}
+.demo .demo-select .demo-input:has(option[value=""]:checked) {
+  color: var(--text-3);
+}
+.demo .demo-select option {
+  color: var(--text-1);
+  background: var(--surface-2);
+}
+.demo .demo-select-icon {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  translate: 0 -50%;
   color: var(--text-2);
+  pointer-events: none;
+}
+.demo .demo-textarea {
+  height: auto;
+  min-height: 112px;
+  padding: 12px 14px;
+  line-height: 22px;
+  resize: vertical;
+}
+/* Demos are booked in HubSpot: a quiet link under the form */
+.demo .demo-alt {
+  margin: 12px 0 0;
 }
 
 /* Hero: quiet audit link under the buttons */

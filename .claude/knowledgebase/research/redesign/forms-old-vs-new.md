@@ -24,17 +24,39 @@ scratchpad `oldsite/inspect-forms.cjs`, `count-forms-new.cjs`.
 | Version | Pages with the form | Fields | Where the data goes |
 |---|---|---|---|
 | Live (`main`) | / (#demo) | Name, Work email, Company (+ hidden honeypot) | Our server `POST /api/demo-request` → validated (Zod) → one email via SMTP to `CONTACT_EMAIL_RECIPIENT` (Vercel env), Reply-To = the visitor. Not stored anywhere. |
-| Redesign (PR #2) | /, /about, /compare, /resources, /free-audit (each ends with #demo) | Demo / Free audit choice, Name, Work email, Company (+ honeypot) | Same route; the email subject says "Demo request" or "Free obligation audit request". |
+| Redesign (PR #2) | /, /about, /compare, /resources, /free-audit (each ends with #demo) | Since 2026-12-07 the old /free-audit form: Name, Work email, Company, Project name, Contract types (chips, 1+), How do you track obligations today? (select), Anything we should know (optional); no demo choice (+ honeypot) | Same route; one email listing every answer, subject "Free obligation audit request · name (company)". |
 
 ## Differences to decide (client/lead)
-1. The old audit form also asked project name, contract types, tracking method and notes; ours asks only
-   name, email, company. Add them if the audit team needs them before sending the NDA.
+1. The old audit form also asked project name, contract types, tracking method and notes; ours asked only
+   name, email, company. **Done 2026-12-07** (developer: "use same design pattern as in old site"): ours
+   now asks the same seven questions, same options, same error and success texts, and the demo / audit
+   choice is gone (see "Form matched to the old site" below).
 2. Old "Book a demo" let the visitor book a time in HubSpot directly; ours sends an email and someone
    replies. Keep the HubSpot link (or embed it) if the client wants self-booking. **Done 2026-12-07:** "Book a demo" buttons now open the HubSpot scheduler (see below).
 3. Old leads land in the `audit_requests` table and HubSpot; ours land in an inbox only. If the client
    works from that table or HubSpot, our route should also write there.
 4. Not tested (it would mean reading the client's data): whether that table blocks public reads. Ask the
    client to confirm its row-level security, since the old page writes to it with a public key.
+
+## Form matched to the old site (2026-12-07, developer: "why you added demo here use same design pattern as in old site")
+Checked on the old site's bundle (`/assets/index-U3QtsOph.js`, its zod schema and form markup): the
+/free-audit form has no demo option, and the homepage's #demo band offers "Claim your free audit" (to
+/free-audit) beside "Book a Demo" (HubSpot). So ours, on every page, is now the audit form only:
+- Questions, order and options copied word for word; labels: "Your name", "Work email", "Company" (shared
+  CMS labels, unchanged), "Project name", "Contract types you'll send", "How do you track obligations
+  today?" ("Choose one"), "Anything we should know". Errors as the old site's ("Please enter your name.",
+  "Pick at least one contract type.", "Please choose one." …), success "Thanks. We'll email you an NDA and
+  an upload link within one business day.", failure "Something went wrong. Please try again or email
+  bryan@contractpower.ai.", button "Claim your free audit".
+- A text link under the form, "Prefer a live demo first? Book a demo", opens the HubSpot scheduler (new
+  tab), standing in for the old band's "Book a Demo".
+- The look stays ours (amber tokens, our inputs, chips drawn as checkboxes for keyboard use); only the
+  pattern is copied.
+- Compare's form intro was about booking a walkthrough; it now reads "Test it on your own contracts." with
+  the audit description. The homepage intro ("Tell us a little about your team…") is shared with the live
+  site, so it stays until launch (CARRY-OVER).
+- Not changed: leads still go by email to `CONTACT_EMAIL_RECIPIENT`, not to the client's `audit_requests`
+  table (difference 3).
 
 ## Buttons copied from the old site (2026-12-07, developer: "use their pattern for other buttons")
 Rule: a button gets the destination of its old-site counterpart. Old "Book a Demo", "Book a walkthrough"

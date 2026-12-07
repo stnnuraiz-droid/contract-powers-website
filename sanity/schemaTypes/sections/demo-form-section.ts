@@ -2,8 +2,10 @@ import { defineField, defineType } from "sanity";
 
 /**
  * 11 / Demo invitation + Form (Figma 82:910): photograph beside the
- * enquiry — eyebrow, heading, intro and the three-field demo form, which
- * posts to /api/demo-request (emailed to CONTACT_EMAIL_RECIPIENT).
+ * enquiry: eyebrow, heading, intro and the form, which posts to
+ * /api/demo-request (emailed to CONTACT_EMAIL_RECIPIENT). The live site shows
+ * the three-field demo form ("Form labels"); the new site shows the free audit
+ * form with the old /free-audit questions ("Audit form (new site)").
  */
 export const demoFormSection = defineType({
   name: "demoFormSection",
@@ -12,6 +14,7 @@ export const demoFormSection = defineType({
   groups: [
     { name: "content", title: "Content", default: true },
     { name: "form", title: "Form labels" },
+    { name: "audit", title: "Audit form (new site)" },
   ],
   fields: [
     defineField({ name: "eyebrow", title: "Eyebrow", type: "string", group: "content" }),
@@ -40,25 +43,29 @@ export const demoFormSection = defineType({
     defineField({ name: "companyLabel", title: "Company label", type: "string", group: "form", initialValue: "Company" }),
     defineField({ name: "companyPlaceholder", title: "Company placeholder", type: "string", group: "form", initialValue: "Company name" }),
     defineField({ name: "submitLabel", title: "Button label", type: "string", group: "form", initialValue: "Request a demo" }),
+    defineField({ name: "projectLabel", title: "Project label", type: "string", group: "audit", initialValue: "Project name" }),
+    defineField({ name: "projectPlaceholder", title: "Project placeholder", type: "string", group: "audit", initialValue: "e.g. Cedar Ridge Wind" }),
+    defineField({ name: "contractTypesLabel", title: "Contract types label", type: "string", group: "audit", initialValue: "Contract types you'll send", description: "The six choices are fixed in code (lib/validation/demo-request.ts) because the server checks them" }),
+    defineField({ name: "trackingLabel", title: "Tracking question", type: "string", group: "audit", initialValue: "How do you track obligations today?", description: "The four answers are fixed in code (lib/validation/demo-request.ts) because the server checks them" }),
+    defineField({ name: "trackingPlaceholder", title: "Tracking placeholder", type: "string", group: "audit", initialValue: "Choose one" }),
+    defineField({ name: "notesLabel", title: "Notes label", type: "string", group: "audit", initialValue: "Anything we should know" }),
+    defineField({ name: "notesPlaceholder", title: "Notes placeholder", type: "string", group: "audit", initialValue: "Optional" }),
+    defineField({ name: "auditSubmitLabel", title: "Button label", type: "string", group: "audit", initialValue: "Claim your free audit" }),
     defineField({
-      name: "defaultInterest",
-      title: "Preselected request",
-      type: "string",
-      group: "form",
-      options: { list: [{ title: "Demo", value: "demo" }, { title: "Free obligation audit", value: "audit" }], layout: "radio" },
-    }),
-    defineField({ name: "interestLabel", title: "Request type label", type: "string", group: "form", initialValue: "I'd like" }),
-    defineField({ name: "demoOption", title: "Demo option label", type: "string", group: "form", initialValue: "A demo" }),
-    defineField({ name: "auditOption", title: "Audit option label", type: "string", group: "form", initialValue: "A free obligation audit" }),
-    defineField({
-      name: "auditNote",
-      title: "Audit note",
+      name: "auditSuccessMessage",
+      title: "Success message",
       type: "text",
-      rows: 3,
-      group: "form",
-      description: "Shown when the visitor picks the free audit.",
+      rows: 2,
+      group: "audit",
+      initialValue: "Thanks. We'll email you an NDA and an upload link within one business day.",
     }),
-    defineField({ name: "auditSubmitLabel", title: "Audit button label", type: "string", group: "form", initialValue: "Request my free audit" }),
+    defineField({ name: "demoLinkLabel", title: "Demo link label", type: "string", group: "audit", initialValue: "Prefer a live demo first? Book a demo", description: "Link under the form to the demo booking calendar" }),
+    // Retired 2026-12-07 with the demo / audit choice (the old site's form is audit only); values stay in the dataset.
+    defineField({ name: "defaultInterest", title: "Preselected request (retired)", type: "string", group: "form", hidden: true, readOnly: true }),
+    defineField({ name: "interestLabel", title: "Request type label (retired)", type: "string", group: "form", hidden: true, readOnly: true }),
+    defineField({ name: "demoOption", title: "Demo option label (retired)", type: "string", group: "form", hidden: true, readOnly: true }),
+    defineField({ name: "auditOption", title: "Audit option label (retired)", type: "string", group: "form", hidden: true, readOnly: true }),
+    defineField({ name: "auditNote", title: "Audit note (retired)", type: "text", group: "form", hidden: true, readOnly: true }),
     defineField({
       name: "successMessage",
       title: "Success message",

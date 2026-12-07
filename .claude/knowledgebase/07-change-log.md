@@ -1,3 +1,47 @@
+### 2026-12-07 16:06 (+05) — Free audit form matches the old site: its seven questions, no demo choice
+**What** The form at the foot of every redesign page is now the old contractpower.ai /free-audit form: Your name,
+Work email, Company, Project name (two per row on wide screens), "Contract types you'll send" (chips: PPA,
+Interconnection agreement, O&M, Lease, EPC, Other; one or more), "How do you track obligations today?"
+(Choose one: Spreadsheet, Compliance software, Calendar reminders, We don't yet), "Anything we should know"
+(optional, 2,000 characters). Same error, success and failure texts as the old site; button "Claim your free
+audit". The "A demo / A free obligation audit" choice is gone (demos are booked in HubSpot); a text link under
+the form, "Prefer a live demo first? Book a demo", opens the HubSpot scheduler in a new tab, as the old site's
+band paired "Claim your free audit" with "Book a Demo". The route validates the new fields (Zod, lists
+code-owned), its body cap went from 4 KB to 20,000 bytes (2,000 characters of notes can reach ~12 KB of
+escaped JSON), and the email lists every answer with one-line answers kept on one line. Compare's form copy
+("Book a 30-minute walkthrough") became "Test it on your own contracts." with the audit description.
+**Where** feature/redesign: lib/validation/demo-request.ts, lib/email/send-demo-request-email.ts,
+app/api/demo-request/route.ts, components/sections/demo-request-form.tsx, demo-form-fields.tsx (new),
+demo-form-section.tsx, types/sections.ts, lib/sanity/queries/section-fields.ts, sanity schema
+demo-form-section.ts (new group "Audit form (new site)", retired choice fields hidden), app/styles/
+story-resources.css + security-pricing-faq-demo-footer.css, scripts/content/home-fields.ts + pages.ts. Sanity
+dataset production: `patch-home-additions --apply --set-fields=demoFormSection.auditSubmitLabel` (9 new
+redesign-only fields set on page-home's demo section, auditSubmitLabel overwritten; dry run first; the live
+site's query does not read any of them, checked on origin/main) and `patch-pages --apply --replace` (the four
+redesign pages). KB: research/redesign/forms-old-vs-new.md (new section, difference 1 done), design-spec §5.12
+as-built, modules/cms-seo-forms.md, CARRY-OVER (parity item removed; retired fields and the shared homepage
+intro to tidy at launch; client note updated).
+**Why** Developer, on screenshots of both forms: "check our form fields are different nd why you added demo
+here use same design pattern as in old site change it know by visiting old site". Read from the old site's
+bundle: its only form is /free-audit (seven questions, no demo), and its homepage band sends demos to HubSpot.
+The demo choice had been added so one form could serve every page before "Book a demo" moved to HubSpot.
+**Verified** Local (localhost:3603), the API route mocked in the browser, nothing sent: form-test 26/26 (all
+five pages: no demo choice, the seven questions, chips, select options, notes limit, button, demo link to
+HubSpot in a new tab; on /free-audit an empty submit shows the six old-site errors and focuses the name; a
+keyboard Space toggles a chip; the payload is exactly the answers; success and failure texts). API with
+invalid or honeypot requests only: {} → 400 listing all six fields; unknown chip, empty list, unknown tracking
+answer, 2,001-character notes → 400; worst-case escaped notes with the honeypot (12,177 bytes) → silent 200;
+21,161 bytes → 413. Email built (not sent) for a hostile request: subject on one line, HTML escaped. zod
+advisory GHSA-mrhx-c7xc-m3w5 (oversized collections): 6,600 items at 26 KB rejected in 34 ms, 4 MB, and the
+cap stops it earlier. links-check 51/51 (5 new demo-link rows), qa home clean (form fills the new questions,
+mocked success shown), qa-pages clean, widths19 clean on /, /free-audit, /compare, /about, /resources.
+Screenshots at 1440, 1024, 768, 390 read back. Gate: tsc, lint, build green.
+**Not done** Our leads still go by email to `CONTACT_EMAIL_RECIPIENT` (today the developer's test inbox), not
+the client's `audit_requests` table (difference 3, client decision). The old site's look (blue, condensed caps)
+was not copied, by the standing design rule. The homepage form intro stays as written because the live site
+shows it. Retired fields stay in the dataset (patch scripts only add). audit-test.cjs (the old choice) retired.
+A real send was not made (rule: never without a mock); the developer can submit once on the preview.
+
 ### 2026-12-07 12:59 (+05) — Buttons copied from the old site: "Book a demo" opens Bryan's HubSpot scheduler
 **What** Every button now goes where its old-site counterpart does (map in research/redesign/forms-old-vs-new.md).
 "Book a demo" (header, menu, hero, pricing, audit band, footer CTA, footer "Book a Demo", About hero), "Book

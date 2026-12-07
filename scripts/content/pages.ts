@@ -59,7 +59,7 @@ export const PAGE_IMAGES = {
 } as const;
 
 export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, home: HomeSections) {
-  const demo = (overrides: Record<string, unknown>) => fromHome(home, "demoFormSection", overrides);
+  const demo = (overrides: Record<string, unknown> = {}) => fromHome(home, "demoFormSection", overrides);
 
   return [
     page("about", "About", seo("About ContractPower | Built by people who managed the contracts", "ContractPower began on a 482 MW solar project. Meet the team, the story and the principles behind contract intelligence for renewable energy."), [
@@ -75,7 +75,7 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
       newSection("valuesSection"),
       fromHome(home, "logoStripSection"),
       fromHome(home, "testimonialSection"),
-      demo({ defaultInterest: "demo" }),
+      demo(),
     ]),
     page("resources", "Resources", seo("Resources | ContractPower", "Articles and commentary on renewable energy contracts, compliance and AI from the ContractPower team."), [
       item("pageHeroSection", "hero", {
@@ -87,7 +87,7 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
       }),
       newSection("resourcesSection", { eyebrow: "Articles", heading: "Latest articles.", intro: "Partnership news and deep dives from the ContractPower team.", allLink: undefined }),
       fromHome(home, "testimonialSection"),
-      demo({ defaultInterest: "demo" }),
+      demo(),
     ]),
     page("compare", "Compare", seo("ContractPower vs Radian Digital vs Power Factors vs building in-house", "A factual comparison of contract intelligence options for renewable energy asset managers, with a build-versus-buy cost framework."), [
       item("pageHeroSection", "hero", {
@@ -102,9 +102,8 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
       fromHome(home, "testimonialSection"),
       demo({
         eyebrow: "Next step",
-        heading: "Book a 30-minute walkthrough.",
-        intro: "Bring a sample PPA and an O&M agreement. We'll show live extraction and compliance tracking on your own documents.",
-        defaultInterest: "demo",
+        heading: "Test it on your own contracts.",
+        intro: "Send one project's contracts and your obligation list. Within 72 hours you see every obligation, what your list missed and the clause behind each one.",
       }),
     ]),
     page("free-audit", "Free audit", seo("Free obligation audit | ContractPower", "Send one project's contracts and your obligation list. In 72 hours, see every obligation, what your list missed and the clause behind each one."), [
@@ -146,7 +145,6 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
         eyebrow: "Claim your audit",
         heading: "Start with one project.",
         intro: "Tell us who you are and we'll send the NDA within one business day. Your contracts are never used to train AI models.",
-        defaultInterest: "audit",
       }),
     ]),
   ];

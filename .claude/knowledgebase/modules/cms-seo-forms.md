@@ -28,9 +28,19 @@
   `connection()`, it made every crawler hit query Sanity live), `app/robots.ts`, `app/icon.svg` (brand mark),
   JSON-LD: Organization (`app/page.tsx`), FAQPage (`faq-section.tsx`), via `serialize-json-ld.ts`.
 
-## Demo form → email
-- `components/sections/demo-request-form.tsx` (client) and `app/api/demo-request/route.ts` share
-  `lib/validation/demo-request.ts` (Zod). Route: 4 KB cap in bytes, enforced before reading
+## Demo form → email (the free audit form since 2026-12-07)
+- On the redesign the form is the old site's /free-audit form: name, email, company, projectName,
+  contractTypes (1+ of PPA, Interconnection agreement, O&M, Lease, EPC, Other), trackingMethod (one of
+  Spreadsheet, Compliance software, Calendar reminders, We don't yet), notes (optional, ≤ 2,000). The two
+  lists are code-owned in `lib/validation/demo-request.ts` because the server checks them; labels are
+  redesign-only CMS fields (`projectLabel` … `demoLinkLabel`, group "Audit form (new site)"). No demo
+  option: demos go to the HubSpot scheduler (link under the form). The retired choice fields
+  (`defaultInterest`, `interestLabel`, `demoOption`, `auditOption`, `auditNote`) are hidden in the
+  schema and still hold values in the dataset (CARRY-OVER). The email lists every answer
+  (`composeDemoRequestEmail`), subject "Free obligation audit request · name (company)".
+- `components/sections/demo-request-form.tsx` (client, fields in `demo-form-fields.tsx`) and
+  `app/api/demo-request/route.ts` share `lib/validation/demo-request.ts` (Zod). Route: 20,000-byte cap
+  (was 4 KB; 2,000 characters of notes can reach ~12 KB of escaped JSON), enforced before reading
   (Content-Length over the cap refused; chunked bodies read only up to it → 413), 400 on bad JSON/validation, honeypot
   `website` → silent 200 (nothing sent), else `lib/email/send-demo-request-email.ts` (HTML-escaped,
   Reply-To = requester) via nodemailer (`lib/email/*`, pattern from softonoma-v2).
@@ -45,7 +55,7 @@
 ## Security (T24, 2026-11-19)
 - `next` 16.4.6 (16.2.4 had critical audit advisories). Re-run `npm audit --omit=dev` before releases;
   remaining items are Sanity CLI tooling (not runtime), nodemailer `raw`/`resolveContent` (unused
-  features) and zod collections (no arrays in the schema) — upgrades tracked in CARRY-OVER.
+  features) and zod collections (GHSA-mrhx-c7xc-m3w5; since 2026-12-07 the form has one list, `contractTypes`, max 6, but the 20,000-byte body cap stops oversized lists: 6,600 items at 26 KB took 34 ms and 4 MB) — upgrades tracked in CARRY-OVER.
 - `next.config.ts` sends on every route: CSP (`frame-ancestors 'none'; base-uri 'self'; object-src
   'none'; form-action 'self'; frame-src` youtube-nocookie, player.vimeo, vercel.live), X-Frame-Options
   DENY, nosniff, Referrer-Policy, Permissions-Policy; `poweredByHeader: false`. **Adding a new embed or

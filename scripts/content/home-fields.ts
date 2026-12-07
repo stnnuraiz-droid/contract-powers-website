@@ -37,12 +37,18 @@ export const NEW_FIELDS: Record<string, Record<string, unknown>> = {
       item("securityFact", "retention", { label: "Data retention", value: "You decide" }),
     ],
   },
+  // The free audit form: the old site's /free-audit questions, word for word (2026-12-07).
+  // The retired demo / audit choice fields stay in the dataset unread (patch scripts only add).
   demoFormSection: {
-    interestLabel: "I'd like",
-    demoOption: "A demo",
-    auditOption: "A free obligation audit",
-    auditNote:
-      "Send us one project's contracts and your current obligation list. Within 72 hours we show you every obligation, what your list missed and the clause behind each one. You keep the results either way.",
-    auditSubmitLabel: "Request my free audit",
+    projectLabel: "Project name",
+    projectPlaceholder: "e.g. Cedar Ridge Wind",
+    contractTypesLabel: "Contract types you'll send",
+    trackingLabel: "How do you track obligations today?",
+    trackingPlaceholder: "Choose one",
+    notesLabel: "Anything we should know",
+    notesPlaceholder: "Optional",
+    auditSubmitLabel: "Claim your free audit",
+    auditSuccessMessage: "Thanks. We'll email you an NDA and an upload link within one business day.",
+    demoLinkLabel: "Prefer a live demo first? Book a demo",
   },
 };

@@ -1,10 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
+import { TextLink } from "@/components/ui/button";
 import { AlertIcon, ArrowIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils/cn";
-import { type DemoInterest, type DemoRequestField, demoRequestSchema } from "@/lib/validation/demo-request";
+import {
+  CONTRACT_TYPES,
+  DEMO_REQUEST_FIELDS,
+  type DemoRequestField,
+  demoRequestSchema,
+  TRACKING_METHODS,
+} from "@/lib/validation/demo-request";
+
+import { ChipsField, SelectField, TextAreaField, TextField } from "./demo-form-fields";
 
 export interface DemoFormLabels {
   nameLabel: string;
@@ -13,28 +22,44 @@ export interface DemoFormLabels {
   emailPlaceholder: string;
   companyLabel: string;
   companyPlaceholder: string;
+  projectLabel: string;
+  projectPlaceholder: string;
+  contractTypesLabel: string;
+  trackingLabel: string;
+  trackingPlaceholder: string;
+  notesLabel: string;
+  notesPlaceholder: string;
   submitLabel: string;
   successMessage: string;
-  /** Request type choice; shown only when both option labels are set. */
-  defaultInterest?: DemoInterest;
-  interestLabel?: string;
-  demoOption?: string;
-  auditOption?: string;
-  auditNote?: string;
-  auditSubmitLabel?: string;
+  /** Link under the form for visitors who want a demo (the booking calendar). */
+  demoLink?: { label: string; url: string };
 }
 
 type Status = "idle" | "submitting" | "success" | "error";
 type FieldErrors = Partial<Record<DemoRequestField, string>>;
 
-const FIELDS: { name: DemoRequestField; type: string; autoComplete: string }[] = [
-  { name: "name", type: "text", autoComplete: "name" },
-  { name: "email", type: "email", autoComplete: "email" },
-  { name: "company", type: "text", autoComplete: "organization" },
-];
+/** Reads the form into the request shape: chips arrive as a list, empty choices as undefined. */
+function readForm(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const text = (key: string) => {
+    const value = data.get(key);
+    return typeof value === "string" ? value : undefined;
+  };
+  return {
+    name: text("name") ?? "",
+    email: text("email") ?? "",
+    company: text("company") ?? "",
+    projectName: text("projectName") ?? "",
+    contractTypes: data.getAll("contractTypes").filter((value): value is string => typeof value === "string"),
+    trackingMethod: text("trackingMethod") || undefined,
+    notes: text("notes") || undefined,
+    website: text("website") || undefined,
+  };
+}
 
 /**
- * Demo form (design-spec §5.12). Validates with the same Zod schema as
+ * Free obligation audit form (design-spec §5.12), the same questions as the old
+ * contractpower.ai /free-audit form. Validates with the same Zod schema as
  * /api/demo-request, shows per-field errors linked via aria-describedby, and
  * announces the result in a live region. On success the form fades out and a
  * confirmation takes its place in the same space (no layout jump).
@@ -43,35 +68,6 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
-  const [interest, setInterest] = useState<DemoInterest>(labels.defaultInterest ?? "demo");
-  const choice = labels.demoOption && labels.auditOption;
-  const audit = choice && interest === "audit";
-
-  // Links to #audit preselect the free obligation audit; links to #demo switch back.
-  // Clicks are watched directly because client-side links update the URL without
-  // a hashchange event; the hash check covers arriving with /#audit.
-  useEffect(() => {
-    const initial = window.setTimeout(() => {
-      if (window.location.hash === "#audit") setInterest("audit");
-    }, 0);
-    const onClick = (event: MouseEvent) => {
-      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
-      const href = link?.getAttribute("href") ?? "";
-      if (href.endsWith("#audit")) setInterest("audit");
-      else if (href.endsWith("#demo")) setInterest("demo");
-    };
-    document.addEventListener("click", onClick, true);
-    return () => {
-      window.clearTimeout(initial);
-      document.removeEventListener("click", onClick, true);
-    };
-  }, []);
-
-  const text: Record<DemoRequestField, { label: string; placeholder: string }> = {
-    name: { label: labels.nameLabel, placeholder: labels.namePlaceholder },
-    email: { label: labels.emailLabel, placeholder: labels.emailPlaceholder },
-    company: { label: labels.companyLabel, placeholder: labels.companyPlaceholder },
-  };
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,20 +75,18 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
     setStatus("idle");
     setMessage("");
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
-    const parsed = demoRequestSchema.safeParse(data);
+    const parsed = demoRequestSchema.safeParse(readForm(form));
     if (!parsed.success) {
       const fieldErrors = parsed.error.flatten().fieldErrors;
-      setErrors({ name: fieldErrors.name?.[0], email: fieldErrors.email?.[0], company: fieldErrors.company?.[0] });
-      const firstInvalid = FIELDS.find((field) => fieldErrors[field.name]);
-      if (firstInvalid) form.querySelector<HTMLInputElement>(`[name="${firstInvalid.name}"]`)?.focus();
+      setErrors(Object.fromEntries(DEMO_REQUEST_FIELDS.map((field) => [field, fieldErrors[field]?.[0]])));
+      const firstInvalid = DEMO_REQUEST_FIELDS.find((field) => fieldErrors[field]);
+      if (firstInvalid) form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
       return;
     }
 
     setErrors({});
     setStatus("submitting");
-    setMessage("");
     try {
       const response = await fetch("/api/demo-request", {
         method: "POST",
@@ -105,7 +99,7 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
       form.reset();
     } catch {
       setStatus("error");
-      setMessage("Something went wrong and your request was not sent. Please try again in a moment.");
+      setMessage("Something went wrong. Please try again or email bryan@contractpower.ai.");
     }
   }
 
@@ -121,56 +115,25 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
         aria-hidden={done ? true : undefined}
         inert={done}
       >
-        {choice ? (
-          <fieldset className="demo-interest">
-            <legend className="demo-label">{labels.interestLabel ?? "I'd like"}</legend>
-            <div className="demo-seg">
-              {(["demo", "audit"] as const).map((value) => (
-                <label key={value} className={cn("demo-seg-opt", interest === value && "is-on")}>
-                  <input
-                    type="radio"
-                    name="interest"
-                    value={value}
-                    checked={interest === value}
-                    onChange={() => setInterest(value)}
-                    className="sr-only"
-                  />
-                  {value === "demo" ? labels.demoOption : labels.auditOption}
-                </label>
-              ))}
-            </div>
-            {audit && labels.auditNote ? <p className="t-body-s demo-audit-note">{labels.auditNote}</p> : null}
-          </fieldset>
-        ) : null}
-
-        {FIELDS.map((field) => {
-          const id = `demo-${field.name}`;
-          const error = errors[field.name];
-          return (
-            <div key={field.name} className="demo-field">
-              <label htmlFor={id} className="demo-label">
-                {text[field.name].label}
-              </label>
-              <input
-                id={id}
-                name={field.name}
-                type={field.type}
-                autoComplete={field.autoComplete}
-                placeholder={text[field.name].placeholder}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? `${id}-error` : undefined}
-                required
-                className="demo-input"
-              />
-              {error ? (
-                <p id={`${id}-error`} className="demo-error">
-                  <AlertIcon />
-                  <span>{error}</span>
-                </p>
-              ) : null}
-            </div>
-          );
-        })}
+        <div className="demo-fields">
+          <div className="demo-row">
+            <TextField name="name" label={labels.nameLabel} placeholder={labels.namePlaceholder} autoComplete="name" maxLength={100} error={errors.name} />
+            <TextField name="email" type="email" label={labels.emailLabel} placeholder={labels.emailPlaceholder} autoComplete="email" error={errors.email} />
+          </div>
+          <div className="demo-row">
+            <TextField name="company" label={labels.companyLabel} placeholder={labels.companyPlaceholder} autoComplete="organization" maxLength={150} error={errors.company} />
+            <TextField name="projectName" label={labels.projectLabel} placeholder={labels.projectPlaceholder} autoComplete="off" maxLength={150} error={errors.projectName} />
+          </div>
+          <ChipsField name="contractTypes" label={labels.contractTypesLabel} options={CONTRACT_TYPES} error={errors.contractTypes} />
+          <SelectField
+            name="trackingMethod"
+            label={labels.trackingLabel}
+            placeholder={labels.trackingPlaceholder}
+            options={TRACKING_METHODS}
+            error={errors.trackingMethod}
+          />
+          <TextAreaField name="notes" label={labels.notesLabel} placeholder={labels.notesPlaceholder} error={errors.notes} />
+        </div>
 
         {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -186,13 +149,18 @@ export function DemoRequestForm({ labels }: { labels: DemoFormLabels }) {
             </>
           ) : (
             <>
-              <span>{audit ? (labels.auditSubmitLabel ?? labels.submitLabel) : labels.submitLabel}</span>
+              <span>{labels.submitLabel}</span>
               <ArrowIcon className="btn-arrow" />
             </>
           )}
         </button>
 
-        <p className="t-caption demo-note text-[var(--text-3)]">We&rsquo;ll only use these details to arrange your&nbsp;{audit ? "audit" : "demo"}.</p>
+        <p className="t-caption demo-note text-[var(--text-3)]">We&rsquo;ll only use these details to arrange your&nbsp;audit.</p>
+        {labels.demoLink ? (
+          <p className="t-body-s demo-alt">
+            <TextLink href={labels.demoLink.url}>{labels.demoLink.label}</TextLink>
+          </p>
+        ) : null}
 
         <p role="status" aria-live="polite" className="demo-status">
           {status === "error" ? (

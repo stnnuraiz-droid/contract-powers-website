@@ -227,12 +227,16 @@ export const SECTION_FIELDS = groq`
     companyPlaceholder,
     submitLabel,
     successMessage,
-    defaultInterest,
-    interestLabel,
-    demoOption,
-    auditOption,
-    auditNote,
-    auditSubmitLabel
+    projectLabel,
+    projectPlaceholder,
+    contractTypesLabel,
+    trackingLabel,
+    trackingPlaceholder,
+    notesLabel,
+    notesPlaceholder,
+    auditSubmitLabel,
+    auditSuccessMessage,
+    demoLinkLabel
   },
   ${EXTRA_SECTION_FIELDS}
 `;

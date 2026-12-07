@@ -4,7 +4,9 @@ import { emailSendErrorResponse } from "@/lib/email/email-send-error-response";
 import { sendDemoRequestEmail } from "@/lib/email/send-demo-request-email";
 import { demoRequestSchema } from "@/lib/validation/demo-request";
 
-const MAX_BODY_BYTES = 4_000;
+// The largest valid request (2,000 characters of notes plus the other fields, even if
+// every character needs a six-byte JSON escape) stays well under this.
+const MAX_BODY_BYTES = 20_000;
 
 /**
  * Reads the body as text, refusing more than `maxBytes` bytes: a declared
@@ -32,7 +34,7 @@ async function readBodyCapped(request: Request, maxBytes: number): Promise<strin
   return new TextDecoder().decode(Buffer.concat(chunks));
 }
 
-/** POST /api/demo-request — validates the demo form and emails the team. */
+/** POST /api/demo-request: validates the free audit form and emails the team. */
 export async function POST(request: Request) {
   const raw = await readBodyCapped(request, MAX_BODY_BYTES);
   if (raw === null) {
