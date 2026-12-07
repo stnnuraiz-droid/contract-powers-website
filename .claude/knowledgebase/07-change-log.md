@@ -1,3 +1,19 @@
+### 2026-12-07 12:26 (+05) — Forms: old site vs new site, and where the old site's data goes
+**What** Investigation. Old site: 1 form (/free-audit), 7 questions, sent straight from the browser into the
+client's Lovable Cloud (Supabase) table `audit_requests`; "Book a demo" there is a HubSpot meetings link,
+not a form. New site: 1 form (name, email, company; the redesign adds a Demo / Free audit choice), on the
+homepage live and at the foot of all 5 redesign pages, emailed through `/api/demo-request` and SMTP,
+stored nowhere. Four differences for the client listed in research/redesign/forms-old-vs-new.md.
+**Not done** No test row was written to the client's database: every outgoing request was blocked during
+the test submit. Whether the old table blocks public reads was not probed (it would mean reading the client's data);
+listed as a question. No code change. **Where** KB research/redesign/forms-old-vs-new.md (new), change log.
+**Why** Developer: "how many forms are on previous website nd new site compare ... where the form data is
+being submitted in old site". **Verified** Old bundle searched (1 `form`, 1 `onSubmit`, 1 insert into
+`audit_requests`); Chrome on all 8 sitemap pages: forms 1 (/free-audit) and 0 elsewhere; blocked submit
+captured `POST …lovable.cloud/rest/v1/audit_requests` with the 7 fields and the page then showed "Something
+went wrong" (so nothing was saved); new site in Chrome: live / has 1 form (name, email, company; other paths 404), redesign preview has 1 form on each of
+/, /about, /compare, /resources, /free-audit.
+
 ### 2026-12-04 12:10 (+05) — Vercel toolbar (round button on the preview link) switched off
 **What** The developer asked to remove a dark round button (Vercel triangle + menu
 lines) that they and their senior see on the preview share link. It is the Vercel Toolbar (preview
