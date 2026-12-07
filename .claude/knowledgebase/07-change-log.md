@@ -42,6 +42,8 @@ fixed in a follow-up commit: the notes are quoted with "> " in the plain-text em
 "Work email: x" can't pass for a field, and a repeated contract type is rejected ("Pick each contract type
 once."); both checked with tsx, form-test 26/26 again, build green. Its notes (full nodemailer error in server
 logs, pre-existing; no rate limit, already in CARRY-OVER as the Vercel WAF rule) left as they are.
+Preview (15c1476, Vercel success, share link): links-check 51/51, form-test 26/26 with the route mocked (the
+first run timed out waiting for /free-audit to go network-idle; the rerun passed every check).
 **Not done** Our leads still go by email to `CONTACT_EMAIL_RECIPIENT` (today the developer's test inbox), not
 the client's `audit_requests` table (difference 3, client decision). The old site's look (blue, condensed caps)
 was not copied, by the standing design rule. The homepage form intro stays as written because the live site
