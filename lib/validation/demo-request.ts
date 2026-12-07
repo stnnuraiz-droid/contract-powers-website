@@ -20,7 +20,8 @@ export const demoRequestSchema = z.object({
   contractTypes: z
     .array(z.enum(CONTRACT_TYPES), { required_error: "Pick at least one contract type." })
     .min(1, "Pick at least one contract type.")
-    .max(CONTRACT_TYPES.length),
+    .max(CONTRACT_TYPES.length)
+    .refine((types) => new Set(types).size === types.length, "Pick each contract type once."),
   trackingMethod: z.enum(TRACKING_METHODS, { errorMap: () => ({ message: "Please choose one." }) }),
   notes: z.string().trim().max(2000, "Please keep this under 2,000 characters.").optional(),
   // Any value is accepted here so the route can answer bots with a silent success.

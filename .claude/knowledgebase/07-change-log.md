@@ -35,7 +35,13 @@ answer, 2,001-character notes → 400; worst-case escaped notes with the honeypo
 advisory GHSA-mrhx-c7xc-m3w5 (oversized collections): 6,600 items at 26 KB rejected in 34 ms, 4 MB, and the
 cap stops it earlier. links-check 51/51 (5 new demo-link rows), qa home clean (form fills the new questions,
 mocked success shown), qa-pages clean, widths19 clean on /, /free-audit, /compare, /about, /resources.
-Screenshots at 1440, 1024, 768, 390 read back. Gate: tsc, lint, build green.
+Screenshots at 1440, 1024, 768, 390 read back. Gate: tsc, lint, build green. Live site (contract-powers-website
+.vercel.app, main) checked after the dataset patch: still the three-field form and "REQUEST A DEMO", no audit
+questions. Security review (security-reviewer agent on the commit): green, no blockers; two minor findings
+fixed in a follow-up commit: the notes are quoted with "> " in the plain-text email so a typed line such as
+"Work email: x" can't pass for a field, and a repeated contract type is rejected ("Pick each contract type
+once."); both checked with tsx, form-test 26/26 again, build green. Its notes (full nodemailer error in server
+logs, pre-existing; no rate limit, already in CARRY-OVER as the Vercel WAF rule) left as they are.
 **Not done** Our leads still go by email to `CONTACT_EMAIL_RECIPIENT` (today the developer's test inbox), not
 the client's `audit_requests` table (difference 3, client decision). The old site's look (blue, condensed caps)
 was not copied, by the standing design rule. The homepage form intro stays as written because the live site

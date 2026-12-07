@@ -28,7 +28,8 @@ export function composeDemoRequestEmail(payload: DemoRequestPayload, submittedAt
     ...rows.map(([label, value]) => `${label}: ${value}`),
     "",
     "Anything we should know:",
-    notes,
+    // Quoted, so a typed line such as "Work email: x" can't pass for one of the fields above.
+    notes.replace(/^/gm, "> "),
     "",
     `Submitted: ${submittedAt} (UTC)`,
   ].join("\n");
