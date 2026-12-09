@@ -9,8 +9,9 @@ import {
 /**
  * The header, footer, hero "Book a demo" and pricing links come from CMS fields the live site
  * (main) also renders, so their placeholders ("#demo", "#") stay in the dataset until launch.
- * The redesign swaps them here for the destinations the client's current site uses.
- * CARRY-OVER: at launch put these URLs in the CMS and delete this file.
+ * The redesign swaps them here for the destinations the client's current site uses, and the
+ * header button's label for the old site's "Get a Demo".
+ * CARRY-OVER: at launch put these URLs and the label in the CMS and delete this file.
  */
 
 /** In-page placeholders the shared CMS fields still hold. */
@@ -19,6 +20,15 @@ const isPlaceholder = (url: string | null | undefined) => !url || url === "#" ||
 /** "Book a demo" (header, hero, pricing, footer): the old site's HubSpot scheduler. */
 export function bookingUrl(url: string | null | undefined): string {
   return isPlaceholder(url) ? DEMO_BOOKING_URL : (url as string);
+}
+
+/**
+ * Header button label: the old site's header says "Get a Demo" (sentence case here, like "Log in").
+ * The shared settings label still says "Book a demo", which the hero's second button keeps,
+ * as the old site's hero does.
+ */
+export function headerCtaLabel(label: string | null | undefined): string {
+  return !label || label.trim().toLowerCase() === "book a demo" ? "Get a demo" : label;
 }
 
 /** Header "Log in": the product's sign-in page. */

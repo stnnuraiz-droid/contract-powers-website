@@ -7,7 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Spotlight } from "@/components/ui/spotlight";
 import { getSettings } from "@/lib/sanity/settings";
 import { getSiteUrl } from "@/lib/seo/site-url";
-import { bookingUrl, loginUrl } from "@/lib/utils/site-links";
+import { bookingUrl, headerCtaLabel, loginUrl } from "@/lib/utils/site-links";
 
 import "./globals.css";
 
@@ -70,7 +70,7 @@ export default async function RootLayout({
         <Header
           items={[...(settings?.navigation?.items ?? []), ...(settings?.navigation?.pageLinks ?? [])]}
           loginUrl={loginUrl(settings?.loginUrl)}
-          ctaLabel={settings?.headerCtaLabel ?? "Book a demo"}
+          ctaLabel={headerCtaLabel(settings?.headerCtaLabel)}
           ctaUrl={bookingUrl(settings?.headerCtaUrl)}
         />
         <div className="site-main" id="main">

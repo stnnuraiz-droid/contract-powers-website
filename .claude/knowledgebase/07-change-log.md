@@ -1,3 +1,22 @@
+### 2026-12-09 09:36 (+05) — Header button says "Get a demo", like the old site's header
+**What** The top-right header button (and the same button in the phone menu) now reads "Get a demo" instead of
+"Book a demo". It still opens Bryan's HubSpot scheduler in a new tab. Sentence case like our other labels
+("Log in"); the old site writes "Get a Demo →", our button draws its own arrow. The hero's second button keeps
+"Book a demo", as the old site's hero does.
+**Where** feature/redesign: lib/utils/site-links.ts (new `headerCtaLabel()`), app/layout.tsx, a comment in
+components/layout/header/index.tsx. KB: research/redesign/design-spec.md §5.1 as-built, forms-old-vs-new.md
+button map (header row split from "Book a demo"), CARRY-OVER launch item. No dataset write.
+**Why** Developer, on screenshots of both headers: "our site in the top right corner is saying book a demo while
+old site is having get a demo so change our sites button". Read on contractpower.ai: the header link is
+"Get a Demo →" (href #demo, its band with "Claim your free audit" and "Book a Demo").
+Not done: the settings field `headerCtaLabel` was not changed, because the live site (main) shows it in its
+header and the hero's second button here reads it too; the code swaps it for the header only until launch.
+The destination was not changed back to an in-page #demo: the header goes to HubSpot since 2026-12-07.
+**Verified** Gate green (tsc, lint, build). Local build on localhost:3603: links-check 52/52 (header "Get a demo"
+on /, /about, /resources goes to HubSpot in a new tab, the click opens it; phone 390 top bar and menu sheet show
+"Get a demo" and no "Book a demo"; the hero still shows "Book a demo"); screenshots at 1440/1024/390 read back
+(button 138×40, no overflow); 19-width overflow scan clean on /, /about, /free-audit.
+
 ### 2026-12-07 16:06 (+05) — Free audit form matches the old site: its seven questions, no demo choice
 **What** The form at the foot of every redesign page is now the old contractpower.ai /free-audit form: Your name,
 Work email, Company, Project name (two per row on wide screens), "Contract types you'll send" (chips: PPA,

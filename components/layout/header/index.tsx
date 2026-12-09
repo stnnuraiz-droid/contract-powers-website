@@ -29,7 +29,7 @@ export interface HeaderProps {
 export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  // "Book a demo" opens the HubSpot scheduler in a new tab, like the old site's "Book a walkthrough".
+  // "Get a demo" opens the HubSpot scheduler in a new tab, like the old site's "Book a walkthrough".
   const ctaTab = opensNewTab(ctaUrl) ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
   const ctaNote = opensNewTab(ctaUrl) ? <span className="sr-only"> (opens in a new tab)</span> : null;
   const sheetRef = useRef<HTMLDivElement>(null);

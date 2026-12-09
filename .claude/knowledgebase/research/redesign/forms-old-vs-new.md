@@ -68,7 +68,8 @@ old legal pages open in a new tab (like the old /compare "Book a walkthrough"); 
 
 | New-site button (where) | Old-site counterpart | Now goes to |
 |---|---|---|
-| Book a demo (header, hero, pricing, audit band, footer CTA, footer "Book a Demo", About hero) | Book a Demo → | HubSpot scheduler (new tab) |
+| Get a demo (header and phone menu; label changed 2026-12-09 from "Book a demo") | Get a Demo → (header; old link: its #demo band, which offers "Claim your free audit" and "Book a Demo") | HubSpot scheduler (new tab) |
+| Book a demo (hero, pricing, audit band, footer CTA, footer "Book a Demo", About hero) | Book a Demo → | HubSpot scheduler (new tab) |
 | Book a walkthrough (Compare hero, tour: Executive dashboard) | Book a walkthrough → (/compare) | HubSpot scheduler (new tab) |
 | See the risk matrix in a demo (diligence) | See the Risk Matrix in Action → | HubSpot scheduler (new tab) |
 | Or start with a free obligation audit (hero), Claim your free audit (audit band), Check your list with a free audit (tour: Tracker) | Get a free obligation audit / Claim your free audit → / Not sure your list is complete? | /free-audit |

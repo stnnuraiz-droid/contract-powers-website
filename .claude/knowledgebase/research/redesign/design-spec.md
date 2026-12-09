@@ -256,6 +256,10 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
     new tab (screen readers hear "(opens in a new tab)"); "Log in" goes to app.contractpower.ai/login. The
     settings fields still hold "#demo"/"#" (the live site reads them); `lib/utils/site-links.ts` swaps them.
     Full button map: research/redesign/forms-old-vs-new.md.
+  - **As built (2026-12-09): the button reads "Get a demo"**, the old site's header label ("Get a Demo →"), in our
+    sentence case; the button keeps its own arrow. Header only: the hero's second button reuses the same
+    settings label and stays "Book a demo", as the old hero's does. The settings field still holds "Book a demo"
+    (the live site shows it); `headerCtaLabel()` in `lib/utils/site-links.ts` swaps it for the header.
 - **Top state:** transparent, plus a hero scrim gradient `night-0` .45 → 0 over 160px behind it.
 - **Scrolled state, pure CSS:**
   - A `::before` layer (`rgb(5 8 14 / .72)` + `backdrop-filter: blur(16px) saturate(160%)` + bottom 1px `line-1`) animates opacity 0→1 via `animation-timeline: scroll(root)`, `animation-range: 0 80px`.
