@@ -1,3 +1,39 @@
+### 2026-12-09 12:25 (+05) — Free audit form saves to the client's audit_requests table, like the old site
+**What** /api/demo-request now inserts each free audit request as a row in the client's Lovable Cloud
+(Supabase) table `audit_requests`, the same columns and values as the old contractpower.ai /free-audit page
+(name, email, company, project_name, contract_types as labels, tracking_method as label, notes or null), when
+`AUDIT_DB_URL` and `AUDIT_DB_KEY` are set. The visitor sees the thank-you only when the row is saved (old site:
+error iff the insert fails); the email to CONTACT_EMAIL_RECIPIENT is sent alongside as a copy and its failure is
+only logged. Unset (today on Vercel): email only, exactly as before. "Book a demo" needed nothing: it already
+opens the same HubSpot scheduler as the old site (2026-12-07).
+**Where** feature/redesign: lib/audit-requests/save-audit-request.ts (new: env check, https only except localhost,
+PostgREST insert with apikey + Authorization Bearer + Prefer return=minimal, 10 s timeout, no redirects, response
+body never read), app/api/demo-request/route.ts, lib/utils/error-summary.ts (new: logs by error name and code),
+lib/email/email-send-error-response.ts (logs name and code, not the error object), lib/email/send-mail.ts (SMTP
+timeouts 10/10/20 s instead of nodemailer's minutes), .env.example and docs/SETUP.md (the two keys, set both or
+neither, server-only). KB: modules/cms-seo-forms.md, research/redesign/forms-old-vs-new.md (difference 3 done,
+"Saved like the old site"), CARRY-OVER (client URL + key + OK, the first real row; RLS insert-only for anon). No
+Sanity or Vercel change; the env values are for the developer to enter.
+**Why** Developer: "whatever is doing related to book n demo nd offer free audit submission follow same method
+from old site see whatver they are doing add it in our site". Read the old site's bundle (saved 2026-12-07): its
+submit does only `supabase.from("audit_requests").insert({...})` and shows done or error; no edge function call,
+email or HubSpot ("resend", "functions/v1" are supabase-js internals). Decided: same insert from our server, not
+the browser, so our checks (Zod, honeypot, size cap) stand in front of the client's table and the key stays out of
+our bundle; the email kept as a copy ("add it", not replace).
+Not done: no real submission to the client's table (rule: never write test rows there); the first real row is the
+client's call once the key is set. The key was not copied from the old site's bundle: the developer gets it from
+the client with their OK.
+**Verified** Gate green. Security review (security-reviewer agent): no blockers; its two should-fix items applied
+(no redirects, so the apikey header can't be forwarded; email failures logged by name and code, not a message that
+can quote the visitor's address) and its timeout note (SMTP timeouts). Local build against a mock of the endpoint
+(scratchpad audit-db-mock.cjs, site started with AUDIT_DB_URL=http://localhost:3698, a dummy key, email disabled by
+an invalid CONTACT_EMAIL_RECIPIENT): audit-db-check 14/14 (one POST /rest/v1/audit_requests with the supabase-js
+headers and exactly the old page's body, empty notes null; trimmed values; honeypot and invalid requests save
+nothing; database 500, 400, a redirect and no answer all give the visitor the generic error, the hang after 10.1 s;
+the real /free-audit form in Chrome saves the row and shows "Thanks…", and shows "Something went wrong…" when the
+database fails; the server log holds no key, visitor data or database text). Without the two variables: email
+path as before, nothing sent to the database (3/3). With an http:// URL: refused, generic 500, nothing sent (3/3).
+
 ### 2026-12-09 11:39 (+05) — Privacy Policy and Terms of Use are pages on the new site
 **What** New pages /privacy-policy and /terms-of-use with the old site's text, word for word, in a new CMS
 section type "Legal text" (`legalSection`: eyebrow, title, "Last updated" line, Portable Text body with

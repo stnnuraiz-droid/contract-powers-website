@@ -24,7 +24,7 @@ scratchpad `oldsite/inspect-forms.cjs`, `count-forms-new.cjs`.
 | Version | Pages with the form | Fields | Where the data goes |
 |---|---|---|---|
 | Live (`main`) | / (#demo) | Name, Work email, Company (+ hidden honeypot) | Our server `POST /api/demo-request` → validated (Zod) → one email via SMTP to `CONTACT_EMAIL_RECIPIENT` (Vercel env), Reply-To = the visitor. Not stored anywhere. |
-| Redesign (PR #2) | /, /about, /compare, /resources, /free-audit (each ends with #demo) | Since 2026-12-07 the old /free-audit form: Name, Work email, Company, Project name, Contract types (chips, 1+), How do you track obligations today? (select), Anything we should know (optional); no demo choice (+ honeypot) | Same route; one email listing every answer, subject "Free obligation audit request · name (company)". |
+| Redesign (PR #2) | /, /about, /compare, /resources, /free-audit (each ends with #demo) | Since 2026-12-07 the old /free-audit form: Name, Work email, Company, Project name, Contract types (chips, 1+), How do you track obligations today? (select), Anything we should know (optional); no demo choice (+ honeypot) | Same route. Since 2026-12-09, once `AUDIT_DB_URL`/`AUDIT_DB_KEY` are set: a row in the client's `audit_requests` table, as the old page (success only if saved), plus a copy by email. Until then: one email listing every answer, subject "Free obligation audit request · name (company)". |
 
 ## Differences to decide (client/lead)
 1. The old audit form also asked project name, contract types, tracking method and notes; ours asked only
@@ -34,7 +34,12 @@ scratchpad `oldsite/inspect-forms.cjs`, `count-forms-new.cjs`.
 2. Old "Book a demo" let the visitor book a time in HubSpot directly; ours sends an email and someone
    replies. Keep the HubSpot link (or embed it) if the client wants self-booking. **Done 2026-12-07:** "Book a demo" buttons now open the HubSpot scheduler (see below).
 3. Old leads land in the `audit_requests` table and HubSpot; ours land in an inbox only. If the client
-   works from that table or HubSpot, our route should also write there.
+   works from that table or HubSpot, our route should also write there. **Done 2026-12-09** (developer:
+   "whatever is doing related to book n demo nd offer free audit submission follow same method from old site"):
+   the old page's submit code does one thing, `supabase.from("audit_requests").insert({...})`, then shows
+   done or error (no edge function, no email, no HubSpot call; "resend" and "functions/v1" in its bundle are
+   supabase-js internals). Ours makes the same insert from our server (see "Saved like the old site" below).
+   "Book a demo" already matched (HubSpot scheduler, 2026-12-07).
 4. Not tested (it would mean reading the client's data): whether that table blocks public reads. Ask the
    client to confirm its row-level security, since the old page writes to it with a public key.
 
@@ -55,8 +60,22 @@ Checked on the old site's bundle (`/assets/index-U3QtsOph.js`, its zod schema an
 - Compare's form intro was about booking a walkthrough; it now reads "Test it on your own contracts." with
   the audit description. The homepage intro ("Tell us a little about your team…") is shared with the live
   site, so it stays until launch (CARRY-OVER).
-- Not changed: leads still go by email to `CONTACT_EMAIL_RECIPIENT`, not to the client's `audit_requests`
-  table (difference 3).
+- Not changed then: leads went by email to `CONTACT_EMAIL_RECIPIENT`, not to the client's `audit_requests`
+  table (difference 3, done 2026-12-09 below).
+
+## Saved like the old site (2026-12-09)
+- Same table, columns and values as the old page's insert: name, email, company, project_name,
+  contract_types (array of labels), tracking_method (label), notes (null when empty). Same success rule:
+  the visitor sees the thank-you only when the row is saved, otherwise "Something went wrong…".
+- Different transport, on purpose: our server makes the insert after the form's checks (Zod, honeypot, body
+  cap), not the visitor's browser, so a bot that skips our page can't use our site to write there, the
+  endpoint and key stay out of our bundle and no CSP change is needed.
+- The email to `CONTACT_EMAIL_RECIPIENT` stays as a copy ("add", not "replace"); its failure is only logged.
+- Switched on by two Vercel variables the developer enters from the client: `AUDIT_DB_URL` (the Lovable Cloud
+  project URL) and `AUDIT_DB_KEY` (its public anon key). Unset = email only, as before. Once set, every real
+  submission (including any test) is a real row in the client's table.
+- Still open (difference 4): the client should confirm the table's row-level security blocks public reads,
+  since both sites write to it with a public key.
 
 ## Buttons copied from the old site (2026-12-07, developer: "use their pattern for other buttons")
 Rule: a button gets the destination of its old-site counterpart. Old "Book a Demo", "Book a walkthrough"
