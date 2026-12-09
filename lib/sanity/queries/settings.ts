@@ -66,7 +66,17 @@ export const SETTINGS_QUERY = groq`
             openInNewTab
           }
         },
-        bottomText
+        bottomText,
+        compare {
+          info,
+          legalLinks[] {
+            _key,
+            label,
+            url,
+            openInNewTab
+          },
+          note
+        }
       }
     }
   }

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
 
-import { Footer } from "@/components/layout/footer";
+import { CompareFooter, Footer, FooterSwitch } from "@/components/layout/footer";
 import { HashLinkFallback } from "@/components/layout/hash-link-fallback";
 import { Header } from "@/components/layout/header";
 import { Spotlight } from "@/components/ui/spotlight";
@@ -76,7 +76,13 @@ export default async function RootLayout({
         <div className="site-main" id="main">
           {children}
         </div>
-        <Footer settings={settings} />
+        {/* The Compare page closes with the old site's short comparison footer (footer.newSite.compare). */}
+        <FooterSwitch
+          standard={<Footer settings={settings} />}
+          compare={
+            settings?.footer?.newSite?.compare?.note ? <CompareFooter content={settings.footer.newSite.compare} /> : undefined
+          }
+        />
         <Spotlight />
         <HashLinkFallback />
       </body>

@@ -81,6 +81,7 @@ old legal pages open in a new tab (like the old /compare "Book a walkthrough"); 
 | Footer: All articles, ISO search guide, Compare ContractPower | All Articles and ISO Search Guide to its resources page, /compare | /resources, /resources, /compare |
 | Privacy Policy, Terms of Use (footer, Resources column) | same | contractpower.ai/privacy-policy, /terms-of-use (old site's pages, new tab; must move here before launch) |
 | Footer email sales@contractpower.ai | same | mailto:sales@contractpower.ai |
+| Compare page footer (2026-12-09): Privacy Policy, Terms of Use | the old /compare footer's two links (its only links) | the old site's pages, new tab |
 | Not copied: Changelog, "All systems operational" | Changelog reopens its homepage; the status badge is fixed text | left out (no changelog page; no live status to show) |
 | Explore obligation tracking, Explore the workflow, Explore security, See it read a real contract, Bring a data room to your demo, Still deciding? Talk to us | See it extract… / See the Tracker… / See File Manager… / pricing / Contact us, all → #demo band | unchanged: our #demo form |
 

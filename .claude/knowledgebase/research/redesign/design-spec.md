@@ -646,6 +646,16 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   set there is no CTA button and no legal row (Privacy Policy and Terms of Use sit in Resources), as on the old
   site. Link map and what was left out (Changelog, "All systems operational"): scripts/content/footer.ts and
   research/redesign/forms-old-vs-new.md.
+- **As built (2026-12-09): the Compare page's own footer.** On /compare the site footer is replaced by the old
+  /compare page's short footer (CMS `footer.newSite.compare`): the company line "ContractPower · AI-powered
+  contract intelligence for renewable energy · 1602 Charro St, Encinitas, CA 92024 · bryan@contractpower.ai ·
+  contractpower.ai" (15/24 `text-2`, plain text as on the old page), then Caption `text-3` with "Privacy Policy ·
+  Terms of Use" (underlined links, old site's pages in a new tab) and the review and trademark note. `night-0`,
+  1px `line-1` top, padding 64/72 (48/56 below 1024), full container width.
+  Mechanism: the footer stays in the root layout; `FooterSwitch` (a client leaf reading `usePathname()`)
+  picks between the two server-rendered footers, so the server HTML already carries the right one, client
+  navigation swaps it, and the 404 keeps the site footer. (Moving the footer into each page would have dropped
+  it from the built-in 404.)
 
 ---
 

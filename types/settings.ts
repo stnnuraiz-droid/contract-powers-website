@@ -30,6 +30,12 @@ export interface Footer {
     email?: string;
     columns?: FooterColumn[];
     bottomText?: string;
+    /** The Compare page's short footer (the old site's comparison footer). */
+    compare?: {
+      info?: string;
+      legalLinks?: SanityLink[];
+      note?: string;
+    };
   };
 }
 

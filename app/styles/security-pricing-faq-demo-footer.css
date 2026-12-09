@@ -1191,6 +1191,41 @@ section#demo,
   color: var(--text-2);
   text-wrap: pretty;
 }
+/* Compare page footer (2026-12-09): the old site's short comparison footer, in our tokens. */
+.foot-cmp {
+  padding: 48px 0 56px;
+  background: var(--night-0);
+  border-top: 1px solid var(--line-1);
+}
+@media (min-width: 1024px) {
+  .foot-cmp {
+    padding: 64px 0 72px;
+  }
+}
+.foot-cmp .foot-cmp-info {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.foot-cmp .foot-cmp-note {
+  margin: 16px 0 0;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.foot-cmp .foot-cmp-link {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+  transition: color 160ms ease;
+}
+.foot-cmp .foot-cmp-link:hover {
+  color: var(--text-1);
+  text-decoration-color: currentColor;
+}
+
 /* New-site footer email (the old site's footer, 2026-12-09). */
 .foot .foot-email {
   display: inline-block;

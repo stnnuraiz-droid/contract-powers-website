@@ -1,3 +1,35 @@
+### 2026-12-09 10:56 (+05) — Compare page closes with the old site's comparison footer
+**What** On /compare the site footer is replaced by the old /compare page's short footer: "ContractPower ·
+AI-powered contract intelligence for renewable energy · 1602 Charro St, Encinitas, CA 92024 ·
+bryan@contractpower.ai · contractpower.ai", then "Privacy Policy · Terms of Use · This comparison was last
+reviewed on April 22, 2026. Vendor information is based on publicly available sources. Radian Digital and Power
+Factors are trademarks of their respective owners and are not affiliated with ContractPower. Corrections or
+feedback welcome at bryan@contractpower.ai." Words as on the old page (only the two legal names are links there;
+ours open the old site's pages in a new tab), drawn in our tokens. Every other page and the 404 keep the site
+footer.
+**Where** feature/redesign: components/layout/footer/compare-footer.tsx (new), footer-switch.tsx (new client
+leaf, usePathname), footer-link.tsx (FooterLink moved out of index.tsx to share it), index.tsx, app/layout.tsx,
+constants/site-links.ts (COMPARE_PATH), app/styles/security-pricing-faq-demo-footer.css (.foot-cmp), sanity
+schema footer.ts (newSite.compare: info, legalLinks, note), lib/sanity/queries/settings.ts, types/settings.ts,
+scripts/content/footer.ts (FOOTER_COMPARE), scripts/lib/sync-pages.ts (sets newSite.compare on its own path,
+because newSite already exists). Sanity dataset production: patch-pages --apply after a dry run (one mutation:
+footer.newSite.compare; new rev Em5Oy7K6OxBEh8zKDNlgjS); the live site's footer query does not read newSite.
+KB: design-spec §5.13 as-built, forms-old-vs-new.md, CARRY-OVER.
+**Why** Developer, on screenshots of both Compare pages: "when you click compare page from both side both
+comapres have diffrent footer then on that page use old one nd add the things nd design of old one into new
+one". Read on contractpower.ai/compare: its footer is cmp-foot (two paragraphs) after a "Next step" card.
+Not done: the old page's "Next step" card ("Book a walkthrough") was not brought back; our Compare page keeps
+the free audit form (changed on 2026-12-07 to the old site's audit form). Asked the developer.
+Decided: keep the footer in the layout and choose it with a client switch, not move it into each page, so the
+built-in 404 keeps its footer and the footer CSS stays where it was verified.
+**Verified** Gate green. Local build on localhost:3603: footer-check 24/24 (the site footer on /, /about,
+/free-audit, /resources; on /compare one footer, the old text exactly, no em dash, Privacy/Terms to the old
+pages in a new tab; with JavaScript off the server HTML already has the comparison footer and not the site
+footer; header link from home to Compare swaps it in, then About swaps it back; a 404 keeps the site footer;
+no overflow at 1440/1024/768/390 on /about and /compare; no page errors). links-check 61/61. 19-width scan
+clean on /compare. Screenshots at 1440 and 390 read back; the first had the lines capped at 960px and wrapping
+where the old page keeps the company line on one line, so the cap was removed.
+
 ### 2026-12-09 10:26 (+05) — Preview check: header label, pricing switch, FAQ, value icons, footer
 **What** The four pushes of the day checked on the Vercel preview (share link), nothing sent.
 **Where** Preview of feature/redesign at 191cdf6, 22c1457 and b6af09f; the live site (main) at

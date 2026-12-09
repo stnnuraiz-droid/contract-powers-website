@@ -115,6 +115,18 @@ export const footer = defineType({
         defineField({ name: "email", title: "Email", type: "string", description: "Shown under the description as a mail link." }),
         defineField({ name: "columns", title: "Link columns", type: "array", of: [footerColumn] }),
         defineField({ name: "bottomText", title: "Bottom text", type: "string" }),
+        defineField({
+          name: "compare",
+          title: "Compare page footer",
+          type: "object",
+          description: "The Compare page shows this short footer instead (the old site's comparison footer).",
+          options: { collapsible: true, collapsed: true },
+          fields: [
+            defineField({ name: "info", title: "Company line", type: "text", rows: 2, description: "Parts separated by \" · \"." }),
+            defineField({ name: "legalLinks", title: "Legal links", type: "array", of: [footerLink] }),
+            defineField({ name: "note", title: "Disclaimer", type: "text", rows: 4 }),
+          ],
+        }),
       ],
     }),
   ],

@@ -5,30 +5,16 @@ import logoWhite from "@/assets/brand/contractpower-logo-white.svg";
 import towersPhoto from "@/assets/photos/towers-sunset.jpg";
 import { ButtonLink } from "@/components/ui/button";
 import { GradedPhoto } from "@/components/ui/graded-photo";
-import { bookingUrl, footerLinkUrl, opensNewTab } from "@/lib/utils/site-links";
+import { bookingUrl } from "@/lib/utils/site-links";
 import type { Settings } from "@/types/settings";
+
+import { FooterLink } from "./footer-link";
+
+export { CompareFooter } from "./compare-footer";
+export { FooterSwitch } from "./footer-switch";
 
 interface FooterProps {
   settings: Settings | null;
-}
-
-interface FooterLinkProps {
-  label?: string;
-  url?: string;
-  newTab?: boolean;
-  className: string;
-}
-
-/** One footer link; placeholders take the old site's destination (lib/utils/site-links.ts). */
-function FooterLink({ label, url, newTab, className }: FooterLinkProps) {
-  const href = footerLinkUrl(label, url);
-  const blank = newTab || opensNewTab(href);
-  return (
-    <Link href={href} target={blank ? "_blank" : undefined} rel={blank ? "noopener noreferrer" : undefined} className={className}>
-      {label}
-      {blank ? <span className="sr-only"> (opens in a new tab)</span> : null}
-    </Link>
-  );
 }
 
 /**

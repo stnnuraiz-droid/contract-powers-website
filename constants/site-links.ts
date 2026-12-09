@@ -12,6 +12,9 @@ export const APP_LOGIN_URL = "https://app.contractpower.ai/login";
 /** The free obligation audit page (every "free audit" button on the old site opens it). */
 export const FREE_AUDIT_PATH = "/free-audit";
 
+/** The vendor comparison page; it closes with the old site's short comparison footer. */
+export const COMPARE_PATH = "/compare";
+
 /** The old site's footer "Contact" and "Careers". */
 export const SALES_EMAIL_URL = "mailto:sales@contractpower.ai";
 

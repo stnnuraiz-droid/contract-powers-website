@@ -10,7 +10,7 @@ import path from "node:path";
 
 import type { SanityClient } from "@sanity/client";
 
-import { FOOTER_NEW_SITE } from "../content/footer";
+import { FOOTER_COMPARE, FOOTER_NEW_SITE } from "../content/footer";
 import { buildPages, type HomeSections, type ImageRef, NAV_PAGE_LINKS, PAGE_IMAGES } from "../content/pages";
 
 interface SyncOptions {
@@ -51,7 +51,9 @@ export async function syncPages(client: SanityClient, { apply, replace }: SyncOp
   const pages = buildPages(images, homeSections);
   const existing = new Set(await client.fetch<string[]>(`*[_id in $ids]._id`, { ids: pages.map((p) => p._id) }));
   const nav = await client.fetch<{ pageLinks?: unknown[] } | null>(`*[_id == "navigation"][0]{ pageLinks }`);
-  const footer = await client.fetch<{ _id: string; newSite?: unknown } | null>(`*[_id == "footer"][0]{ _id, newSite }`);
+  const footer = await client.fetch<{ _id: string; newSite?: { compare?: unknown } } | null>(
+    `*[_id == "footer"][0]{ _id, newSite }`,
+  );
 
   for (const p of pages) {
     const action = !existing.has(p._id) ? "create" : replace ? "replace" : "skip (exists)";
@@ -59,6 +61,9 @@ export async function syncPages(client: SanityClient, { apply, replace }: SyncOp
   }
   console.log(`  navigation.pageLinks: ${nav?.pageLinks ? "skip (exists)" : "set"}`);
   console.log(`  footer.newSite: ${!footer ? "skip (no footer document)" : footer.newSite ? "skip (exists)" : "set"}`);
+  // Checked on its own: `newSite` already exists in the dataset, so its new `compare` part needs its own path.
+  const setCompare = Boolean(footer?.newSite && !footer.newSite.compare);
+  console.log(`  footer.newSite.compare: ${!footer?.newSite ? "with newSite" : setCompare ? "set" : "skip (exists)"}`);
   if (!apply) return;
 
   const tx = client.transaction();
@@ -68,6 +73,7 @@ export async function syncPages(client: SanityClient, { apply, replace }: SyncOp
   }
   if (!nav?.pageLinks) tx.patch("navigation", (patch) => patch.setIfMissing({ pageLinks: NAV_PAGE_LINKS }));
   if (footer && !footer.newSite) tx.patch("footer", (patch) => patch.setIfMissing({ newSite: FOOTER_NEW_SITE }));
+  if (setCompare) tx.patch("footer", (patch) => patch.setIfMissing({ "newSite.compare": FOOTER_COMPARE }));
   const result = await tx.commit();
   console.log(`  Applied (${result.results.length} mutations).`);
 }

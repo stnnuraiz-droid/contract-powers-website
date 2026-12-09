@@ -32,6 +32,20 @@ const column = (key: string, heading: string, links: ReturnType<typeof link>[]) 
   links,
 });
 
+/**
+ * The Compare page's footer (`footer.newSite.compare`, 2026-12-09): the old /compare page closes
+ * with this short footer instead of the site footer. Words as on the old page; only Privacy Policy and
+ * Terms of Use are links there (the email and the domain are plain text).
+ */
+export const FOOTER_COMPARE = {
+  info: "ContractPower · AI-powered contract intelligence for renewable energy · 1602 Charro St, Encinitas, CA 92024 · bryan@contractpower.ai · contractpower.ai",
+  legalLinks: [
+    link("privacy", "Privacy Policy", PRIVACY_POLICY_URL, true),
+    link("terms", "Terms of Use", TERMS_OF_USE_URL, true),
+  ],
+  note: "This comparison was last reviewed on April 22, 2026. Vendor information is based on publicly available sources. Radian Digital and Power Factors are trademarks of their respective owners and are not affiliated with ContractPower. Corrections or feedback welcome at bryan@contractpower.ai.",
+};
+
 export const FOOTER_NEW_SITE = {
   description:
     "AI-powered contract intelligence built specifically for renewable energy asset managers, developers, and their advisors.",
@@ -58,4 +72,5 @@ export const FOOTER_NEW_SITE = {
     ]),
   ],
   bottomText: "© 2026 ContractPower, Inc. All rights reserved. · Built by a renewable energy veteran who lived the problem.",
+  compare: FOOTER_COMPARE,
 };
