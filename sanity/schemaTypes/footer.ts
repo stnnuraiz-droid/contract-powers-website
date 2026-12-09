@@ -30,7 +30,33 @@ const footerLink = defineArrayMember({
   },
 });
 
-/** Singleton: the dark footer (Figma 82:921; fixed document id `footer`). */
+const footerColumn = defineArrayMember({
+  type: "object",
+  name: "footerColumn",
+  fields: [
+    defineField({
+      name: "heading",
+      title: "Heading",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "links",
+      title: "Links",
+      type: "array",
+      of: [footerLink],
+    }),
+  ],
+  preview: {
+    select: { title: "heading" },
+  },
+});
+
+/**
+ * Singleton: the dark footer (Figma 82:921; fixed document id `footer`).
+ * "New site footer" (2026-12-09, the old site's footer) is read only by the
+ * redesign; the live site's query reads the other fields.
+ */
 export const footer = defineType({
   name: "footer",
   title: "Footer",
@@ -64,29 +90,7 @@ export const footer = defineType({
       name: "columns",
       title: "Link columns",
       type: "array",
-      of: [
-        defineArrayMember({
-          type: "object",
-          name: "footerColumn",
-          fields: [
-            defineField({
-              name: "heading",
-              title: "Heading",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "links",
-              title: "Links",
-              type: "array",
-              of: [footerLink],
-            }),
-          ],
-          preview: {
-            select: { title: "heading" },
-          },
-        }),
-      ],
+      of: [footerColumn],
     }),
     defineField({
       name: "bottomText",
@@ -99,6 +103,19 @@ export const footer = defineType({
       title: "Legal links",
       type: "array",
       of: [footerLink],
+    }),
+    defineField({
+      name: "newSite",
+      title: "New site footer",
+      type: "object",
+      description: "When set, the new site shows this footer (no button; legal links sit in a column). The live site still shows the fields above.",
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        defineField({ name: "description", title: "Brand description", type: "text", rows: 3 }),
+        defineField({ name: "email", title: "Email", type: "string", description: "Shown under the description as a mail link." }),
+        defineField({ name: "columns", title: "Link columns", type: "array", of: [footerColumn] }),
+        defineField({ name: "bottomText", title: "Bottom text", type: "string" }),
+      ],
     }),
   ],
   preview: {

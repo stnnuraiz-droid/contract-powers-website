@@ -69,16 +69,19 @@ old legal pages open in a new tab (like the old /compare "Book a walkthrough"); 
 | New-site button (where) | Old-site counterpart | Now goes to |
 |---|---|---|
 | Get a demo (header and phone menu; label changed 2026-12-09 from "Book a demo") | Get a Demo → (header; old link: its #demo band, which offers "Claim your free audit" and "Book a Demo") | HubSpot scheduler (new tab) |
-| Book a demo (hero, audit band, footer CTA, footer "Book a Demo", About hero) | Book a Demo → | HubSpot scheduler (new tab) |
+| Book a demo (hero, audit band, About hero; the footer CTA and footer "Book a Demo" until 2026-12-09) | Book a Demo → | HubSpot scheduler (new tab) |
 | Get started, Start free trial, Talk to sales (pricing plans; until 2026-12-09 "Book a demo" to HubSpot) | Get Started, Start Free Trial, Talk to Sales (all to its #demo band) | our #demo form, which links to HubSpot (same tab) |
 | Book a walkthrough (Compare hero, tour: Executive dashboard) | Book a walkthrough → (/compare) | HubSpot scheduler (new tab) |
 | See the risk matrix in a demo (diligence) | See the Risk Matrix in Action → | HubSpot scheduler (new tab) |
 | Or start with a free obligation audit (hero), Claim your free audit (audit band), Check your list with a free audit (tour: Tracker) | Get a free obligation audit / Claim your free audit → / Not sure your list is complete? | /free-audit |
 | Claim your free audit (on /free-audit) | Claim your free audit → (#audit-form) | the form on the page, "Free audit" picked |
-| Log in (header, menu, footer) | Sign In | app.contractpower.ai/login (same tab) |
-| Contact (footer) | Contact | mailto:sales@contractpower.ai |
-| Privacy Policy, Terms of Use (footer) | same | contractpower.ai/privacy-policy, /terms-of-use (old site's pages, new tab; must move here before launch) |
-| Resources (footer) | All Articles | /resources (was #platform) |
+| Log in (header, menu) | Sign In | app.contractpower.ai/login (same tab) |
+| Footer, from 2026-12-09 the old site's columns: Features, Pricing, Security, Integrations | same (#features, #pricing, #about, #features) | #features, #pricing, #security, #security (our Security + Integrations section) |
+| Footer: About us, Blog, Careers, Contact | About Us #about, Blog #blog, Careers and Contact to the sales mailbox | /about, /resources, mailto:sales@contractpower.ai (both) |
+| Footer: All articles, ISO search guide, Compare ContractPower | All Articles and ISO Search Guide to its resources page, /compare | /resources, /resources, /compare |
+| Privacy Policy, Terms of Use (footer, Resources column) | same | contractpower.ai/privacy-policy, /terms-of-use (old site's pages, new tab; must move here before launch) |
+| Footer email sales@contractpower.ai | same | mailto:sales@contractpower.ai |
+| Not copied: Changelog, "All systems operational" | Changelog reopens its homepage; the status badge is fixed text | left out (no changelog page; no live status to show) |
 | Explore obligation tracking, Explore the workflow, Explore security, See it read a real contract, Bring a data room to your demo, Still deciding? Talk to us | See it extract… / See the Tracker… / See File Manager… / pricing / Contact us, all → #demo band | unchanged: our #demo form |
 
 Where each link lives: links only the redesign renders (diligence, feature tour, audit band, the hero's

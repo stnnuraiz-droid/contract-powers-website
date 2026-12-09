@@ -638,6 +638,14 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - 1024: link columns cols 6–12.
   - 768: logo block full width, then 3 columns.
   - 390: stacked; CTA full width; link columns 2-up (the third wraps); bottom bar stacked, left-aligned; band 200 tall.
+- **As built (2026-12-09): the old site's footer.** CMS `footer.newSite` (new-site field; the live site still reads
+  the fields above) holds the old footer: description "AI-powered contract intelligence built specifically for
+  renewable energy asset managers, developers, and their advisors.", the email sales@contractpower.ai (Body S
+  `text-3`, 16px under it, a mail link), columns Product / Company / Resources, and the bottom line "© 2026
+  ContractPower, Inc. All rights reserved. · Built by a renewable energy veteran who lived the problem." With it
+  set there is no CTA button and no legal row (Privacy Policy and Terms of Use sit in Resources), as on the old
+  site. Link map and what was left out (Changelog, "All systems operational"): scripts/content/footer.ts and
+  research/redesign/forms-old-vs-new.md.
 
 ---
 

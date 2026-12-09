@@ -1,3 +1,33 @@
+### 2026-12-09 10:20 (+05) — Footer matches the old site's
+**What** The redesign footer now carries the old contractpower.ai footer: its description ("AI-powered contract
+intelligence built specifically for renewable energy asset managers, developers, and their advisors."), the
+email sales@contractpower.ai under it, three columns (Product: Features, Pricing, Security, Integrations;
+Company: About us, Blog, Careers, Contact; Resources: All articles, ISO search guide, Compare ContractPower,
+Privacy Policy, Terms of Use) and the bottom line "© 2026 ContractPower, Inc. All rights reserved. · Built by a
+renewable energy veteran who lived the problem." Like the old footer it has no button and no separate legal row;
+our "Book a demo" button and "Get started" column (Book a Demo, Log in) are gone from it (the header keeps both).
+Each link goes to our equivalent: #features, #pricing, #security (Security and Integrations: our Security +
+Integrations section), /about, /resources (Blog, All articles, ISO search guide), the sales mailbox (Careers,
+Contact, as on the old site), /compare, and the old site's legal pages in a new tab.
+**Where** feature/redesign: components/layout/footer/index.tsx, app/styles/security-pricing-faq-demo-footer.css
+(.foot-email), sanity/schemaTypes/footer.ts (object "New site footer" = newSite), lib/sanity/queries/settings.ts,
+types/settings.ts, scripts/content/footer.ts (new; content and link map), scripts/lib/sync-pages.ts +
+patch-pages.ts (set footer.newSite only if missing). Sanity dataset production: patch-pages --apply after a dry
+run (one mutation: footer.newSite set; pages and navigation skipped). The live site's footer query lists its
+fields and has no spread (checked on origin/main), so it does not read newSite; its footer is unchanged. KB:
+design-spec §5.13 as-built, forms-old-vs-new.md button map, CARRY-OVER launch item.
+**Why** Developer, on screenshots of both footers: "compare nd match them as well nd add in new site".
+Not done: "Changelog" (the old link just reopens its homepage; there is no changelog page) and the "All systems
+operational" badge (fixed text on the old site, not tied to a real status check, so it would show
+"operational" during an outage) were left out. "ISO search guide" goes to /resources, as the old one goes to its
+resources page; there is no guide page yet.
+**Verified** Gate green. Local build on localhost:3603: footer-check 16/16 (the three columns, description,
+email link, bottom line, no button or legal row, no em dash on /, /about, /compare, /free-audit, /resources;
+from /about the footer "Pricing" lands on the homepage pricing section after the smooth scroll; no overflow at
+1440/1024/768/390; no page errors). links-check 59/59 with the 13 footer links. Screenshots at 1440 and 390 read
+back. Wrong turn: the first cross-page check read the scroll position at 1.2 s, before the ~18,000px smooth
+scroll had finished; the header's own Pricing link behaves the same, so the check now waits 3.5 s.
+
 ### 2026-12-09 10:08 (+05) — Pricing switch and button wording, the old site's FAQ, value icons
 **What** Three old-site matches on the redesign. (1) Pricing: the Monthly / Annual switch with a "Save 20%" chip
 above the plans, Annual first. Monthly shows Lite $625 and Base $2,750 with "per month · cancel anytime";

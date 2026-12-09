@@ -1191,6 +1191,17 @@ section#demo,
   color: var(--text-2);
   text-wrap: pretty;
 }
+/* New-site footer email (the old site's footer, 2026-12-09). */
+.foot .foot-email {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.foot .foot-email:hover {
+  color: var(--text-1);
+}
 .foot .foot-cta {
   width: 100%;
   margin-top: 32px;

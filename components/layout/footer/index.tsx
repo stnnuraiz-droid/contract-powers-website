@@ -35,11 +35,16 @@ function FooterLink({ label, url, newTab, className }: FooterLinkProps) {
  * Footer: logo, CMS columns and CTA, then a towers photo band that fades in from
  * the top, with the legal bar overlaid on its lower edge. The logo is always the
  * mandated SVG at its native 161×59.
+ * With the new-site footer set (the old site's footer, 2026-12-09): its description,
+ * email, columns and bottom line; no button, and the legal links sit in a column.
  */
 export function Footer({ settings }: FooterProps) {
   const footer = settings?.footer;
-  const columns = footer?.columns ?? [];
-  const legalLinks = footer?.legalLinks ?? [];
+  const site = footer?.newSite?.columns?.length ? footer.newSite : undefined;
+  const columns = site?.columns ?? footer?.columns ?? [];
+  const legalLinks = site ? [] : (footer?.legalLinks ?? []);
+  const description = site ? site.description : footer?.brandDescription;
+  const bottomText = site ? site.bottomText : footer?.bottomText;
 
   return (
     <footer className="foot theme-island">
@@ -49,8 +54,13 @@ export function Footer({ settings }: FooterProps) {
             <Link href="/" aria-label="ContractPower, home" className="foot-logo">
               <Image src={logoWhite} alt="ContractPower" width={161} height={59} />
             </Link>
-            {footer?.brandDescription ? <p className="foot-desc">{footer.brandDescription}</p> : null}
-            {footer?.ctaLabel && footer?.ctaUrl ? (
+            {description ? <p className="foot-desc">{description}</p> : null}
+            {site?.email ? (
+              <a href={`mailto:${site.email}`} className="foot-email t-body-s">
+                {site.email}
+              </a>
+            ) : null}
+            {!site && footer?.ctaLabel && footer?.ctaUrl ? (
               <ButtonLink href={bookingUrl(footer.ctaUrl)} variant="primary" size="md" className="foot-cta">
                 {footer.ctaLabel}
               </ButtonLink>
@@ -85,7 +95,7 @@ export function Footer({ settings }: FooterProps) {
         <div aria-hidden="true" className="foot-scrim" />
         <div className="foot-bar">
           <div className="container-x foot-bar-inner">
-            {footer?.bottomText ? <p className="t-caption">{footer.bottomText}</p> : <span />}
+            {bottomText ? <p className="t-caption">{bottomText}</p> : <span />}
             {legalLinks.length > 0 ? (
               <ul className="foot-legal">
                 {legalLinks.map((link) => (

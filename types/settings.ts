@@ -24,6 +24,13 @@ export interface Footer {
   columns?: FooterColumn[];
   bottomText?: string;
   legalLinks?: Array<Pick<SanityLink, "_key" | "label" | "url">>;
+  /** New site only (the old site's footer, 2026-12-09); the live site reads the fields above. */
+  newSite?: {
+    description?: string;
+    email?: string;
+    columns?: FooterColumn[];
+    bottomText?: string;
+  };
 }
 
 export interface Settings {

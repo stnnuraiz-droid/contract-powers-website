@@ -3,8 +3,8 @@
  * header's page links, without touching anything the live site renders:
  *   · page documents are created only if missing (--replace overwrites ONLY
  *     these four page documents), kept out of the sitemap and search;
- *   · `navigation.pageLinks` is set only if missing (the live site's query
- *     does not read it);
+ *   · `navigation.pageLinks` and `footer.newSite` are set only if missing
+ *     (the live site's queries do not read them);
  *   · page photos are uploaded once (re-used by filename).
  * Content: scripts/content/pages.ts. Logic: scripts/lib/sync-pages.ts.
  *

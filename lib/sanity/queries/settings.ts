@@ -52,6 +52,21 @@ export const SETTINGS_QUERY = groq`
         _key,
         label,
         url
+      },
+      newSite {
+        description,
+        email,
+        columns[] {
+          _key,
+          heading,
+          links[] {
+            _key,
+            label,
+            url,
+            openInNewTab
+          }
+        },
+        bottomText
       }
     }
   }

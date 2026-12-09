@@ -1,14 +1,16 @@
 /**
- * Writes the pages beyond home (About, Resources, Compare, Free audit) and the
- * header's page links. Shared by `patch-pages.ts` (CLI, append-only) and
- * `seed-home.ts` (full seed). Only these four page documents and
- * `navigation.pageLinks` are ever written; nothing the live site renders.
+ * Writes the pages beyond home (About, Resources, Compare, Free audit), the
+ * header's page links and the new-site footer. Shared by `patch-pages.ts` (CLI,
+ * append-only) and `seed-home.ts` (full seed). Only these four page documents,
+ * `navigation.pageLinks` and `footer.newSite` are ever written; nothing the
+ * live site renders.
  */
 import { createReadStream, existsSync } from "node:fs";
 import path from "node:path";
 
 import type { SanityClient } from "@sanity/client";
 
+import { FOOTER_NEW_SITE } from "../content/footer";
 import { buildPages, type HomeSections, type ImageRef, NAV_PAGE_LINKS, PAGE_IMAGES } from "../content/pages";
 
 interface SyncOptions {
@@ -49,12 +51,14 @@ export async function syncPages(client: SanityClient, { apply, replace }: SyncOp
   const pages = buildPages(images, homeSections);
   const existing = new Set(await client.fetch<string[]>(`*[_id in $ids]._id`, { ids: pages.map((p) => p._id) }));
   const nav = await client.fetch<{ pageLinks?: unknown[] } | null>(`*[_id == "navigation"][0]{ pageLinks }`);
+  const footer = await client.fetch<{ _id: string; newSite?: unknown } | null>(`*[_id == "footer"][0]{ _id, newSite }`);
 
   for (const p of pages) {
     const action = !existing.has(p._id) ? "create" : replace ? "replace" : "skip (exists)";
     console.log(`  ${p._id} (/${p.slug.current}): ${action}, ${p.sections.length} sections`);
   }
   console.log(`  navigation.pageLinks: ${nav?.pageLinks ? "skip (exists)" : "set"}`);
+  console.log(`  footer.newSite: ${!footer ? "skip (no footer document)" : footer.newSite ? "skip (exists)" : "set"}`);
   if (!apply) return;
 
   const tx = client.transaction();
@@ -63,6 +67,7 @@ export async function syncPages(client: SanityClient, { apply, replace }: SyncOp
     else if (replace) tx.createOrReplace(p);
   }
   if (!nav?.pageLinks) tx.patch("navigation", (patch) => patch.setIfMissing({ pageLinks: NAV_PAGE_LINKS }));
+  if (footer && !footer.newSite) tx.patch("footer", (patch) => patch.setIfMissing({ newSite: FOOTER_NEW_SITE }));
   const result = await tx.commit();
   console.log(`  Applied (${result.results.length} mutations).`);
 }
