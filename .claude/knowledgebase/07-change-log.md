@@ -1,3 +1,15 @@
+### 2026-12-09 10:26 (+05) — Preview check: header label, pricing switch, FAQ, value icons, footer
+**What** The four pushes of the day checked on the Vercel preview (share link), nothing sent.
+**Where** Preview of feature/redesign at 191cdf6, 22c1457 and b6af09f; the live site (main) at
+contract-powers-website.vercel.app.
+**Why** Each change is reported done only after the real check (CLAUDE.md §7).
+**Verified** 191cdf6: links-check 52/52 (header and phone menu "Get a demo" to HubSpot, hero keeps "Book a
+demo"). 22c1457: pricing-faq-values 28/28 and links-check 52/52. b6af09f: footer-check 16/16 and links-check
+59/59. Live homepage fetched afterwards: old footer description and columns (PLATFORM, GET STARTED), old FAQ
+("Which contracts can I upload?"), $2,200 with no $2,750 or "Save 20%", no "Get a demo" or "Get started":
+unchanged. Wrong turn: the first preview run of the new phone check opened a fresh browser context without the
+share cookie and hit Vercel's login; it now reuses the shared context.
+
 ### 2026-12-09 10:20 (+05) — Footer matches the old site's
 **What** The redesign footer now carries the old contractpower.ai footer: its description ("AI-powered contract
 intelligence built specifically for renewable energy asset managers, developers, and their advisors."), the
