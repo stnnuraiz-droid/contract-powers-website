@@ -5,7 +5,8 @@
  *   · new section types are appended at the END of `sections[]` (the live
  *     site skips unknown types, and appending keeps its numbering intact);
  *   · new fields are set on existing sections only where missing (the live
- *     site's query does not read them);
+ *     site's query does not read them); the same for new fields on existing
+ *     array items (NEW_ITEM_FIELDS, e.g. the pricing plans), matched by _key;
  *   · --refresh=<type>[,<type>] rewrites an already appended section of a NEW
  *     type (the live site never renders those) with the current content;
  *     any other type is refused;
@@ -23,7 +24,7 @@
 import { createClient } from "@sanity/client";
 import { config as loadEnv } from "dotenv";
 
-import { NEW_FIELDS, NEW_SECTIONS } from "./content/home-additions";
+import { NEW_FIELDS, NEW_ITEM_FIELDS, NEW_SECTIONS } from "./content/home-additions";
 
 loadEnv({ path: ".env.local" });
 
@@ -77,11 +78,24 @@ async function run() {
 
   const setIfMissing: Record<string, unknown> = {};
   for (const section of page.sections) {
-    const fields = NEW_FIELDS[section._type];
-    if (!fields) continue;
-    for (const [name, value] of Object.entries(fields)) {
+    for (const [name, value] of Object.entries(NEW_FIELDS[section._type] ?? {})) {
       if (section[name] === undefined || section[name] === null) {
         setIfMissing[`sections[_key=="${section._key}"].${name}`] = value;
+      }
+    }
+    for (const [arrayField, byKey] of Object.entries(NEW_ITEM_FIELDS[section._type] ?? {})) {
+      const items = (section[arrayField] ?? []) as RawSection[];
+      for (const [itemKey, itemFields] of Object.entries(byKey)) {
+        const target = items.find((candidate) => candidate._key === itemKey);
+        if (!target) {
+          console.warn(`  No ${arrayField} item with _key "${itemKey}" in ${section._type}; skipped.`);
+          continue;
+        }
+        for (const [name, value] of Object.entries(itemFields)) {
+          if (target[name] === undefined || target[name] === null) {
+            setIfMissing[`sections[_key=="${section._key}"].${arrayField}[_key=="${itemKey}"].${name}`] = value;
+          }
+        }
       }
     }
   }

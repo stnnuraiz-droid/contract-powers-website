@@ -556,6 +556,19 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - 1280: padding 32.
   - 1024: padding 24, price 48.
   - 768 and 390: three separate stacked cards (gap 16, radius 16), no overhang, highlighted keeps its edge and glow; price 44 at 390.
+- **As built (2026-12-09): the old site's Monthly / Annual switch and button wording.**
+  - Centred row 40px under the intro: "Monthly" · switch · "Annual" · chip "Save 20%" (CMS `monthlyLabel`,
+    `annualLabel`, `saveLabel`). The switch is a `<button role="switch">` (48×28 pill; off: `input` with a
+    `line-strong` border; on: `current` with an `on-current` knob), named by the Annual label and the chip.
+    Annual is on first, as on the old site and as the server renders it.
+  - Each plan renders both values (`price`/`period` and the new `monthlyPrice`/`monthlyPeriod`); the client
+    wrapper `pricing-billing.tsx` sets `data-billing` and CSS shows one. A plan without a monthly price
+    (Enterprise, annual contract only on the old site too) looks the same in both positions.
+  - Monthly: Lite $625, Base $2,750 (the annual price is 20% off), note "per month · cancel anytime" (old site:
+    "Billed monthly · cancel anytime"; shortened so the note stays one line and rows stay level).
+  - Buttons: CMS `buttonLabel` "Get started", "Start free trial", "Talk to sales" (the old site's wording, our
+    sentence case) to `#demo`, the form with the "Book a demo" link, as the old buttons went to its #demo band.
+    The shared `cta.label` ("Book a demo") stays for the live site.
 
 ### 5.11 §08 FAQ (CMS `faqSection`)
 
@@ -573,6 +586,10 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   - **Focus-visible:** outline on the summary, radius 8.
 - **Responsive:**
   - <1024: stacked, not sticky; the list is full width.
+- **As built (2026-12-09): the old site's questions.** CMS `questions` (new-site field; the live site still reads
+  `items`) holds the old site's seven questions and answers in its order, word for word except em dashes, plus
+  "Are answers linked to the source?" written to the same length. The component prefers `questions`; the
+  FAQPage JSON-LD uses the same list. Indexes run 01–08.
   - 390: grid `36px 1fr 32px`, question 18/24.
 
 ### 5.12 §09 Demo form (CMS `demoFormSection`, id `#demo`)

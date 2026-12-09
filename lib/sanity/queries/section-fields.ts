@@ -195,15 +195,26 @@ export const SECTION_FIELDS = groq`
         label,
         url
       },
-      highlighted
+      highlighted,
+      monthlyPrice,
+      monthlyPeriod,
+      buttonLabel
     },
-    footnote
+    footnote,
+    monthlyLabel,
+    annualLabel,
+    saveLabel
   },
   _type == "faqSection" => {
     eyebrow,
     heading,
     intro,
     items[] {
+      _key,
+      question,
+      answer
+    },
+    questions[] {
       _key,
       question,
       answer

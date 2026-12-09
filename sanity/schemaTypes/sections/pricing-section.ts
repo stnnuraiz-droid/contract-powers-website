@@ -5,11 +5,22 @@ import { ctaField } from "../shared/cta-field";
 /**
  * 09 / Annual plan pricing (Figma 82:890): heading, intro, three
  * CP02 / Pricing Cards (one highlighted) and a footnote.
+ * Fields marked "(new site)" are read only by the redesign (2026-12-09): the
+ * old site's Monthly / Annual switch and its button wording. The live site's
+ * query does not read them.
  */
 export const pricingSection = defineType({
   name: "pricingSection",
   title: "Pricing",
   type: "object",
+  fieldsets: [
+    {
+      name: "billing",
+      title: "Monthly / Annual switch (new site)",
+      description: "Shown above the plans when a plan has a monthly price. Annual is selected first.",
+      options: { collapsible: true, collapsed: false },
+    },
+  ],
   fields: [
     defineField({
       name: "heading",
@@ -54,6 +65,24 @@ export const pricingSection = defineType({
               initialValue: false,
               description: "Teal border, lighter card and an outlined button (Figma: Base).",
             }),
+            defineField({
+              name: "monthlyPrice",
+              title: "Monthly price (new site)",
+              type: "string",
+              description: "Shown when the switch is on Monthly, e.g. $625. Leave empty to show the price above in both positions.",
+            }),
+            defineField({
+              name: "monthlyPeriod",
+              title: "Monthly billing note (new site)",
+              type: "string",
+              description: "e.g. per month · cancel anytime",
+            }),
+            defineField({
+              name: "buttonLabel",
+              title: "Button label (new site)",
+              type: "string",
+              description: "The new site shows this instead of the Button label, e.g. Get started. The link stays the Button URL.",
+            }),
           ],
           preview: {
             select: { title: "name", subtitle: "price", highlighted: "highlighted" },
@@ -70,6 +99,9 @@ export const pricingSection = defineType({
       type: "string",
       description: "Small line under the cards (trial terms).",
     }),
+    defineField({ name: "monthlyLabel", title: "Monthly label", type: "string", fieldset: "billing", initialValue: "Monthly" }),
+    defineField({ name: "annualLabel", title: "Annual label", type: "string", fieldset: "billing", initialValue: "Annual" }),
+    defineField({ name: "saveLabel", title: "Saving badge", type: "string", fieldset: "billing", initialValue: "Save 20%" }),
   ],
   preview: {
     select: { title: "heading" },

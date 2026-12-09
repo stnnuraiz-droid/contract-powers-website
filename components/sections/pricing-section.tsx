@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils/cn";
 import { bookingUrl } from "@/lib/utils/site-links";
 import type { PricingPlan, PricingSection } from "@/types/sections";
 
+import { PricingBilling } from "./pricing-billing";
+
 interface PricingSectionProps {
   section: PricingSection;
   number?: number;
@@ -36,8 +38,25 @@ function CapacityMeter({ lit, tier, tiers }: { lit: number; tier: number; tiers:
   );
 }
 
+/** Annual and Monthly values side by side; the billing switch shows one (CSS). One value when they match. */
+function BillingValue({ annual, monthly }: { annual?: string; monthly?: string }) {
+  if (!monthly || monthly === annual) return <>{annual}</>;
+  return (
+    <>
+      <span className="price-annual">{annual}</span>
+      <span className="price-monthly">{monthly}</span>
+    </>
+  );
+}
+
 function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; count: number }) {
   const highlighted = Boolean(plan.highlighted);
+  // A plan with a monthly price shows its own note on Monthly; without one (Enterprise) the card stays the same.
+  const monthlyPeriod = plan.monthlyPrice ? (plan.monthlyPeriod ?? plan.period) : undefined;
+  // The old site's wording ("Get started"…) went to its #demo band, like ours: the CMS URL as is.
+  // Without it, "Book a demo" keeps the HubSpot scheduler.
+  const ctaLabel = plan.buttonLabel ?? plan.cta?.label;
+  const ctaHref = plan.cta?.url ? (plan.buttonLabel ? plan.cta.url : bookingUrl(plan.cta.url)) : undefined;
   return (
     <article
       className={cn("price-cell", highlighted && "is-hl", index === 0 && "is-first", index === count - 1 && "is-last")}
@@ -53,8 +72,16 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
         ) : null}
       </div>
 
-      {plan.price ? <p className="t-num-l price-amount text-[var(--text-1)]">{plan.price}</p> : null}
-      {plan.period ? <p className="t-body-s price-period text-[var(--text-3)]">{plan.period}</p> : null}
+      {plan.price ? (
+        <p className="t-num-l price-amount text-[var(--text-1)]">
+          <BillingValue annual={plan.price} monthly={plan.monthlyPrice} />
+        </p>
+      ) : null}
+      {plan.period ? (
+        <p className="t-body-s price-period text-[var(--text-3)]">
+          <BillingValue annual={plan.period} monthly={monthlyPeriod} />
+        </p>
+      ) : null}
 
       <CapacityMeter lit={litSegments(index, count)} tier={index + 1} tiers={count} />
 
@@ -82,10 +109,10 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
         </ul>
       ) : null}
 
-      {plan.cta?.label && plan.cta?.url ? (
+      {ctaLabel && ctaHref ? (
         <div className="price-cta">
-          <ButtonLink href={bookingUrl(plan.cta.url)} variant={highlighted ? "primary" : "secondary"} size="lg" className="w-full">
-            {plan.cta.label}
+          <ButtonLink href={ctaHref} variant={highlighted ? "primary" : "secondary"} size="lg" className="w-full">
+            {ctaLabel}
           </ButtonLink>
         </div>
       ) : null}
@@ -93,13 +120,28 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
   );
 }
 
+function PlanGrid({ plans }: { plans: PricingPlan[] }) {
+  return (
+    <div className="price-grid" style={{ ["--n" as string]: plans.length }} data-reveal>
+      {plans.map((plan, i) => (
+        <PlanCell key={plan._key} plan={plan} index={i} count={plans.length} />
+      ))}
+    </div>
+  );
+}
+
 /**
  * §07 Pricing (design-spec §5.10): one joined container, the highlighted plan
  * raised out of it with an energized top edge. Name rows, price baselines and
- * CTAs share the same y in every cell.
+ * CTAs share the same y in every cell. When a plan has a monthly price, the
+ * old site's Monthly / Annual switch sits above the plans (Annual first).
  */
 export function PricingSectionComponent({ section, number }: PricingSectionProps) {
   const plans = (section.plans ?? []).filter((plan) => plan.name);
+  const billing =
+    section.monthlyLabel && section.annualLabel && plans.some((plan) => plan.monthlyPrice)
+      ? { monthly: section.monthlyLabel, annual: section.annualLabel, save: section.saveLabel }
+      : null;
   const facts = section.footnote
     ?.split(" · ")
     .map((part) => part.trim())
@@ -124,12 +166,12 @@ export function PricingSectionComponent({ section, number }: PricingSectionProps
           ) : null}
         </div>
 
-        {plans.length > 0 ? (
-          <div className="price-grid" style={{ ["--n" as string]: plans.length }} data-reveal>
-            {plans.map((plan, i) => (
-              <PlanCell key={plan._key} plan={plan} index={i} count={plans.length} />
-            ))}
-          </div>
+        {plans.length > 0 && billing ? (
+          <PricingBilling labels={billing}>
+            <PlanGrid plans={plans} />
+          </PricingBilling>
+        ) : plans.length > 0 ? (
+          <PlanGrid plans={plans} />
         ) : null}
 
         {facts && facts.length > 0 ? (

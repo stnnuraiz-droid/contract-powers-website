@@ -70,12 +70,15 @@ export interface StorySection extends SectionBase {
   stats?: { _key: string; value?: string; label?: string }[];
 }
 
+/** Value card icons (the old site's four value emoji, redrawn). */
+export type ValueIcon = "target" | "lock" | "bolt" | "handshake";
+
 /** Company principles. */
 export interface ValuesSection extends SectionBase {
   _type: "valuesSection";
   eyebrow?: string;
   heading?: string;
-  values?: { _key: string; title?: string; description?: string }[];
+  values?: { _key: string; title?: string; description?: string; icon?: ValueIcon }[];
 }
 
 /** Articles + LinkedIn. */

@@ -29,6 +29,7 @@ export type {
   RiskTone,
   StorySection,
   TableSection,
+  ValueIcon,
   ValuesSection,
 } from "./sections-extra";
 
@@ -218,6 +219,8 @@ export interface FaqSection extends SectionBase {
   heading?: string;
   intro?: string;
   items?: FaqItem[];
+  /** New site only: the old site's questions; shown instead of `items` when set. */
+  questions?: FaqItem[];
 }
 
 export interface PricingPlan {
@@ -229,6 +232,11 @@ export interface PricingPlan {
   features?: string[];
   cta?: SectionCta;
   highlighted?: boolean;
+  /** New site only (the live site reads none of these): the Monthly side of the billing switch. */
+  monthlyPrice?: string;
+  monthlyPeriod?: string;
+  /** New site only: the old site's button wording; the live site still shows `cta.label`. */
+  buttonLabel?: string;
 }
 
 /** 09 / Annual plan pricing (Figma 82:890). */
@@ -238,6 +246,10 @@ export interface PricingSection extends SectionBase {
   intro?: string;
   plans?: PricingPlan[];
   footnote?: string;
+  /** New site only: the Monthly / Annual switch (shown when a plan has a monthly price). */
+  monthlyLabel?: string;
+  annualLabel?: string;
+  saveLabel?: string;
 }
 
 export type AssuranceIcon = "soc2" | "noTraining" | "roles" | "sso";

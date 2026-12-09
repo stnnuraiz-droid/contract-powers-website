@@ -50,7 +50,7 @@ export const EXTRA_SECTION_FIELDS = groq`
   _type == "valuesSection" => {
     eyebrow,
     heading,
-    values[] { _key, title, description }
+    values[] { _key, title, description, icon }
   },
   _type == "resourcesSection" => {
     eyebrow,

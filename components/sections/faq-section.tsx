@@ -15,7 +15,9 @@ interface FaqSectionProps {
  * accordion, plus FAQPage JSON-LD built from the same CMS content.
  */
 export function FaqSectionComponent({ section, number }: FaqSectionProps) {
-  const items = (section.items ?? []).filter((item) => item.question && item.answer);
+  // "questions" holds the old site's FAQ (new site only); the live site's "items" are the fallback.
+  const source = section.questions?.length ? section.questions : section.items;
+  const items = (source ?? []).filter((item) => item.question && item.answer);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

@@ -179,18 +179,22 @@ export const NEW_SECTIONS = [
     heading: "Four things we won't compromise on.",
     values: [
       item("valueItem", "v1", {
+        icon: "target",
         title: "Industry depth beats general intelligence",
         description: "A model trained on millions of generic contracts still misses the nuance of an LGIA or a BESS tolling agreement. Our understanding is built from the ground up for energy.",
       }),
       item("valueItem", "v2", {
+        icon: "lock",
         title: "Your data is never our product",
         description: "We never train models on your contracts. Energy agreements are confidential and commercially sensitive, and we treat them that way: SOC 2 Type II and GDPR compliant.",
       }),
       item("valueItem", "v3", {
+        icon: "bolt",
         title: "Speed matters for the energy transition",
         description: "Every week a project waits in legal review is a week it isn't generating clean energy. We measure impact in projects that reach the finish line sooner.",
       }),
       item("valueItem", "v4", {
+        icon: "handshake",
         title: "AI should support your team, not replace it",
         description: "The best energy lawyers and asset managers bring judgment no AI can replicate. We give them back the time to use it.",
       }),
@@ -227,4 +231,4 @@ export const NEW_SECTIONS = [
   AUDIT_OFFER,
 ];
 
-export { NEW_FIELDS } from "./home-fields";
+export { NEW_FIELDS, NEW_ITEM_FIELDS } from "./home-fields";

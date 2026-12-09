@@ -1,3 +1,44 @@
+### 2026-12-09 10:08 (+05) — Pricing switch and button wording, the old site's FAQ, value icons
+**What** Three old-site matches on the redesign. (1) Pricing: the Monthly / Annual switch with a "Save 20%" chip
+above the plans, Annual first. Monthly shows Lite $625 and Base $2,750 with "per month · cancel anytime";
+Enterprise stays $4,400 on an annual contract in both positions, as on the old site. The plan buttons read
+"Get started", "Start free trial", "Talk to sales" (old: Get Started, Start Free Trial, Talk to Sales) and go to
+#demo, the form with the "Book a demo" link, as the old ones went to its #demo band (before: "Book a demo" to
+HubSpot). (2) FAQ: the old site's seven questions and answers in its order, word for word except em dashes, plus
+"Are answers linked to the source?" in the same length; eight in all. (3) "What we stand for": each card shows a
+line icon in an accent tile where its number was (target, lock, bolt, handshake; the old site's emoji redrawn);
+cards without an icon, such as the free audit's three steps, stay numbered.
+**Where** feature/redesign: components/sections/pricing-billing.tsx (new client switch), pricing-section.tsx,
+faq-section.tsx, values-section.tsx, components/ui/value-icons.tsx (new), types/sections.ts + sections-extra.ts,
+lib/sanity/queries/section-fields.ts + section-fields-extra.ts, sanity schemas pricing-section.ts (switch
+fieldset; plan fields monthlyPrice, monthlyPeriod, buttonLabel), faq-section.ts (questions), values-section.ts
+(icon), app/styles/security-pricing-faq-demo-footer.css + story-resources.css, scripts/content/home-fields.ts
+(NEW_FIELDS faqSection + pricingSection; new NEW_ITEM_FIELDS for fields inside array items),
+home-additions.ts (value icons), scripts/patch-home-additions.ts (sets NEW_ITEM_FIELDS where the item exists and
+the field is missing). Sanity dataset production: patch-home-additions --apply twice after dry runs (rev
+W7HFrHB7loh53SLRyNQd68: 3 switch labels + 7 plan fields; rev Q9AUvtRNEEu65SLEiX0d5e: faq questions + 4 value
+icons), then patch-pages --apply --replace (the four redesign pages, so About gets the icons). The live site's
+query reads none of these (checked on origin/main: pricing reads price/period/cta, FAQ reads items, values is a
+type it does not render). KB: design-spec §5.10 and §5.11 as-built, forms-old-vs-new.md button map, CARRY-OVER.
+**Why** Developer, on screenshots of both sites: "new site dont have this button montly to annually convertion
+with save 20%", "these three buttons on old site has diffrent workind so cahnge it as well", "use the questions
+nd answers from old site nd if you want to add 1,2 by yourself anser them by seeing old site answers as sample
+for length add total of 8 answers", "add thse icons in new site that are missing now". Read on contractpower.ai:
+switch default Annual (aria-checked true), monthly $625 / $2,750 "Billed monthly · cancel anytime"; seven FAQ
+items; value emoji 🎯 🔒 ⚡ 🤝.
+Not done: the shared fields (plan price/period/cta.label, faq items) were not changed (the live site shows them).
+The monthly note was shortened from the old "Billed monthly · cancel anytime" so it fits one line next to the
+annual "per month · billed annually". Icons are monochrome line icons, not the old colour emoji (our design rule).
+Wrong turn: the first item-field patch skipped sections with no section-level new fields (the values icons did
+not appear in the dry run); fixed before applying.
+**Verified** Gate green. Local build on localhost:3603, pricing-faq-values check 28/28: switch labels, Annual
+first, $500/$2,200/$4,400; Space turns it to Monthly ($625/$2,750, notes, Enterprise unchanged), Enter back,
+focus ring visible, name "Annual Save 20%"; buttons "Get started/Start free trial/Talk to sales" to #demo in the
+same tab; rows level within 1px (the raised cell's border, as before) and no overflow at 390/768/1024/1280/1440
+in both positions; FAQ 8 questions in order, JSON-LD 8, first open, no em dashes; 4 icons on home and About,
+free audit steps numbered 01–03; no console errors. links-check 52/52. 19-width scan clean on /, /about,
+/compare. Screenshots read back (pricing both positions at 1440/1024/390, FAQ, values at 1440/390).
+
 ### 2026-12-09 09:36 (+05) — Header button says "Get a demo", like the old site's header
 **What** The top-right header button (and the same button in the phone menu) now reads "Get a demo" instead of
 "Book a demo". It still opens Bryan's HubSpot scheduler in a new tab. Sentence case like our other labels

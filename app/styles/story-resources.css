@@ -193,6 +193,18 @@
   background: var(--surface-2);
   border: 1px solid var(--line-1);
 }
+/* Value icon tile (2026-12-09): the old site's emoji tiles, in our accent and line style. */
+.vl-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--current);
+  background: rgb(var(--accent-rgb) / 0.1);
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
+}
 .vl-item-title {
   margin: 4px 0 0;
   color: var(--text-1);
