@@ -1,3 +1,4 @@
+import type { LegalSection } from "./legal";
 import type { SanityImage } from "./sanity";
 import type {
   AuditCtaSection,
@@ -32,6 +33,7 @@ export type {
   ValueIcon,
   ValuesSection,
 } from "./sections-extra";
+export type { LegalBodyItem, LegalSection, LegalTable } from "./legal";
 
 /**
  * Page-builder section types. One interface per section — keep in sync with
@@ -175,7 +177,8 @@ export type PageSection =
   | TableSection
   | CardsSection
   | FeatureTourSection
-  | AuditCtaSection;
+  | AuditCtaSection
+  | LegalSection;
 
 /** 11 / Demo invitation + Form (Figma 82:910). */
 export interface DemoFormSection extends SectionBase {

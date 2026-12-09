@@ -19,8 +19,8 @@ export const COMPARE_PATH = "/compare";
 export const SALES_EMAIL_URL = "mailto:sales@contractpower.ai";
 
 /**
- * The old site's legal pages. External until they are brought over before launch (CARRY-OVER):
- * once contractpower.ai serves this site, these paths must exist here.
+ * The legal pages, on this site since 2026-12-09 (the old site's text, scripts/content/page-legal.ts).
+ * Same paths as on the old site, so links to contractpower.ai/privacy-policy keep working after launch.
  */
-export const PRIVACY_POLICY_URL = "https://contractpower.ai/privacy-policy";
-export const TERMS_OF_USE_URL = "https://contractpower.ai/terms-of-use";
+export const PRIVACY_POLICY_URL = "/privacy-policy";
+export const TERMS_OF_USE_URL = "/terms-of-use";

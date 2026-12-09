@@ -650,12 +650,35 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
   /compare page's short footer (CMS `footer.newSite.compare`): the company line "ContractPower · AI-powered
   contract intelligence for renewable energy · 1602 Charro St, Encinitas, CA 92024 · bryan@contractpower.ai ·
   contractpower.ai" (15/24 `text-2`, plain text as on the old page), then Caption `text-3` with "Privacy Policy ·
-  Terms of Use" (underlined links, old site's pages in a new tab) and the review and trademark note. `night-0`,
+  Terms of Use" (underlined links to our legal pages, same tab, §5.14) and the review and trademark note. `night-0`,
   1px `line-1` top, padding 64/72 (48/56 below 1024), full container width.
   Mechanism: the footer stays in the root layout; `FooterSwitch` (a client leaf reading `usePathname()`)
   picks between the two server-rendered footers, so the server HTML already carries the right one, client
   navigation swaps it, and the 404 keeps the site footer. (Moving the footer into each page would have dropped
   it from the built-in 404.)
+
+### 5.14 Legal pages (CMS `legalSection`; /privacy-policy, /terms-of-use)
+- **As built (2026-12-09).** The developer: the footer's Privacy Policy and Terms of Use opened the old site; bring
+  them here (the CARRY-OVER launch blocker). Same paths as on contractpower.ai, so outside links keep working
+  after the domain moves. Text: the old pages' words, copied in a headless browser into Portable Text
+  (`scripts/content/legal/*.json`, built by `page-legal.ts`) and checked word for word against the old pages
+  (Privacy 7,068 words, Terms 2,597). Privacy is a Termly export (last updated November 7, 2024): bold paragraphs
+  became headings (16 h2, 16 h3), 109 list items, and its three split tables one table (A to L, 12 rows). Terms
+  (August 28, 2026) keeps its 19 h2 / 7 h3 and every old section address (#limitation-of-liability…).
+  One correction: the heading "AustraliaandNew Zealand" (Termly glitch on the old page) reads "Australia and
+  New Zealand". Termly's five em dashes stay: this is the client's legal document, not site copy.
+- **Layout.** No photo hero: `section.legal` with the section label "Legal", the h1 (Display M), "Last updated…"
+  (Body S `text-3`), a 1px `line-1` rule, then the text in a 760px reading column (Body `text-2`; h2 Title M and
+  h3 17/26 semibold in `text-1`; bullets with `text-3` markers; links `text-1` underlined `line-2`, outside links
+  in a new tab). The table sits in a bordered box (12px radius, `night-1` head row) that scrolls sideways on
+  phones instead of widening the page.
+- **Jump links.** Headings take an anchor from their words without the number ("1. Our Services" →
+  #our-services; `lib/utils/heading-ids.ts`), and the in-text links were rewritten to match, so the Privacy
+  table of contents lands each heading under the fixed header (scroll-margin). Five of its links had no target
+  on the old page (#legalbases, #whoshare, #request, #withdrawconsent, #sensitiveinfo) and now go to the section
+  they name. Termly's own ids (#infocollect…) are not kept.
+- **Not done.** No Termly embed (the old pages have none: the text was pasted into the page), so later policy
+  changes are made in the Studio (Legal text), not in Termly.
 
 ---
 

@@ -1,3 +1,46 @@
+### 2026-12-09 11:39 (+05) — Privacy Policy and Terms of Use are pages on the new site
+**What** New pages /privacy-policy and /terms-of-use with the old site's text, word for word, in a new CMS
+section type "Legal text" (`legalSection`: eyebrow, title, "Last updated" line, Portable Text body with
+headings, lists, bold/italic/underline, links and a table). Every Privacy Policy and Terms of Use link
+(footer Resources column, Compare page footer) now opens these pages in the same tab instead of the old site
+in a new tab. Same paths as on contractpower.ai, so outside links keep working after the domain moves.
+**Where** feature/redesign: sanity/schemaTypes/sections/legal-section.ts (+ index.ts, section-members.ts),
+types/legal.ts (+ types/sections.ts union), lib/sanity/queries/section-fields-extra.ts,
+components/sections/legal-section.tsx + legal-text.tsx (first use of @portabletext/react), section-renderer.tsx
+(case, unnumbered), lib/utils/heading-ids.ts (heading anchors), app/styles/legal.css (+ globals.css import),
+constants/site-links.ts (PRIVACY_POLICY_URL / TERMS_OF_USE_URL now /privacy-policy, /terms-of-use),
+scripts/content/legal/privacy-policy.json + terms-of-use.json (the copied text), scripts/content/page-legal.ts,
+pages.ts (two pages), footer.ts (same tab), scripts/lib/sync-pages.ts (with --replace: sets footer.newSite links
+whose destination changed, by keyed path), patch-pages.ts docs. Sanity dataset production: patch-pages
+--apply --replace after a dry run (created page-privacy-policy and page-terms-of-use, kept out of the sitemap
+and search until launch like the other new pages; rewrote the four redesign pages with unchanged content; set
+url and openInNewTab on footer newSite resources/privacy, resources/terms, compare/privacy, compare/terms).
+The live site has no route for pages and its footer query does not read newSite; its own legal links ('#')
+were read back unchanged. KB: design-spec §5.14 (new) and §5.13, forms-old-vs-new.md, CARRY-OVER (launch blocker
+removed; legal text confirmation added; launch SEO and Studio-on-main items list the two pages).
+**Why** Developer: "when i am clicking privacy policy nd terms of use it is taking me to old site why is that
+isnot it worng ??? if yes change it whereever it is need". Yes: once contractpower.ai serves this site those
+links would point at pages it did not have (the CARRY-OVER launch blocker of 2026-12-07).
+How: the old pages are client-rendered (curl gets an empty shell) and have no Termly embed (the text is pasted
+in), so a headless-browser script read each page's article and wrote Portable Text, then compared every word
+with the old page: Privacy 7,068 words, Terms 2,597, identical ignoring case (the old Terms page uppercases its
+headings with CSS). Wrong turns: two table rows (B, C) were first lost because Termly split the table in three
+and put them in header rows; five Privacy table-of-contents links point at ids that do not exist on the old page
+and were aimed at the sections they name. One correction: "AustraliaandNew Zealand" (Termly glitch) reads
+"Australia and New Zealand". Kept as written: Termly's five em dashes (the client's legal text, not our copy).
+Decided: heading anchors come from the heading words (editors' new headings get one automatically), which keeps
+every old Terms section address; Termly's own Privacy ids (#infocollect…) are not kept.
+Not done: no change to the text itself; whether it is still current is the client's call (CARRY-OVER).
+**Verified** Gate green (tsc, lint, build: 14 static pages). Local build on localhost:3603: legal-check 18/18
+(each page 200 with one h1 and its date; heading counts 16/16 and 19/7; the table's 3 columns and 12 rows; every
+word of the live old page in order; all 32 in-text jump links have a heading on the page, no duplicate ids;
+outside links open a new tab; a table-of-contents click stays on /privacy-policy and lands the heading 24px under
+the header; /terms-of-use#limitation-of-liability opens at that heading; at 390px no sideways scroll and the
+table scrolls in its box; footer Terms of Use from /about and Compare footer Privacy Policy open our pages in the
+same tab; no page or console errors). footer-check 28/28 (the site footer on the two legal pages too; Compare
+footer links to /privacy-policy and /terms-of-use, same tab). links-check 69/69 (legal links on /, /compare and
+both legal pages). 19-width scan clean on both pages. Screenshots at 1440 and 390 and the phone table read back.
+
 ### 2026-12-09 10:56 (+05) — Compare page closes with the old site's comparison footer
 **What** On /compare the site footer is replaced by the old /compare page's short footer: "ContractPower ·
 AI-powered contract intelligence for renewable energy · 1602 Charro St, Encinitas, CA 92024 ·

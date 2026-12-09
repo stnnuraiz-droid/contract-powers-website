@@ -79,9 +79,9 @@ old legal pages open in a new tab (like the old /compare "Book a walkthrough"); 
 | Footer, from 2026-12-09 the old site's columns: Features, Pricing, Security, Integrations | same (#features, #pricing, #about, #features) | #features, #pricing, #security, #security (our Security + Integrations section) |
 | Footer: About us, Blog, Careers, Contact | About Us #about, Blog #blog, Careers and Contact to the sales mailbox | /about, /resources, mailto:sales@contractpower.ai (both) |
 | Footer: All articles, ISO search guide, Compare ContractPower | All Articles and ISO Search Guide to its resources page, /compare | /resources, /resources, /compare |
-| Privacy Policy, Terms of Use (footer, Resources column) | same | contractpower.ai/privacy-policy, /terms-of-use (old site's pages, new tab; must move here before launch) |
+| Privacy Policy, Terms of Use (footer, Resources column) | same | /privacy-policy, /terms-of-use: our copies of the old pages, same tab (2026-12-09; they opened the old site until then) |
 | Footer email sales@contractpower.ai | same | mailto:sales@contractpower.ai |
-| Compare page footer (2026-12-09): Privacy Policy, Terms of Use | the old /compare footer's two links (its only links) | the old site's pages, new tab |
+| Compare page footer (2026-12-09): Privacy Policy, Terms of Use | the old /compare footer's two links (its only links) | /privacy-policy, /terms-of-use, same tab |
 | Not copied: Changelog, "All systems operational" | Changelog reopens its homepage; the status badge is fixed text | left out (no changelog page; no live status to show) |
 | Explore obligation tracking, Explore the workflow, Explore security, See it read a real contract, Bring a data room to your demo, Still deciding? Talk to us | See it extract… / See the Tracker… / See File Manager… / pricing / Contact us, all → #demo band | unchanged: our #demo form |
 

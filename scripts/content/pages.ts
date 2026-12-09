@@ -1,5 +1,6 @@
 /**
- * Pages beyond home: About, Resources, Compare, Free audit. Built from the new
+ * Pages beyond home: About, Resources, Compare, Free audit, and the legal pages (Privacy Policy,
+ * Terms of Use: the old site's text, scripts/content/page-legal.ts). Built from the new
  * page hero, existing section types and a few sections copied from home
  * (logos, testimonial, demo form), so editors change those in one place per page.
  * New docs are kept out of the sitemap and search until launch (the live site
@@ -10,6 +11,7 @@ import { DEMO_BOOKING_URL, FREE_AUDIT_PATH } from "../../constants/site-links";
 
 import { NEW_SECTIONS } from "./home-additions";
 import { COMPARE_SECTIONS } from "./page-compare";
+import { PRIVACY_SECTIONS, TERMS_SECTIONS } from "./page-legal";
 
 export interface ImageRef {
   _type: "image";
@@ -147,6 +149,8 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
         intro: "Tell us who you are and we'll send the NDA within one business day. Your contracts are never used to train AI models.",
       }),
     ]),
+    page("privacy-policy", "Privacy Policy", seo("Privacy Policy | ContractPower", "How ContractPower collects, uses, shares and protects personal information, and the privacy rights you have."), PRIVACY_SECTIONS),
+    page("terms-of-use", "Terms of Use", seo("Terms of Use | ContractPower", "The terms that govern use of the ContractPower website, platform and services."), TERMS_SECTIONS),
   ];
 }
 

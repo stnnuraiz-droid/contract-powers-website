@@ -1,8 +1,9 @@
 /**
- * Creates the pages beyond home (About, Resources, Compare, Free audit) and the
- * header's page links, without touching anything the live site renders:
+ * Creates the pages beyond home (About, Resources, Compare, Free audit, Privacy Policy,
+ * Terms of Use) and the header's page links, without touching anything the live site renders:
  *   · page documents are created only if missing (--replace overwrites ONLY
- *     these four page documents), kept out of the sitemap and search;
+ *     these page documents, and footer.newSite links whose destination changed in code),
+ *     kept out of the sitemap and search;
  *   · `navigation.pageLinks` and `footer.newSite` are set only if missing
  *     (the live site's queries do not read them);
  *   · page photos are uploaded once (re-used by filename).
@@ -10,7 +11,7 @@
  *
  * Run: npx tsx scripts/patch-pages.ts                      (dry run)
  *      npx tsx scripts/patch-pages.ts --apply              (writes)
- *      npx tsx scripts/patch-pages.ts --apply --replace    (rewrites the four pages)
+ *      npx tsx scripts/patch-pages.ts --apply --replace    (rewrites the pages and moved footer links)
  * Needs SANITY_API_WRITE_TOKEN in .env.local (never committed).
  */
 import { createClient } from "@sanity/client";

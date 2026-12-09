@@ -9,6 +9,7 @@
 @import "./styles/feature-previews.css" layer(components);
 @import "./styles/feature-previews-views.css" layer(components);
 @import "./styles/audit-offer.css" layer(components);
+@import "./styles/legal.css" layer(components);
 @import "./styles/layout-v4.css" layer(layout);
 
 /* Docs and agent notes mention class names as prose; never generate CSS from them. */

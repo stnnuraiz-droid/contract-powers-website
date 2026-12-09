@@ -7,7 +7,8 @@
  * Integrations #features → #security (our Security + Integrations section); About Us #about → /about;
  * Blog #blog and All Articles → /resources; ISO Search Guide → /resources (the old one opens its
  * resources page too); Careers and Contact → the sales mailbox, as on the old site; Compare → /compare;
- * Privacy Policy and Terms of Use → the old site's pages (new tab) until ours exist.
+ * Privacy Policy and Terms of Use → our copies of the old pages (/privacy-policy, /terms-of-use, same tab;
+ * they opened the old site in a new tab until 2026-12-09).
  * Left out: "Changelog" (the old link reopens its homepage; there is no changelog) and the
  * "All systems operational" badge (fixed text on the old site, not a live status).
  */
@@ -40,8 +41,8 @@ const column = (key: string, heading: string, links: ReturnType<typeof link>[]) 
 export const FOOTER_COMPARE = {
   info: "ContractPower · AI-powered contract intelligence for renewable energy · 1602 Charro St, Encinitas, CA 92024 · bryan@contractpower.ai · contractpower.ai",
   legalLinks: [
-    link("privacy", "Privacy Policy", PRIVACY_POLICY_URL, true),
-    link("terms", "Terms of Use", TERMS_OF_USE_URL, true),
+    link("privacy", "Privacy Policy", PRIVACY_POLICY_URL),
+    link("terms", "Terms of Use", TERMS_OF_USE_URL),
   ],
   note: "This comparison was last reviewed on April 22, 2026. Vendor information is based on publicly available sources. Radian Digital and Power Factors are trademarks of their respective owners and are not affiliated with ContractPower. Corrections or feedback welcome at bryan@contractpower.ai.",
 };
@@ -67,8 +68,8 @@ export const FOOTER_NEW_SITE = {
       link("articles", "All articles", "/resources"),
       link("iso-guide", "ISO search guide", "/resources"),
       link("compare", "Compare ContractPower", "/compare"),
-      link("privacy", "Privacy Policy", PRIVACY_POLICY_URL, true),
-      link("terms", "Terms of Use", TERMS_OF_USE_URL, true),
+      link("privacy", "Privacy Policy", PRIVACY_POLICY_URL),
+      link("terms", "Terms of Use", TERMS_OF_USE_URL),
     ]),
   ],
   bottomText: "© 2026 ContractPower, Inc. All rights reserved. · Built by a renewable energy veteran who lived the problem.",

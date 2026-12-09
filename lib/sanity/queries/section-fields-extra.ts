@@ -126,5 +126,11 @@ export const EXTRA_SECTION_FIELDS = groq`
       body,
       notes[] { _key, label, text }
     }
+  },
+  _type == "legalSection" => {
+    eyebrow,
+    heading,
+    updated,
+    body
   }
 `;
