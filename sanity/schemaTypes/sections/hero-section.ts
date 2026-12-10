@@ -28,6 +28,13 @@ export const heroSection = defineType({
       type: "text",
       rows: 2,
     }),
+    defineField({
+      name: "lede",
+      title: "Subheading (new site)",
+      type: "text",
+      rows: 2,
+      description: "The new site shows this instead of the Subheading (the live site keeps the Subheading).",
+    }),
     ctaField("primaryCta", "Primary CTA"),
     {
       ...ctaField("secondaryLink", "Secondary text link"),

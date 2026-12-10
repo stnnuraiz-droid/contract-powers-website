@@ -1,3 +1,39 @@
+### 2026-12-10 11:27 (+05) — Nine things the redesign dropped from the old site are back on the home page
+**What** The developer's list of selling points taken out of contractpower.ai, put back on the new home page in
+the old site's words: the hero line naming PPAs, LGIAs and ISO filings with exact citations; real examples on the
+three role cards (10–50 operating projects; 60 days, 9 contracts, 14,000 pages; the curtailment question); the
+full EDF quote ("It's like having a senior analyst who has read every contract in the portfolio"); the result
+figures 78% faster contract review and 10,000+ energy contracts analyzed, each with the old site's source note;
+"Report available on request" on the SOC 2 card; the pricing line "No seat fees for view-only users. No hidden
+charges per contract."; who each plan is for; the Enterprise extras (dedicated onboarding & migration, 99.9%
+uptime SLA + audit logs); the optional add-ons (9 per 25 contracts / month, Priority processing 9 / month, M&A
+due diligence 99 / project, which FAQ 6 already named).
+**Where** feature/redesign. Schemas (hero, audience, testimonial, security, pricing sections): new fields marked
+"(new site)": heroSection.lede, audienceCard.detail, testimonialSection.fullQuote and results[], assurance.detail,
+pricingSection.lede, addOnsLabel, addOns[], pricingPlan.audience and moreFeatures. Query section-fields.ts, types
+(PricingAddOn, TestimonialResult in sections-extra.ts), components (hero, audience, testimonial, security,
+pricing + new pricing-add-ons.tsx), CSS (pricing, testimonial). Content scripts/content/home-fields.ts. Dataset:
+patch-home-additions --apply set 14 fields where missing (rev W7HFrHB7loh53SLRyaOFNf); nothing existing changed.
+KB: design-spec §5.15 (new), CARRY-OVER (Bryan to confirm the two figures).
+**Why** Developer: "fix these" on a list of things "Taken out of the current site, and worth putting back".
+Words read from the old site's saved bundle (2026-12-07), word for word except: role cards shortened in the old
+cards' second person with the em dash removed; add-on names in sentence case and "per 25/mo" written out; the
+hero keeps the old line's first three sentences ("Stop spending weeks…" left out so the hero stays at two lines);
+"10K+" written "10,000+". Every item is a new field because the live home renders the seeded ones (subheading,
+quote, description, intro, features): the new site shows the new field instead of, or after, the live one.
+Layout: who-it's-for reserves 3 lines at 1024 and 2 from 1280 so the capacity meters stay level; the four-sentence
+quote steps down a size (20/30, 28/38 from 1024); results sit under the author row, outside the figure (valid
+HTML); "10–50" no longer breaks at the dash on phones.
+Not done: the two figures are the old site's claims and the list itself asks for Bryan's confirmation, so they are
+in, flagged in CARRY-OVER, editable or removable in the Studio. The old Lite/Base feature lists were not on the list.
+**Verified** Patch dry run listed exactly the 14 new fields, then applied; the live site's queries (origin/main)
+read none of these names; live home after the patch still shows "Understand your agreements…", the one-sentence
+quote and "Independent security controls." and none of the new lines (0 matches each). Gate green (tsc, lint,
+build). Local build: restored-check 23/23 (every line present, Enterprise keeps its 3 features, 3 add-ons with
+prices, no em dashes in the five sections, meters level at 1024/1180/1280/1440/1920, no console errors); "10–50"
+on one line at 320/375/390/414; 19-width scan of the five sections clean; links-check 69/69; footer-check 28/28.
+Screenshots at 1440 and 390 read back (pricing, testimonial, audience, hero, security).
+
 ### 2026-12-09 12:25 (+05) — Free audit form saves to the client's audit_requests table, like the old site
 **What** /api/demo-request now inserts each free audit request as a row in the client's Lovable Cloud
 (Supabase) table `audit_requests`, the same columns and values as the old contractpower.ai /free-audit page

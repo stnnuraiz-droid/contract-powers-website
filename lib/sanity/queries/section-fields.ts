@@ -16,6 +16,7 @@ export const SECTION_FIELDS = groq`
     eyebrow,
     heading,
     subheading,
+    lede,
     primaryCta {
       label,
       url
@@ -117,6 +118,7 @@ export const SECTION_FIELDS = groq`
       role,
       title,
       description,
+      detail,
       link {
         label,
         url
@@ -141,6 +143,7 @@ export const SECTION_FIELDS = groq`
     heading,
     label,
     quote,
+    fullQuote,
     authorName,
     authorRole,
     authorInitials,
@@ -149,6 +152,12 @@ export const SECTION_FIELDS = groq`
       alt,
       hotspot,
       crop
+    },
+    results[] {
+      _key,
+      value,
+      label,
+      note
     }
   },
   _type == "securitySection" => {
@@ -162,6 +171,7 @@ export const SECTION_FIELDS = groq`
       _key,
       title,
       description,
+      detail,
       icon
     },
     facts[] {
@@ -184,6 +194,7 @@ export const SECTION_FIELDS = groq`
   _type == "pricingSection" => {
     heading,
     intro,
+    lede,
     plans[] {
       _key,
       name,
@@ -198,9 +209,19 @@ export const SECTION_FIELDS = groq`
       highlighted,
       monthlyPrice,
       monthlyPeriod,
-      buttonLabel
+      buttonLabel,
+      audience,
+      moreFeatures
     },
     footnote,
+    addOnsLabel,
+    addOns[] {
+      _key,
+      title,
+      description,
+      price,
+      unit
+    },
     monthlyLabel,
     annualLabel,
     saveLabel

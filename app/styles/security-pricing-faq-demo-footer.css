@@ -608,6 +608,69 @@
   padding-top: 32px;
 }
 
+/* Who the plan is for (new site). From 1024 the cells sit side by side: the line reserves the
+   same height in each so the capacity meters stay level (three lines at 1024, two from 1280). */
+.price .price-audience {
+  margin: 16px 0 0;
+}
+@media (min-width: 1024px) {
+  .price .price-audience {
+    min-height: calc(3 * 22px);
+  }
+}
+@media (min-width: 1280px) {
+  .price .price-audience {
+    min-height: calc(2 * 22px);
+  }
+}
+
+/* Optional add-ons (new site): stacked, then one row of three from 1024. */
+.price .price-addons {
+  margin-top: 56px;
+}
+.price .price-addons-label {
+  margin: 0;
+  text-align: center;
+}
+.price .price-addons-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1024px) {
+  .price .price-addons-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+.price .price-addon {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--surface-1);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+}
+.price .price-addon-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+}
+.price .price-addon-price {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+  text-align: right;
+}
+
 /* Footnote */
 .price .price-foot {
   display: flex;

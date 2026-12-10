@@ -19,7 +19,9 @@ interface HeroSectionProps {
  * product screenshot). The photo is the LCP element: opaque from the first frame.
  */
 export function HeroSectionComponent({ section, siteCta }: HeroSectionProps) {
-  const { eyebrow, heading, subheading, primaryCta, secondaryLink, stats } = section;
+  const { eyebrow, heading, primaryCta, secondaryLink, stats } = section;
+  // The new site's line (names the documents, promises citations); the live site keeps `subheading`.
+  const subheading = section.lede || section.subheading;
 
   return (
     <section className="hero theme-island relative isolate flex min-h-[clamp(720px,100svh,980px)] flex-col overflow-hidden bg-[var(--night-0)]">

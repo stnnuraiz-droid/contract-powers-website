@@ -186,3 +186,20 @@ export interface AuditCtaSection extends SectionBase {
   assurances?: string[];
   sampleBadge?: string;
 }
+
+/** New site only: a figure under the testimonial, with its source (testimonialSection.results). */
+export interface TestimonialResult {
+  _key: string;
+  value?: string;
+  label?: string;
+  note?: string;
+}
+
+/** New site only: an optional add-on under the pricing plans (pricingSection.addOns). */
+export interface PricingAddOn {
+  _key: string;
+  title?: string;
+  description?: string;
+  price?: string;
+  unit?: string;
+}

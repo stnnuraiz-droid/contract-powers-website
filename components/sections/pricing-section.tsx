@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils/cn";
 import { bookingUrl } from "@/lib/utils/site-links";
 import type { PricingPlan, PricingSection } from "@/types/sections";
 
+import { PricingAddOns } from "./pricing-add-ons";
 import { PricingBilling } from "./pricing-billing";
 
 interface PricingSectionProps {
@@ -57,6 +58,8 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
   // Without it, "Book a demo" keeps the HubSpot scheduler.
   const ctaLabel = plan.buttonLabel ?? plan.cta?.label;
   const ctaHref = plan.cta?.url ? (plan.buttonLabel ? plan.cta.url : bookingUrl(plan.cta.url)) : undefined;
+  // The new site's extras (e.g. Enterprise onboarding) follow the features the live site shows.
+  const features = [...(plan.features ?? []), ...(plan.moreFeatures ?? [])];
   return (
     <article
       className={cn("price-cell", highlighted && "is-hl", index === 0 && "is-first", index === count - 1 && "is-last")}
@@ -83,6 +86,8 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
         </p>
       ) : null}
 
+      {plan.audience ? <p className="t-body-s price-audience text-[var(--text-2)]">{plan.audience}</p> : null}
+
       <CapacityMeter lit={litSegments(index, count)} tier={index + 1} tiers={count} />
 
       {plan.limits && plan.limits.length > 0 ? (
@@ -98,9 +103,9 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
 
       <hr className="price-rule" />
 
-      {plan.features && plan.features.length > 0 ? (
+      {features.length > 0 ? (
         <ul className="price-features">
-          {plan.features.map((feature, i) => (
+          {features.map((feature, i) => (
             <li key={i}>
               <CheckIcon className="price-check" />
               <span>{keepTail(feature)}</span>
@@ -138,6 +143,9 @@ function PlanGrid({ plans }: { plans: PricingPlan[] }) {
  */
 export function PricingSectionComponent({ section, number }: PricingSectionProps) {
   const plans = (section.plans ?? []).filter((plan) => plan.name);
+  // The new site's line (no seat fees for view-only users…); the live site keeps `intro`.
+  const intro = section.lede || section.intro;
+  const addOns = (section.addOns ?? []).filter((addOn) => addOn.title);
   const billing =
     section.monthlyLabel && section.annualLabel && plans.some((plan) => plan.monthlyPrice)
       ? { monthly: section.monthlyLabel, annual: section.annualLabel, save: section.saveLabel }
@@ -159,9 +167,9 @@ export function PricingSectionComponent({ section, number }: PricingSectionProps
               </h2>
             ) : null}
           </div>
-          {section.intro ? (
+          {intro ? (
             <p className="t-lead mt-[20px] text-[var(--text-2)]" data-reveal>
-              {section.intro}
+              {intro}
             </p>
           ) : null}
         </div>
@@ -184,6 +192,8 @@ export function PricingSectionComponent({ section, number }: PricingSectionProps
             ))}
           </ul>
         ) : null}
+
+        {addOns.length > 0 ? <PricingAddOns label={section.addOnsLabel} items={addOns} /> : null}
       </div>
     </section>
   );

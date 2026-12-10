@@ -11,6 +11,18 @@ const item = <T extends object>(type: string, key: string, fields: T) => ({ _typ
 export const NEW_FIELDS: Record<string, Record<string, unknown>> = {
   heroSection: {
     secondaryLink: { label: "Or start with a free obligation audit", url: FREE_AUDIT_PATH },
+    // The old site's hero line, word for word (2026-12-10): it names the documents and the citations.
+    lede: "AI-powered contract intelligence for PPAs, LGIAs, and ISO filings. Ask questions. Get clause-level answers with exact citations.",
+  },
+  // The old site's full EDF quote, word for word, and its two result figures with their sources
+  // (2026-12-10; the figures wait for the client to confirm they are still true).
+  testimonialSection: {
+    fullQuote:
+      "Our asset management team uses ContractPower for contract analysis, and we are very impressed. What used to take days of searching through documents now takes minutes. It's like having a senior analyst who has read every contract in the portfolio. We highly recommend ContractPower.",
+    results: [
+      item("testimonialResult", "review", { value: "78%", label: "Faster contract review", note: "vs. manual, per customer feedback" }),
+      item("testimonialResult", "contracts", { value: "10,000+", label: "Energy contracts analyzed", note: "across active portfolios" }),
+    ],
   },
   audienceSection: {
     moreRolesHeading: "Also built for",
@@ -102,6 +114,14 @@ export const NEW_FIELDS: Record<string, Record<string, unknown>> = {
     monthlyLabel: "Monthly",
     annualLabel: "Annual",
     saveLabel: "Save 20%",
+    // The old site's pricing line and its optional add-ons, word for word (2026-12-10).
+    lede: "No seat fees for view-only users. No hidden charges per contract. Priced for the way renewable energy teams actually operate.",
+    addOnsLabel: "Optional add-ons",
+    addOns: [
+      item("pricingAddOn", "contracts", { title: "Additional contracts", description: "Expand beyond plan limit in blocks of 25", price: "$49", unit: "per 25 / month" }),
+      item("pricingAddOn", "priority", { title: "Priority processing", description: "Rush ingestion for time-sensitive deals", price: "$99", unit: "per month" }),
+      item("pricingAddOn", "diligence", { title: "M&A due diligence", description: "Bulk upload, structured extraction, full export", price: "$299", unit: "per project" }),
+    ],
   },
 };
 
@@ -117,11 +137,47 @@ export const NEW_ITEM_FIELDS: Record<string, Record<string, Record<string, Recor
   valuesSection: {
     values: { v1: { icon: "target" }, v2: { icon: "lock" }, v3: { icon: "bolt" }, v4: { icon: "handshake" } },
   },
+  // Who each plan is for and the Enterprise extras: the old site's cards, word for word (2026-12-10).
   pricingSection: {
     plans: {
-      lite: { monthlyPrice: "$625", monthlyPeriod: "per month · cancel anytime", buttonLabel: "Get started" },
-      base: { monthlyPrice: "$2,750", monthlyPeriod: "per month · cancel anytime", buttonLabel: "Start free trial" },
-      enterprise: { buttonLabel: "Talk to sales" },
+      lite: {
+        monthlyPrice: "$625",
+        monthlyPeriod: "per month · cancel anytime",
+        buttonLabel: "Get started",
+        audience: "For individual asset managers and small teams getting started with contract AI.",
+      },
+      base: {
+        monthlyPrice: "$2,750",
+        monthlyPeriod: "per month · cancel anytime",
+        buttonLabel: "Start free trial",
+        audience: "For growing teams managing multi-asset portfolios across multiple ISOs.",
+      },
+      enterprise: {
+        buttonLabel: "Talk to sales",
+        audience: "For large developers, IPPs, and fund-backed portfolios with complex multi-ISO workflows.",
+        moreFeatures: ["Dedicated onboarding & migration", "99.9% uptime SLA + audit logs"],
+      },
+    },
+  },
+  // The old site's SOC 2 line ("available on request"), 2026-12-10.
+  securitySection: {
+    assurances: { soc2: { detail: "Independently audited security controls. Report available on request." } },
+  },
+  // Real examples on the three role cards: the old site's role cards, shortened, no em dashes (2026-12-10).
+  audienceSection: {
+    cards: {
+      "asset-management": {
+        detail:
+          "You're tracking obligations across 10–50 operating projects, and the calendar reminder fires too late. ContractPower extracts every obligation and reminds you before the window closes.",
+      },
+      "mna-development": {
+        detail:
+          "You have 60 days to review 9 contracts and 14,000 pages of an acquisition target. ContractPower loads the whole library at once and answers every diligence question in seconds, with source citations.",
+      },
+      "legal-finance": {
+        detail:
+          "You're fielding \"what does our PPA say about curtailment?\" from people who won't read the contract. ContractPower gives them sourced answers, so you handle judgment calls, not lookup calls.",
+      },
     },
   },
 };

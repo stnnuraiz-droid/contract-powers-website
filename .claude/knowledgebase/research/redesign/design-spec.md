@@ -680,6 +680,28 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
 - **Not done.** No Termly embed (the old pages have none: the text was pasted into the page), so later policy
   changes are made in the Studio (Legal text), not in Termly.
 
+### 5.15 Put back from the old site (2026-12-10)
+- **Why.** The developer's list of things the redesign had dropped from contractpower.ai and that sell the
+  product: "fix these". Each one is a NEW field the live site's query never reads (the live home shows the
+  seeded `subheading`, `quote`, `description`, `intro`, `features`), set by `patch-home-additions.ts` from
+  `scripts/content/home-fields.ts`; the new site shows it instead of (or after) the live field. Wording is the
+  old site's (read from its saved bundle), word for word unless noted.
+
+| Item | CMS field (new site only) | Shown |
+|---|---|---|
+| Hero line naming the documents | `heroSection.lede` | Instead of `subheading`: "AI-powered contract intelligence for PPAs, LGIAs, and ISO filings. Ask questions. Get clause-level answers with exact citations." (the old line's last sentence, "Stop spending weeks…", left out to keep the hero at three lines) |
+| Real examples on the role cards | `audienceSection.cards[].detail` | Instead of `description` on the three photo cards (10–50 operating projects; 60 days, 9 contracts, 14,000 pages; the curtailment question). The old cards' text shortened, em dash removed. A number range never breaks at its dash (word joiners, `keepRanges` in the card) |
+| Full EDF quote | `testimonialSection.fullQuote` | Instead of `quote`. Four sentences, so the figure gets `is-long`: quote type 20/30, 28/38 from 1024 (the hanging mark follows `--lh-quote`) |
+| Result figures | `testimonialSection.results[]` (value, label, source note) | Under the author row: "78%" Faster contract review (vs. manual, per customer feedback) and "10,000+" Energy contracts analyzed (across active portfolios; the old site showed "10K+"). Figure Numeral M above the label, no rules. **Client to confirm both are still true before launch (CARRY-OVER)** |
+| SOC 2 report on request | `securitySection.assurances[soc2].detail` | Instead of the card's `description`: "Independently audited security controls. Report available on request." |
+| Pricing line | `pricingSection.lede` | Instead of `intro`: "No seat fees for view-only users. No hidden charges per contract. Priced for the way renewable energy teams actually operate." |
+| Who each plan is for | `pricingSection.plans[].audience` | Body S `text-2`, 16px under the billing note. From 1024 it reserves 3 lines (2 from 1280) so the capacity meters stay level |
+| Enterprise extras | `pricingSection.plans[enterprise].moreFeatures` | After the 3 features: "Dedicated onboarding & migration", "99.9% uptime SLA + audit logs" (5 rows; the other cards keep 3, CTAs stay level) |
+| Optional add-ons | `pricingSection.addOnsLabel`, `addOns[]` (title, description, price, unit) | 56px under the footnote: centred Label, then stacked cards (one row of three from 1024; `surface-1`, 1px `line-2`, radius 16, padding 20/24), name (16/24 semibold) + description (Body S) left, price (Numeral M) + unit (Caption `text-3`) right. Additional contracts $49 per 25 / month (old: "per 25/mo"), Priority processing $99 per month, M&A due diligence $299 per project (FAQ 6 names it). Names in sentence case |
+
+- **Not done.** The old Lite and Base cards' longer feature lists (Executive Dashboard, ISO & RTO tariff access…)
+  were not in the list and are not back. The hero dock keeps its three seeded stats.
+
 ---
 
 ## 6. Motion spec

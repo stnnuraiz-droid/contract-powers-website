@@ -49,6 +49,12 @@ export const securitySection = defineType({
             defineField({ name: "title", title: "Title", type: "string", validation: (rule) => rule.required() }),
             defineField({ name: "description", title: "Description", type: "string" }),
             defineField({
+              name: "detail",
+              title: "Description (new site)",
+              type: "string",
+              description: "The new site shows this instead of the Description.",
+            }),
+            defineField({
               name: "icon",
               title: "Icon",
               type: "string",

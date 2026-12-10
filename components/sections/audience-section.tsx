@@ -33,6 +33,11 @@ const PHOTOS = [
   { src: roleLand, exposure: 0.85, position: "50% 50%" },
 ] as const;
 
+/** Keeps a number range ("10–50") on one line: word joiners around the en dash. */
+function keepRanges(text: string) {
+  return text.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2");
+}
+
 function AudienceCardView({ card, index }: { card: AudienceCard; index: number }) {
   const photo = PHOTOS[index % PHOTOS.length];
   const indexLabel = String(index + 1).padStart(2, "0");
@@ -60,7 +65,7 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
       <div className="aud-body">
         {/* CMS titles carry "\n" breaks that strand "M&A /" and "Legal &" — wrap naturally instead. */}
         {card.title ? <h3 className="t-title-l aud-title [text-wrap:balance]">{card.title.replace(/\s*\n\s*/g, " ")}</h3> : null}
-        {card.description ? <p className="t-body aud-desc">{card.description}</p> : null}
+        {card.description ? <p className="t-body aud-desc">{keepRanges(card.description)}</p> : null}
         {card.link?.label && card.link?.url ? (
           <Link
             href={card.link.url}
@@ -83,7 +88,8 @@ function AudienceCardView({ card, index }: { card: AudienceCard; index: number }
  * parity). Stacked at 390, tabs at 768–1023 (island), three-up from 1024.
  */
 export function AudienceSectionComponent({ section, number }: AudienceSectionProps) {
-  const mainCards = section.cards ?? [];
+  // The new site shows each card's `detail` (a real example of the role's work) over the live description.
+  const mainCards = (section.cards ?? []).map((card) => ({ ...card, description: card.detail || card.description }));
   const extraCards: AudienceCard[] = (section.moreRoles ?? [])
     .filter((role) => role.role)
     .map((role) => ({

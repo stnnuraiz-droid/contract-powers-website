@@ -5,6 +5,7 @@ import { GradedPhoto } from "@/components/ui/graded-photo";
 import { QuoteMarkIcon } from "@/components/ui/icons";
 import { SectionLabel } from "@/components/ui/section-label";
 import { getImageAspectRatio, logoUrl } from "@/lib/sanity/image";
+import { cn } from "@/lib/utils/cn";
 import type { TestimonialSection } from "@/types/sections";
 
 interface TestimonialSectionProps {
@@ -46,7 +47,10 @@ const LIGHTS: ReadonlyArray<readonly [number, number]> = [
  * runs along the real horizon beneath blinking aviation lights.
  */
 export function TestimonialSectionComponent({ section, number }: TestimonialSectionProps) {
-  const { heading, label, quote, authorName, authorRole, companyLogo } = section;
+  const { heading, label, authorName, authorRole, companyLogo } = section;
+  // The new site shows the whole quote; the live site keeps its one sentence (`quote`).
+  const quote = section.fullQuote || section.quote;
+  const results = (section.results ?? []).filter((result) => result.value && result.label);
   const initials = section.authorInitials || (authorName ? initialsOf(authorName) : "");
   const logoRatio = getImageAspectRatio(companyLogo) ?? 143 / 65;
   const logoHeight = 36;
@@ -79,42 +83,56 @@ export function TestimonialSectionComponent({ section, number }: TestimonialSect
           {heading ? <h2 className="t-display-m cms-lines mt-[24px] text-[var(--text-1)]">{heading}</h2> : null}
         </div>
 
-        <figure className="tst-quote" data-reveal>
-          <QuoteMarkIcon className="tst-mark" />
-          {quote ? (
-            <blockquote>
-              <p className="t-quote mt-[20px] max-w-[900px] text-[var(--text-1)]">{quote}</p>
-            </blockquote>
-          ) : null}
-          {authorName ? (
-            <figcaption className="tst-author">
-              <div className="tst-person">
-                {initials ? (
-                  <span aria-hidden="true" className="tst-avatar">
-                    {initials}
-                  </span>
+        <div>
+          {/* A whole quote (more than a pull-quote) steps the type down a size: `is-long`. */}
+          <figure className={cn("tst-quote", quote && quote.length > 160 && "is-long")} data-reveal>
+            <QuoteMarkIcon className="tst-mark" />
+            {quote ? (
+              <blockquote>
+                <p className="t-quote mt-[20px] max-w-[900px] text-[var(--text-1)]">{quote}</p>
+              </blockquote>
+            ) : null}
+            {authorName ? (
+              <figcaption className="tst-author">
+                <div className="tst-person">
+                  {initials ? (
+                    <span aria-hidden="true" className="tst-avatar">
+                      {initials}
+                    </span>
+                  ) : null}
+                  <p className="tst-who">
+                    <span className="tst-name">{authorName}</span>
+                    {authorRole ? <span className="t-body-s tst-role">{authorRole}</span> : null}
+                  </p>
+                </div>
+                {companyLogo?.asset ? (
+                  <>
+                    <span aria-hidden="true" className="tst-divider" />
+                    <Image
+                      src={logoUrl(companyLogo, 480)}
+                      alt={companyLogo.alt ?? ""}
+                      width={Math.round(logoHeight * logoRatio)}
+                      height={logoHeight}
+                      unoptimized
+                      className="tst-logo"
+                    />
+                  </>
                 ) : null}
-                <p className="tst-who">
-                  <span className="tst-name">{authorName}</span>
-                  {authorRole ? <span className="t-body-s tst-role">{authorRole}</span> : null}
-                </p>
-              </div>
-              {companyLogo?.asset ? (
-                <>
-                  <span aria-hidden="true" className="tst-divider" />
-                  <Image
-                    src={logoUrl(companyLogo, 480)}
-                    alt={companyLogo.alt ?? ""}
-                    width={Math.round(logoHeight * logoRatio)}
-                    height={logoHeight}
-                    unoptimized
-                    className="tst-logo"
-                  />
-                </>
-              ) : null}
-            </figcaption>
+              </figcaption>
+            ) : null}
+          </figure>
+          {results.length > 0 ? (
+            <dl className="tst-results" data-reveal>
+              {results.map((result) => (
+                <div key={result._key} className="tst-result">
+                  <dt className="t-body-s tst-result-label">{result.label}</dt>
+                  <dd className="t-num-m tst-result-value">{result.value}</dd>
+                  {result.note ? <dd className="t-caption tst-result-note">{result.note}</dd> : null}
+                </div>
+              ))}
+            </dl>
           ) : null}
-        </figure>
+        </div>
 
         <p className="fig-caption tst-fig">FIG. 06 · Offshore wind, Irish Sea</p>
       </div>

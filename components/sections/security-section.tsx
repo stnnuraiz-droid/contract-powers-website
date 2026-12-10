@@ -60,7 +60,9 @@ export function SecuritySectionComponent({ section, number }: SecuritySectionPro
                       <span className="t-micro text-[var(--text-3)]">Control {String(i + 1).padStart(2, "0")}</span>
                     </div>
                     <h3 className="t-title-m sec-card-title text-[var(--text-1)]">{item.title}</h3>
-                    {item.description ? <p className="t-body-s text-[var(--text-2)]">{item.description}</p> : null}
+                    {item.detail || item.description ? (
+                      <p className="t-body-s text-[var(--text-2)]">{item.detail || item.description}</p>
+                    ) : null}
                   </li>
                 );
               })}

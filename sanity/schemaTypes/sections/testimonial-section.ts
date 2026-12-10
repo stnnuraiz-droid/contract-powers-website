@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 /**
  * 07 / Full-width customer testimonial (Figma 101:261): display heading
@@ -30,6 +30,13 @@ export const testimonialSection = defineType({
       description: "Without quotation marks — they are added on the site.",
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: "fullQuote",
+      title: "Full quote (new site)",
+      type: "text",
+      rows: 4,
+      description: "The new site shows this instead of the Quote. Without quotation marks.",
+    }),
     defineField({ name: "authorName", title: "Author name", type: "string" }),
     defineField({
       name: "authorRole",
@@ -51,6 +58,25 @@ export const testimonialSection = defineType({
       type: "image",
       description: "SVG or transparent PNG; shown in grey.",
       fields: [defineField({ name: "alt", title: "Alt text", type: "string" })],
+    }),
+    defineField({
+      name: "results",
+      title: "Results (new site)",
+      type: "array",
+      description: "Up to three figures under the quote, each with its source, e.g. 78% / Faster contract review.",
+      validation: (rule) => rule.max(3),
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "testimonialResult",
+          fields: [
+            defineField({ name: "value", title: "Figure", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "label", title: "Label", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "note", title: "Source note", type: "string", description: "e.g. vs. manual, per customer feedback" }),
+          ],
+          preview: { select: { title: "value", subtitle: "label" } },
+        }),
+      ],
     }),
   ],
   preview: {

@@ -1091,6 +1091,46 @@ body:has(.vid-dialog[open]) {
   margin: 0;
 }
 
+/* The whole quote (new site) is a paragraph, not a pull-quote: one size down. The mark's offset
+   reads --lh-quote, so both move together. */
+.tst-quote.is-long {
+  --fs-quote: 20px;
+  --lh-quote: 30px;
+}
+@media (min-width: 1024px) {
+  .tst-quote.is-long {
+    --fs-quote: 28px;
+    --lh-quote: 38px;
+  }
+}
+
+/* Results under the quote (new site): figure, label, source. */
+.tst-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px 48px;
+  max-width: 640px;
+  margin: 40px 0 0;
+}
+.tst-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tst-result .tst-result-value {
+  order: -1;
+  margin: 0 0 4px;
+  color: var(--text-1);
+}
+.tst-result .tst-result-label {
+  font-weight: 500;
+  color: var(--text-1);
+}
+.tst-result .tst-result-note {
+  margin: 0;
+  color: var(--text-2);
+}
+
 /* ═══════════════════════ Motion (all inside no-preference) ═══════════════════════ */
 
 @media (prefers-reduced-motion: no-preference) {

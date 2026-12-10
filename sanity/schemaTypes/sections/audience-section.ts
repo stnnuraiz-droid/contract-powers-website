@@ -51,6 +51,13 @@ export const audienceSection = defineType({
               description: "Displayed uppercase; line breaks kept (e.g. ASSET\\nMANAGEMENT).",
             }),
             defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+            defineField({
+              name: "detail",
+              title: "Description (new site)",
+              type: "text",
+              rows: 3,
+              description: "The new site shows this instead of the Description: a real example of the role's work.",
+            }),
             ctaField("link", "Link"),
             defineField({
               name: "image",

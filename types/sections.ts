@@ -8,9 +8,11 @@ import type {
   FeatureTourSection,
   PageHeroSection,
   PlanComparisonSection,
+  PricingAddOn,
   ResourcesSection,
   StorySection,
   TableSection,
+  TestimonialResult,
   ValuesSection,
 } from "./sections-extra";
 
@@ -26,10 +28,12 @@ export type {
   FeatureTourSection,
   PageHeroSection,
   PlanComparisonSection,
+  PricingAddOn,
   ResourcesSection,
   RiskTone,
   StorySection,
   TableSection,
+  TestimonialResult,
   ValueIcon,
   ValuesSection,
 } from "./sections-extra";
@@ -64,6 +68,8 @@ export interface HeroSection extends SectionBase {
   eyebrow?: string;
   heading?: string;
   subheading?: string;
+  /** New site only: shown instead of `subheading` (the live site keeps that). */
+  lede?: string;
   primaryCta?: SectionCta;
   /** Quiet text link under the buttons (the free obligation audit). */
   secondaryLink?: SectionCta;
@@ -133,6 +139,8 @@ export interface AudienceCard {
   role?: string;
   title?: string;
   description?: string;
+  /** New site only: shown instead of `description` (a real example of the role's work). */
+  detail?: string;
   link?: SectionCta;
   image?: SanityImage;
 }
@@ -240,6 +248,10 @@ export interface PricingPlan {
   monthlyPeriod?: string;
   /** New site only: the old site's button wording; the live site still shows `cta.label`. */
   buttonLabel?: string;
+  /** New site only: who the plan is for, one line under the price. */
+  audience?: string;
+  /** New site only: shown after `features`. */
+  moreFeatures?: string[];
 }
 
 /** 09 / Annual plan pricing (Figma 82:890). */
@@ -247,8 +259,13 @@ export interface PricingSection extends SectionBase {
   _type: "pricingSection";
   heading?: string;
   intro?: string;
+  /** New site only: shown instead of `intro`. */
+  lede?: string;
   plans?: PricingPlan[];
   footnote?: string;
+  /** New site only: the optional add-ons row under the plans. */
+  addOnsLabel?: string;
+  addOns?: PricingAddOn[];
   /** New site only: the Monthly / Annual switch (shown when a plan has a monthly price). */
   monthlyLabel?: string;
   annualLabel?: string;
@@ -261,6 +278,8 @@ export interface Assurance {
   _key: string;
   title?: string;
   description?: string;
+  /** New site only: shown instead of `description`. */
+  detail?: string;
   icon?: AssuranceIcon;
 }
 
@@ -294,8 +313,12 @@ export interface TestimonialSection extends SectionBase {
   heading?: string;
   label?: string;
   quote?: string;
+  /** New site only: shown instead of `quote`. */
+  fullQuote?: string;
   authorName?: string;
   authorRole?: string;
   authorInitials?: string;
   companyLogo?: SanityImage;
+  /** New site only: figures under the quote, each with its source. */
+  results?: TestimonialResult[];
 }
