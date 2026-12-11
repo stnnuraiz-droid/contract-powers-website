@@ -51,6 +51,13 @@ export const audienceSection = defineType({
               description: "Displayed uppercase; line breaks kept (e.g. ASSET\\nMANAGEMENT).",
             }),
             defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+            defineField({
+              name: "detail",
+              title: "Description (new site)",
+              type: "text",
+              rows: 3,
+              description: "The new site shows this instead of the Description: a real example of the role's work.",
+            }),
             ctaField("link", "Link"),
             defineField({
               name: "image",
@@ -61,6 +68,31 @@ export const audienceSection = defineType({
             }),
           ],
           preview: { select: { title: "role", subtitle: "description", media: "image" } },
+        }),
+      ],
+    }),
+    defineField({
+      name: "moreRolesHeading",
+      title: "More roles heading",
+      type: "string",
+      description: "Current site only. The redesign shows the extra roles as full cards after the main three, without a heading.",
+    }),
+    defineField({
+      name: "moreRoles",
+      title: "More roles (cards 04 onward)",
+      type: "array",
+      validation: (rule) => rule.max(6),
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "audienceRole",
+          fields: [
+            defineField({ name: "role", title: "Role", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "title", title: "Card title", type: "string", description: "Optional; the role is used when empty." }),
+            defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+            ctaField("link", "Link (optional; the main cards' link is used when empty)"),
+          ],
+          preview: { select: { title: "role", subtitle: "description" } },
         }),
       ],
     }),

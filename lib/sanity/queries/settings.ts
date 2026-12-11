@@ -23,6 +23,12 @@ export const SETTINGS_QUERY = groq`
         label,
         url,
         openInNewTab
+      },
+      pageLinks[] {
+        _key,
+        label,
+        url,
+        openInNewTab
       }
     },
     footer-> {
@@ -46,6 +52,31 @@ export const SETTINGS_QUERY = groq`
         _key,
         label,
         url
+      },
+      newSite {
+        description,
+        email,
+        columns[] {
+          _key,
+          heading,
+          links[] {
+            _key,
+            label,
+            url,
+            openInNewTab
+          }
+        },
+        bottomText,
+        compare {
+          info,
+          legalLinks[] {
+            _key,
+            label,
+            url,
+            openInNewTab
+          },
+          note
+        }
       }
     }
   }

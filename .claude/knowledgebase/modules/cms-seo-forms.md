@@ -28,16 +28,40 @@
   `connection()`, it made every crawler hit query Sanity live), `app/robots.ts`, `app/icon.svg` (brand mark),
   JSON-LD: Organization (`app/page.tsx`), FAQPage (`faq-section.tsx`), via `serialize-json-ld.ts`.
 
-## Demo form → email
-- `components/sections/demo-request-form.tsx` (client) and `app/api/demo-request/route.ts` share
-  `lib/validation/demo-request.ts` (Zod). Route: 4 KB cap in bytes, enforced before reading
+## Demo form → the client's audit_requests table + email (the free audit form since 2026-12-07)
+- On the redesign the form is the old site's /free-audit form: name, email, company, projectName,
+  contractTypes (1+ of PPA, Interconnection agreement, O&M, Lease, EPC, Other), trackingMethod (one of
+  Spreadsheet, Compliance software, Calendar reminders, We don't yet), notes (optional, ≤ 2,000). The two
+  lists are code-owned in `lib/validation/demo-request.ts` because the server checks them; labels are
+  redesign-only CMS fields (`projectLabel` … `demoLinkLabel`, group "Audit form (new site)"). No demo
+  option: demos go to the HubSpot scheduler (link under the form). The retired choice fields
+  (`defaultInterest`, `interestLabel`, `demoOption`, `auditOption`, `auditNote`) are hidden in the
+  schema and still hold values in the dataset (CARRY-OVER). The email lists every answer
+  (`composeDemoRequestEmail`), subject "Free obligation audit request · name (company)".
+- `components/sections/demo-request-form.tsx` (client, fields in `demo-form-fields.tsx`) and
+  `app/api/demo-request/route.ts` share `lib/validation/demo-request.ts` (Zod). Route: 20,000-byte cap
+  (was 4 KB; 2,000 characters of notes can reach ~12 KB of escaped JSON), enforced before reading
   (Content-Length over the cap refused; chunked bodies read only up to it → 413), 400 on bad JSON/validation, honeypot
-  `website` → silent 200 (nothing sent), else `lib/email/send-demo-request-email.ts` (HTML-escaped,
-  Reply-To = requester) via nodemailer (`lib/email/*`, pattern from softonoma-v2).
+  `website` → silent 200 (nothing sent), else delivery:
+  - **`AUDIT_DB_URL` + `AUDIT_DB_KEY` set (2026-12-09, as the old site):** `lib/audit-requests/save-audit-request.ts`
+    inserts one row into the client's Lovable Cloud (Supabase) table `audit_requests` via PostgREST
+    (`POST /rest/v1/audit_requests`, headers `apikey` + `Authorization: Bearer` with the project's public key,
+    `Prefer: return=minimal`, 10 s timeout), the old page's columns and values: name, email, company,
+    project_name, contract_types (labels), tracking_method (label), notes (empty → null). The visitor sees
+    success only when the row is saved (old site: error iff the insert fails); the email below is sent in
+    parallel as a copy and its failure is only logged. Config must be https (http only for localhost, the test
+    mock); one variable without the other → 500. Logs carry error names, messages and status codes only: never
+    the key, the visitor's values or the database's response text (it can quote them).
+  - **Not set:** as before, `lib/email/send-demo-request-email.ts` (HTML-escaped, Reply-To = requester) via
+    nodemailer (`lib/email/*`, pattern from softonoma-v2); its failure is the visitor's error.
 - Env (values never in the repo): `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
   `SMTP_PASSWORD`, `CONTACT_EMAIL_RECIPIENT`, `CONTACT_EMAIL_FROM_NAME`. Missing → 500 with a
   generic message in production (detail only in development logs).
-- **Delivery is untested end to end** until SMTP credentials exist.
+- **Delivery is untested end to end** until SMTP credentials exist, and the database insert until the client's
+  key is set: the first real submission after that writes a real row in the client's table (their call when).
+  Tested against a local mock of the endpoint (scratchpad `audit-db-mock.cjs` + `audit-db-check.cjs`), with the
+  site started with `AUDIT_DB_URL=http://localhost:3698` and email disabled by an invalid
+  `CONTACT_EMAIL_RECIPIENT` (process env wins over `.env.local`).
 - No rate limit in code: add a Vercel WAF rate-limit rule on `/api/demo-request` at launch
   (docs/SETUP.md §6). Never send a *valid* test request locally if `.env.local` has SMTP values —
   it emails the real recipient.
@@ -45,7 +69,7 @@
 ## Security (T24, 2026-11-19)
 - `next` 16.4.6 (16.2.4 had critical audit advisories). Re-run `npm audit --omit=dev` before releases;
   remaining items are Sanity CLI tooling (not runtime), nodemailer `raw`/`resolveContent` (unused
-  features) and zod collections (no arrays in the schema) — upgrades tracked in CARRY-OVER.
+  features) and zod collections (GHSA-mrhx-c7xc-m3w5; since 2026-12-07 the form has one list, `contractTypes`, max 6, but the 20,000-byte body cap stops oversized lists: 6,600 items at 26 KB took 34 ms and 4 MB) — upgrades tracked in CARRY-OVER.
 - `next.config.ts` sends on every route: CSP (`frame-ancestors 'none'; base-uri 'self'; object-src
   'none'; form-action 'self'; frame-src` youtube-nocookie, player.vimeo, vercel.live), X-Frame-Options
   DENY, nosniff, Referrer-Policy, Permissions-Policy; `poweredByHeader: false`. **Adding a new embed or

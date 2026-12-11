@@ -1,59 +1,70 @@
-import Image from "next/image";
-
-import photoFallback from "@/assets/figma-refs/demo/energy-team.jpg";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { photoUrl } from "@/lib/sanity/image";
+import demoPhoto from "@/assets/photos/towers-sunset.jpg";
+import { GradedPhoto } from "@/components/ui/graded-photo";
+import { SectionLabel } from "@/components/ui/section-label";
+import { DEMO_BOOKING_URL } from "@/constants/site-links";
 import type { DemoFormSection } from "@/types/sections";
 
 import { DemoRequestForm } from "./demo-request-form";
 
 interface DemoFormSectionProps {
   section: DemoFormSection;
+  number?: number;
 }
 
 /**
- * 11 / Demo invitation + Form (Figma 82:910): photograph beside the
- * enquiry column (eyebrow, heading, intro, form). Anchor #demo is the
- * target of every "Book a demo" CTA.
+ * §09 Demo (design-spec §5.12): a two-panel frame, graded photograph with the
+ * pitch on the left and the free audit form on the right (the old site's
+ * /free-audit questions; demos are booked in HubSpot, linked under the form).
+ * Anchors #demo and #audit land here. The section label sits above the frame
+ * so its node can stay on the page spine.
  */
-export function DemoFormSectionComponent({ section }: DemoFormSectionProps) {
-  const image = section.image;
-
+export function DemoFormSectionComponent({ section, number }: DemoFormSectionProps) {
   return (
-    <section id="demo" className="scroll-mt-[24px] bg-[var(--color-surface-raised)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[72px] lg:flex-row lg:items-start lg:gap-[48px] lg:py-[80px] xl:gap-[96px]">
-        {/* 512 : 640 proportions (exact Figma widths at 1440), shrinking together on smaller laptops. */}
-        <div className="relative hidden aspect-[16/9] w-full min-w-0 md:block lg:aspect-[512/660] lg:flex-[512_1_0%]">
-          <Image
-            src={image?.asset ? photoUrl(image, 1440) : photoFallback}
-            alt={image?.asset ? (image.alt ?? "") : "Energy professional reviewing site plans"}
-            fill
-            sizes="(min-width: 1024px) 512px, 100vw"
-            className="object-cover object-[50%_18%] lg:object-center"
-          />
-        </div>
-        <div className="flex w-full min-w-0 flex-col gap-[var(--space-6)] lg:flex-[640_1_0%]">
-          {section.eyebrow ? <Eyebrow>{section.eyebrow}</Eyebrow> : null}
-          {section.heading ? (
-            <h2 className="text-display-lg whitespace-pre-line text-[var(--color-foreground)]">{section.heading}</h2>
-          ) : null}
-          {section.intro ? (
-            <p className="text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
-              {section.intro}
-            </p>
-          ) : null}
-          <DemoRequestForm
-            labels={{
-              nameLabel: section.nameLabel ?? "Your name",
-              namePlaceholder: section.namePlaceholder ?? "Full name",
-              emailLabel: section.emailLabel ?? "Work email",
-              emailPlaceholder: section.emailPlaceholder ?? "you@company.com",
-              companyLabel: section.companyLabel ?? "Company",
-              companyPlaceholder: section.companyPlaceholder ?? "Company name",
-              submitLabel: section.submitLabel ?? "Request a demo",
-              successMessage: section.successMessage ?? "Thanks — we have your request and will be in touch shortly.",
-            }}
-          />
+    <section id="demo" aria-labelledby="demo-heading" className="spine demo section-y">
+      {/* Target of the "free obligation audit" links on the same page. */}
+      <span id="audit" aria-hidden="true" className="demo-anchor" />
+      <div className="container-x">
+        <SectionLabel number={number} text={section.eyebrow} />
+
+        <div className="demo-panel">
+          <div className="demo-visual theme-island">
+            {/* Transmission towers at sunset: the towers and sky fill the upper frame, the copy sits on the dark lower half. */}
+            <GradedPhoto src={demoPhoto} exposure={1} sizes="(min-width: 1024px) 624px, 100vw" position="50% 40%" />
+            <div aria-hidden="true" className="demo-scrim" />
+            <p className="demo-fig fig-caption">FIG. 07 · Transmission, sunset</p>
+            <div className="demo-copy">
+              {section.heading ? (
+                <h2 id="demo-heading" className="t-display-l cms-lines demo-h2 text-[var(--text-1)]">
+                  {section.heading}
+                </h2>
+              ) : null}
+              {section.intro ? <p className="t-lead demo-intro text-[var(--text-2)]">{section.intro}</p> : null}
+            </div>
+          </div>
+
+          <div className="demo-formcol">
+            <DemoRequestForm
+              labels={{
+                nameLabel: section.nameLabel ?? "Your name",
+                namePlaceholder: section.namePlaceholder ?? "Full name",
+                emailLabel: section.emailLabel ?? "Work email",
+                emailPlaceholder: section.emailPlaceholder ?? "you@company.com",
+                companyLabel: section.companyLabel ?? "Company",
+                companyPlaceholder: section.companyPlaceholder ?? "Company name",
+                projectLabel: section.projectLabel ?? "Project name",
+                projectPlaceholder: section.projectPlaceholder ?? "e.g. Cedar Ridge Wind",
+                contractTypesLabel: section.contractTypesLabel ?? "Contract types you'll send",
+                trackingLabel: section.trackingLabel ?? "How do you track obligations today?",
+                trackingPlaceholder: section.trackingPlaceholder ?? "Choose one",
+                notesLabel: section.notesLabel ?? "Anything we should know",
+                notesPlaceholder: section.notesPlaceholder ?? "Optional",
+                // The shared submitLabel and successMessage still say "demo" for the live site.
+                submitLabel: section.auditSubmitLabel ?? "Claim your free audit",
+                successMessage: section.auditSuccessMessage ?? "Thanks. We'll email you an NDA and an upload link within one business day.",
+                demoLink: { label: section.demoLinkLabel ?? "Prefer a live demo first? Book a demo", url: DEMO_BOOKING_URL },
+              }}
+            />
+          </div>
         </div>
       </div>
     </section>

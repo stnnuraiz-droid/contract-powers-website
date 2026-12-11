@@ -13,6 +13,10 @@ export async function sendMail(options: SendMailOptions): Promise<void> {
     secure: config.secure,
     requireTLS: !config.secure,
     auth: { user: config.user, pass: config.password },
+    // A stuck mail server must not hold the visitor's request (nodemailer waits minutes by default).
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
   });
 
   await transporter.sendMail({ from: fromAddress, to: config.recipient, ...options });

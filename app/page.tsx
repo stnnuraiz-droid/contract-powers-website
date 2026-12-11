@@ -8,6 +8,8 @@ import { getSettings } from "@/lib/sanity/settings";
 import { buildPageMetadata } from "@/lib/seo/build-page-metadata";
 import { serializeJsonLd } from "@/lib/seo/serialize-json-ld";
 import { getSiteUrl } from "@/lib/seo/site-url";
+import { BRAND_NAME, brandName } from "@/lib/utils/brand";
+import { bookingUrl } from "@/lib/utils/site-links";
 
 export const revalidate = 60;
 
@@ -19,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!page) return {};
   return buildPageMetadata(page, {
     siteUrl: getSiteUrl(settings?.siteUrl),
-    siteName: settings?.title ?? "Contract Power",
+    siteName: brandName(settings?.title) ?? BRAND_NAME,
   });
 }
 
@@ -32,10 +34,10 @@ export default async function HomePage() {
 
   if (!page?.sections?.length) {
     return (
-      <main className="section-padding-lg mx-auto flex min-h-[60vh] w-full max-w-[var(--site-max-width)] flex-col justify-center gap-[var(--space-4)] px-[var(--site-gutter)]">
-        <p className="text-eyebrow text-[var(--color-accent)]">Contract Power</p>
-        <h1 className="text-display-lg text-[var(--color-foreground)]">Content not seeded yet.</h1>
-        <p className="max-w-[480px] text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
+      <main className="container-x section-y flex min-h-[60vh] flex-col justify-center gap-[16px] pt-[calc(var(--header-h)+64px)]">
+        <p className="t-label text-[var(--current)]">{BRAND_NAME}</p>
+        <h1 className="t-display-l text-[var(--text-1)]">Content not seeded yet.</h1>
+        <p className="t-body max-w-[480px] text-[var(--text-2)]">
           {isSanityConfigured()
             ? "The Sanity dataset has no published home page. Run `npm run seed:home` (needs SANITY_API_WRITE_TOKEN in .env.local) or publish a page with the `home` slug in the Studio."
             : "Sanity is not configured. Copy .env.example to .env.local and set the project id."}
@@ -48,7 +50,7 @@ export default async function HomePage() {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: settings?.title ?? "Contract Power",
+    name: brandName(settings?.title) ?? BRAND_NAME,
     description: settings?.description,
     ...(siteUrl ? { url: siteUrl } : {}),
     ...(settings?.logo?.asset ? { logo: urlFor(settings.logo).width(512).url() } : {}),
@@ -56,7 +58,11 @@ export default async function HomePage() {
 
   return (
     <main>
-      <SectionRenderer sections={page.sections} />
+      <SectionRenderer
+        sections={page.sections}
+        reorder
+        siteCta={{ label: settings?.headerCtaLabel ?? "Book a demo", url: bookingUrl(settings?.headerCtaUrl) }}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organization) }} />
     </main>
   );

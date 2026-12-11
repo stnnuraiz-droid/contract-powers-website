@@ -1,4 +1,5 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { TextLink } from "@/components/ui/button";
+import { SectionLabel } from "@/components/ui/section-label";
 import { serializeJsonLd } from "@/lib/seo/serialize-json-ld";
 import type { FaqSection } from "@/types/sections";
 
@@ -6,14 +7,17 @@ import { FaqAccordion } from "./faq-accordion";
 
 interface FaqSectionProps {
   section: FaqSection;
+  number?: number;
 }
 
 /**
- * 10 / Frequently asked questions (Figma 82:898): intro column beside the
+ * §08 FAQ (design-spec §5.11): a sticky intro column beside an exclusive
  * accordion, plus FAQPage JSON-LD built from the same CMS content.
  */
-export function FaqSectionComponent({ section }: FaqSectionProps) {
-  const items = (section.items ?? []).filter((item) => item.question && item.answer);
+export function FaqSectionComponent({ section, number }: FaqSectionProps) {
+  // "questions" holds the old site's FAQ (new site only); the live site's "items" are the fallback.
+  const source = section.questions?.length ? section.questions : section.items;
+  const items = (source ?? []).filter((item) => item.question && item.answer);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -25,27 +29,25 @@ export function FaqSectionComponent({ section }: FaqSectionProps) {
   };
 
   return (
-    <section id="faq" className="bg-[var(--color-surface)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[40px] px-[var(--site-gutter)] py-[72px] lg:flex-row lg:items-start lg:gap-[64px] lg:py-[80px]">
-        <div className="flex flex-col gap-[var(--space-6)] lg:w-[304px] lg:shrink-0">
-          {section.eyebrow ? <Eyebrow>{section.eyebrow}</Eyebrow> : null}
-          {section.heading ? (
-            <h2 className="text-display-ml whitespace-pre-line text-[var(--color-foreground)]">{section.heading}</h2>
-          ) : null}
-          {section.intro ? (
-            <p className="text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]">
-              {section.intro}
-            </p>
-          ) : null}
+    <section id="faq" aria-labelledby="faq-heading" className="spine faq section-y">
+      <div className="container-x">
+        <div className="faq-grid grid-12">
+          <div className="faq-aside">
+            <SectionLabel number={number} text={section.eyebrow} />
+            {section.heading ? (
+              <h2 id="faq-heading" className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]">
+                {section.heading}
+              </h2>
+            ) : null}
+            {section.intro ? <p className="t-body mt-[20px] max-w-[360px] text-[var(--text-2)]">{section.intro}</p> : null}
+            <TextLink href="#demo" className="mt-[32px]">
+              Still deciding? Talk to us
+            </TextLink>
+          </div>
+          {items.length > 0 ? <FaqAccordion items={items} /> : null}
         </div>
-        {items.length > 0 ? <FaqAccordion items={items} /> : null}
       </div>
-      {items.length > 0 ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
-        />
-      ) : null}
+      {items.length > 0 ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} /> : null}
     </section>
   );
 }

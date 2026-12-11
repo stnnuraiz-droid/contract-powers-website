@@ -1,115 +1,126 @@
-import Image from "next/image";
-
-import solarFallback from "@/assets/figma-refs/about/solar.jpg";
-import teamsFallback from "@/assets/figma-refs/about/teams.jpg";
-import windFallback from "@/assets/figma-refs/about/wind.jpg";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { PillButton } from "@/components/ui/pill-button";
-import { photoUrl } from "@/lib/sanity/image";
+import featurePhoto from "@/assets/photos/offshore-technicians.jpg";
+import solarPhoto from "@/assets/photos/solar-aerial.jpg";
+import windPhoto from "@/assets/photos/turbine-sunset.jpg";
+import { TextLink } from "@/components/ui/button";
+import { GradedPhoto } from "@/components/ui/graded-photo";
+import { SectionLabel } from "@/components/ui/section-label";
 import type { AboutCollageSection } from "@/types/sections";
-import type { SanityImage } from "@/types/sanity";
 
 interface AboutCollageSectionProps {
   section: AboutCollageSection;
+  number?: number;
 }
 
-const SUPPORTING_FALLBACKS = [
-  { src: solarFallback, alt: "Solar panel field in low sun" },
-  { src: windFallback, alt: "Wind turbines on a coastal ridge" },
-];
+/** Decorative micro-copy is code-owned (design-spec §8). */
+const AGREEMENT_TYPES = ["PPA", "LGIA", "O&M", "BESS", "ISO tariffs"];
 
-function CollageImage({
-  image,
-  fallback,
-  width,
-  height,
-  sizes,
-  className,
-}: {
-  image: SanityImage | undefined;
-  fallback: { src: typeof teamsFallback; alt: string };
-  width: number;
-  height: number;
-  sizes: string;
-  className?: string;
-}) {
-  return image?.asset ? (
-    <Image
-      src={photoUrl(image, width * 2, height * 2)}
-      alt={image.alt ?? ""}
-      width={width}
-      height={height}
-      sizes={sizes}
-      className={className}
-    />
-  ) : (
-    <Image
-      src={fallback.src}
-      alt={fallback.alt}
-      width={width}
-      height={height}
-      sizes={sizes}
-      className={className}
-    />
-  );
-}
+const TILES = [
+  {
+    key: "feature",
+    src: featurePhoto,
+    alt: "Technicians inspecting cable terminations on an offshore wind turbine platform",
+    exposure: 1,
+    position: "45% 50%",
+    sizes: "(min-width: 1280px) 372px, (min-width: 1024px) 280px, (min-width: 768px) 428px, 100vw",
+    type: "O&M",
+    ext: "Offshore",
+  },
+  {
+    key: "solar",
+    src: solarPhoto,
+    alt: "Aerial view of a utility-scale solar farm in a valley",
+    exposure: 1,
+    position: "60% 60%",
+    sizes: "(min-width: 1280px) 216px, (min-width: 1024px) 170px, (min-width: 768px) 252px, 50vw",
+    type: "Solar",
+    ext: "Utility-scale",
+  },
+  {
+    key: "wind",
+    src: windPhoto,
+    alt: "Wind turbines on a ridgeline at dusk",
+    exposure: 1.05,
+    position: "52% 60%",
+    sizes: "(min-width: 1280px) 216px, (min-width: 1024px) 170px, (min-width: 768px) 252px, 50vw",
+    type: "Wind",
+    ext: "Onshore",
+  },
+] as const;
 
 /**
- * 02 / About + Image collage (Figma 82:223): editorial introduction on a
- * surface background — copy column (eyebrow, display heading, paragraphs,
- * outline CTA) beside a three-image collage with a teal caption.
+ * §01 About (design-spec §5.4): copy column beside a three-tile collage of one
+ * graded photo set, captioned like plates in a technical report. Photos stay in
+ * code until launch; the CMS image fields are intentionally not rendered.
  */
-export function AboutCollageSectionComponent({ section }: AboutCollageSectionProps) {
-  const { eyebrow, heading, paragraphs, cta, featureImage, collageCaption } = section;
-  const supporting = section.supportingImages ?? [];
+export function AboutCollageSectionComponent({ section, number }: AboutCollageSectionProps) {
+  const { eyebrow, heading, paragraphs, cta, collageCaption } = section;
+  const [lead, ...rest] = paragraphs ?? [];
 
   return (
-    <section id="about" className="bg-[var(--color-surface)]">
-      <div className="mx-auto flex w-full max-w-[var(--site-max-width)] flex-col gap-[48px] px-[var(--site-gutter)] py-[80px] lg:flex-row lg:items-center lg:gap-[48px] xl:gap-[96px]">
-        {/* 600 : 552 proportions (exact Figma widths at 1440), shrinking together on smaller laptops. */}
-        <div className="flex min-w-0 flex-col items-start gap-[var(--space-6)] lg:flex-[600_1_0%]">
-          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          {heading ? (
-            <h2 className="text-display-lg whitespace-pre-line text-[var(--color-foreground)]">
-              {heading}
-            </h2>
-          ) : null}
-          {paragraphs?.map((paragraph, index) => (
-            <p
-              key={index}
-              className="max-w-[480px] text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-foreground-muted)]"
-            >
-              {paragraph}
-            </p>
-          ))}
-          {cta?.label && cta?.url ? (
-            <PillButton label={cta.label} href={cta.url} variant="outline" />
-          ) : null}
-        </div>
-
-        <div className="flex w-full min-w-0 flex-col gap-[var(--space-4)] lg:flex-[552_1_0%]">
-          <CollageImage
-            image={featureImage}
-            fallback={{ src: teamsFallback, alt: "Team discussing contracts in an office" }}
-            width={552}
-            height={280}
-            sizes="(min-width: 1024px) 552px, 100vw"
-            className="aspect-[552/280] w-full object-cover"
-          />
-          <div className="grid grid-cols-2 gap-[var(--space-4)]">
-            {[0, 1].map((slot) => (
-              <CollageImage
-                key={supporting[slot]?._key ?? slot}
-                image={supporting[slot]}
-                fallback={SUPPORTING_FALLBACKS[slot]}
-                width={268}
-                height={220}
-                sizes="(min-width: 1024px) 268px, 50vw"
-                className="aspect-[268/220] w-full object-cover"
-              />
-            ))}
+    <section id="about" className="ab spine">
+      <div className="container-x section-y">
+        <div className="grid-12 ab-grid-12">
+          <div className="ab-text">
+            <SectionLabel number={number} text={eyebrow} />
+            {heading ? (
+              <h2 className="t-display-l cms-lines ab-h2" data-reveal>
+                {heading}
+              </h2>
+            ) : null}
+            {lead ? (
+              <div className="ab-copy" data-reveal>
+                <p className="t-lead ab-lead">{lead}</p>
+                {rest.map((paragraph, index) => (
+                  <p key={index} className="t-body ab-para">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            ) : null}
+            <ul className="ab-chips" aria-label="Agreement types covered" data-reveal>
+              {AGREEMENT_TYPES.map((type) => (
+                <li key={type} className="chip">
+                  {type}
+                </li>
+              ))}
+            </ul>
+            {cta?.label && cta?.url ? (
+              <div className="ab-cta" data-reveal>
+                <TextLink href={cta.url}>{cta.label}</TextLink>
+              </div>
+            ) : null}
           </div>
-          {collageCaption ? <Eyebrow>{collageCaption}</Eyebrow> : null}
+
+          <figure className="ab-collage">
+            <div className="ab-tiles">
+              {TILES.map((tile, index) => (
+                <div key={tile.key} className={`ab-tile ab-tile-${tile.key}`} style={{ ["--i" as string]: index }}>
+                  <GradedPhoto
+                    src={tile.src}
+                    alt={tile.alt}
+                    exposure={tile.exposure}
+                    position={tile.position}
+                    sizes={tile.sizes}
+                    className={`ab-photo ab-photo-${tile.key}`}
+                  >
+                    {tile.key === "feature" ? <div aria-hidden="true" className="photo-layer ab-feature-scrim" /> : null}
+                  </GradedPhoto>
+                  <p className="ab-tag t-micro">
+                    <span aria-hidden="true" className="ab-tag-dot" />
+                    <span>{tile.type}</span>
+                    <span className="ab-tag-ext">
+                      <span aria-hidden="true"> · </span>
+                      {tile.ext}
+                    </span>
+                  </p>
+                </div>
+              ))}
+            </div>
+            <figcaption className="ab-fig fig-caption">
+              <span>{collageCaption}</span>
+              <span>FIG. 02–04</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

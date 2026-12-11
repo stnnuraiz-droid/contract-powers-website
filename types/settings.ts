@@ -6,6 +6,7 @@ export interface Navigation {
   _id: string;
   title?: string;
   items?: NavigationItem[];
+  pageLinks?: NavigationItem[];
 }
 
 export interface FooterColumn {
@@ -23,6 +24,19 @@ export interface Footer {
   columns?: FooterColumn[];
   bottomText?: string;
   legalLinks?: Array<Pick<SanityLink, "_key" | "label" | "url">>;
+  /** New site only (the old site's footer, 2026-12-09); the live site reads the fields above. */
+  newSite?: {
+    description?: string;
+    email?: string;
+    columns?: FooterColumn[];
+    bottomText?: string;
+    /** The Compare page's short footer (the old site's comparison footer). */
+    compare?: {
+      info?: string;
+      legalLinks?: SanityLink[];
+      note?: string;
+    };
+  };
 }
 
 export interface Settings {

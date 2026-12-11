@@ -1,4 +1,43 @@
+import type { ArticleSection, LegalSection } from "./legal";
 import type { SanityImage } from "./sanity";
+import type {
+  AuditCtaSection,
+  CardsSection,
+  ComparisonSection,
+  DiligenceSection,
+  FeatureTourSection,
+  PageHeroSection,
+  PlanComparisonSection,
+  PricingAddOn,
+  ResourcesSection,
+  StorySection,
+  TableSection,
+  TestimonialResult,
+  ValuesSection,
+} from "./sections-extra";
+
+export type {
+  AuditCtaSection,
+  CardsSection,
+  ComparisonSection,
+  ComparisonValue,
+  DiligenceSection,
+  FeaturePreview,
+  FeatureTourExtra,
+  FeatureTourItem,
+  FeatureTourSection,
+  PageHeroSection,
+  PlanComparisonSection,
+  PricingAddOn,
+  ResourcesSection,
+  RiskTone,
+  StorySection,
+  TableSection,
+  TestimonialResult,
+  ValueIcon,
+  ValuesSection,
+} from "./sections-extra";
+export type { ArticleSection, LegalBodyItem, LegalSection, LegalTable } from "./legal";
 
 /**
  * Page-builder section types. One interface per section — keep in sync with
@@ -29,7 +68,11 @@ export interface HeroSection extends SectionBase {
   eyebrow?: string;
   heading?: string;
   subheading?: string;
+  /** New site only: shown instead of `subheading` (the live site keeps that). */
+  lede?: string;
   primaryCta?: SectionCta;
+  /** Quiet text link under the buttons (the free obligation audit). */
+  secondaryLink?: SectionCta;
   stats?: HeroStat[];
   backgroundImage?: SanityImage;
 }
@@ -60,15 +103,6 @@ export interface LogoStripSection extends SectionBase {
   logos?: CustomerLogo[];
 }
 
-export type PlatformToolIcon = "fileManager" | "dueDiligence" | "powerReg" | "agents" | "riskMatrix";
-
-export interface PlatformTool {
-  _key: string;
-  title?: string;
-  description?: string;
-  icon?: PlatformToolIcon;
-}
-
 /** 04 / Focused dashboard crop (Figma 128:261). */
 export interface PlatformSection extends SectionBase {
   _type: "platformSection";
@@ -80,8 +114,6 @@ export interface PlatformSection extends SectionBase {
   previewLabel?: string;
   previewBadge?: string;
   dashboardImage?: SanityImage;
-  toolsHeading?: string;
-  tools?: PlatformTool[];
 }
 
 export interface WorkflowStep {
@@ -107,6 +139,8 @@ export interface AudienceCard {
   role?: string;
   title?: string;
   description?: string;
+  /** New site only: shown instead of `description` (a real example of the role's work). */
+  detail?: string;
   link?: SectionCta;
   image?: SanityImage;
 }
@@ -117,6 +151,16 @@ export interface AudienceSection extends SectionBase {
   heading?: string;
   selectorLabel?: string;
   cards?: AudienceCard[];
+  moreRolesHeading?: string;
+  moreRoles?: AudienceRole[];
+}
+
+export interface AudienceRole {
+  _key: string;
+  role?: string;
+  title?: string;
+  description?: string;
+  link?: SectionCta;
 }
 
 export type PageSection =
@@ -130,7 +174,20 @@ export type PageSection =
   | SecuritySection
   | PricingSection
   | FaqSection
-  | DemoFormSection;
+  | DemoFormSection
+  | DiligenceSection
+  | ComparisonSection
+  | PlanComparisonSection
+  | StorySection
+  | ValuesSection
+  | ResourcesSection
+  | PageHeroSection
+  | TableSection
+  | CardsSection
+  | FeatureTourSection
+  | AuditCtaSection
+  | LegalSection
+  | ArticleSection;
 
 /** 11 / Demo invitation + Form (Figma 82:910). */
 export interface DemoFormSection extends SectionBase {
@@ -145,8 +202,20 @@ export interface DemoFormSection extends SectionBase {
   emailPlaceholder?: string;
   companyLabel?: string;
   companyPlaceholder?: string;
+  /** Shared with the live site (it still renders the demo form). */
   submitLabel?: string;
   successMessage?: string;
+  /** Redesign only: the free audit questions copied from the old /free-audit form. */
+  projectLabel?: string;
+  projectPlaceholder?: string;
+  contractTypesLabel?: string;
+  trackingLabel?: string;
+  trackingPlaceholder?: string;
+  notesLabel?: string;
+  notesPlaceholder?: string;
+  auditSubmitLabel?: string;
+  auditSuccessMessage?: string;
+  demoLinkLabel?: string;
 }
 
 export interface FaqItem {
@@ -162,6 +231,8 @@ export interface FaqSection extends SectionBase {
   heading?: string;
   intro?: string;
   items?: FaqItem[];
+  /** New site only: the old site's questions; shown instead of `items` when set. */
+  questions?: FaqItem[];
 }
 
 export interface PricingPlan {
@@ -173,6 +244,17 @@ export interface PricingPlan {
   features?: string[];
   cta?: SectionCta;
   highlighted?: boolean;
+  /** New site only (the live site reads none of these): the Monthly side of the billing switch. */
+  monthlyPrice?: string;
+  monthlyPeriod?: string;
+  /** New site only: the old site's button wording; the live site still shows `cta.label`. */
+  buttonLabel?: string;
+  /** New site only: who the plan is for, one line under the price. */
+  audience?: string;
+  /** New site only: shown instead of `features` (the old site's wording). */
+  featuresNew?: string[];
+  /** New site only: shown after the features. */
+  moreFeatures?: string[];
 }
 
 /** 09 / Annual plan pricing (Figma 82:890). */
@@ -180,8 +262,17 @@ export interface PricingSection extends SectionBase {
   _type: "pricingSection";
   heading?: string;
   intro?: string;
+  /** New site only: shown instead of `intro`. */
+  lede?: string;
   plans?: PricingPlan[];
   footnote?: string;
+  /** New site only: the optional add-ons row under the plans. */
+  addOnsLabel?: string;
+  addOns?: PricingAddOn[];
+  /** New site only: the Monthly / Annual switch (shown when a plan has a monthly price). */
+  monthlyLabel?: string;
+  annualLabel?: string;
+  saveLabel?: string;
 }
 
 export type AssuranceIcon = "soc2" | "noTraining" | "roles" | "sso";
@@ -190,7 +281,15 @@ export interface Assurance {
   _key: string;
   title?: string;
   description?: string;
+  /** New site only: shown instead of `description`. */
+  detail?: string;
   icon?: AssuranceIcon;
+}
+
+export interface SecurityFact {
+  _key: string;
+  label?: string;
+  value?: string;
 }
 
 export interface Integration {
@@ -206,6 +305,7 @@ export interface SecuritySection extends SectionBase {
   body?: string;
   cta?: SectionCta;
   assurances?: Assurance[];
+  facts?: SecurityFact[];
   integrationsLabel?: string;
   integrations?: Integration[];
 }
@@ -216,8 +316,12 @@ export interface TestimonialSection extends SectionBase {
   heading?: string;
   label?: string;
   quote?: string;
+  /** New site only: shown instead of `quote`. */
+  fullQuote?: string;
   authorName?: string;
   authorRole?: string;
   authorInitials?: string;
   companyLogo?: SanityImage;
+  /** New site only: figures under the quote, each with its source. */
+  results?: TestimonialResult[];
 }

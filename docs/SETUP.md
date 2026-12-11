@@ -58,6 +58,7 @@ the wrong thing.
    | `SANITY_REVALIDATE_SECRET` | a new random string (also used in the Sanity webhook below) |
    | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASSWORD` | the sending mailbox (from the lead) |
    | `CONTACT_EMAIL_RECIPIENT` / `CONTACT_EMAIL_FROM_NAME` | where demo requests go / sender name |
+   | `AUDIT_DB_URL` / `AUDIT_DB_KEY` | the client's Lovable Cloud project URL and its public (anon) key, from the client: free audit requests are saved in its `audit_requests` table like the old site. Set both or neither (one alone makes every submission fail). Server-only: never give them a `NEXT_PUBLIC_` prefix. Leave unset to keep the form email-only. Setting them means every real submission writes a row there. |
    `SANITY_API_WRITE_TOKEN` is **not** needed on Vercel (seeding is a local script).
 3. **Deploy** (production builds from `main`; later branch pushes create Preview deployments, which
    are noindex by design).

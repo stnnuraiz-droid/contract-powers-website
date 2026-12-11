@@ -1,5 +1,5 @@
 /**
- * Seeds the Contract Power dataset: navigation, footer, settings
+ * Seeds the ContractPower dataset: navigation, footer, settings
  * (singletons with fixed ids) and the `home` page with its sections.
  * Content comes from the Figma dark frame 82:134 (docs/figma-analysis.md).
  *
@@ -14,6 +14,9 @@ import path from "node:path";
 
 import { createClient } from "@sanity/client";
 import { config as loadEnv } from "dotenv";
+
+import { NEW_FIELDS, NEW_SECTIONS } from "./content/home-additions";
+import { syncPages } from "./lib/sync-pages";
 
 loadEnv({ path: ".env.local" });
 
@@ -53,10 +56,15 @@ async function uploadImage(relPath: string, alt: string): Promise<ImageRef> {
   return { _type: "image", asset: { _type: "reference", _ref: assetId }, alt };
 }
 
+/** Adds the client-gap fields (scripts/content/home-additions.ts) to the matching Figma sections. */
+function withNewFields<T extends { _type: string }>(sections: T[]): T[] {
+  return sections.map((section) => ({ ...section, ...(NEW_FIELDS[section._type] ?? {}) }));
+}
+
 async function run() {
   console.log(`Seeding project ${projectId}, dataset "${dataset}"…`);
 
-  const logo = await uploadImage("assets/brand/contractpower-logo-white.svg", "Contract Power");
+  const logo = await uploadImage("assets/brand/contractpower-logo-white.svg", "ContractPower");
   const heroPhoto = await uploadImage(
     "assets/figma-refs/hero/hero-full.png",
     "Aerial view of wind turbines and solar fields",
@@ -79,6 +87,9 @@ async function run() {
       { key: "madison", name: "Madison Energy Infrastructure", file: "madison-energy.png" },
       { key: "catalyze", name: "Catalyze", file: "catalyze.png" },
       { key: "envision", name: "Envision", file: "envision.png" },
+      // From the Figma file's second (hidden) logo row, cut out onto transparency.
+      { key: "cams", name: "CAMS (Consolidated Asset Management Services)", file: "cams.png" },
+      { key: "clean-energy-counsel", name: "Clean Energy Counsel", file: "clean-energy-counsel.png" },
     ].map(async ({ key, name, file }) => ({
       _key: key,
       _type: "customerLogo",
@@ -86,10 +97,8 @@ async function run() {
       logo: await uploadImage(`assets/figma-refs/logos/${file}`, name),
     })),
   );
-  const dashboard = await uploadImage(
-    "assets/figma-refs/platform/compliance-dashboard.png",
-    "Contract Power executive compliance dashboard",
-  );
+  // No dashboard image: the client's real dashboard is confidential, and the Platform
+  // section now renders an illustrative HTML product view (components/sections/product/).
   const videoPoster = await uploadImage(
     "assets/figma-refs/video/solar-poster.jpg",
     "Rows of solar panels seen from above",
@@ -179,7 +188,7 @@ async function run() {
   tx.createOrReplace({
     _id: "settings",
     _type: "settings",
-    title: "Contract Power",
+    title: "ContractPower",
     description: "Contract intelligence for the people behind clean energy.",
     logo,
     contactEmail: "",
@@ -196,14 +205,16 @@ async function run() {
     title: "Home",
     slug: { _type: "slug", current: "home" },
     seo: {
-      metaTitle: "Contract Power — AI contract intelligence for renewable energy",
+      metaTitle: "ContractPower | AI contract intelligence for renewable energy",
       metaDescription:
         "Understand your agreements. Track what matters. Give your energy portfolio a clearer path forward.",
       allowSearchEngineIndexing: true,
       includeInSitemap: true,
     },
     publishedAt: new Date().toISOString(),
+    // The Figma sections, extended with the client-gap fields, then the client-gap sections.
     sections: [
+      ...withNewFields([
       {
         _key: "hero",
         _type: "heroSection",
@@ -226,7 +237,7 @@ async function run() {
         heading: "Built for the\npeople behind\nclean energy.",
         paragraphs: [
           "Your portfolio runs on agreements. ContractPower brings the important language, obligations and risks into a workflow your team can actually use.",
-          "For asset managers, deal teams, legal and finance—working across solar, wind and storage.",
+          "For asset managers, deal teams, legal and finance, working across solar, wind and storage.",
         ],
         cta: { label: "Explore ContractPower", url: "#platform" },
         featureImage: aboutTeams,
@@ -251,8 +262,7 @@ async function run() {
         bullets: ["Portfolio and period filters", "Retrospective + forward risk"],
         link: { label: "Explore obligation tracking", url: "#demo" },
         previewLabel: "CONTRACT POWER   /   EXECUTIVE COMPLIANCE",
-        previewBadge: "REAL DASHBOARD",
-        dashboardImage: dashboard,
+        previewBadge: "PRODUCT PREVIEW",
         toolsHeading: "More clarity across your workflow.",
         tools: [
           { _key: "files", _type: "platformTool", title: "File Manager", description: "Keep agreements organized by project.", icon: "fileManager" },
@@ -268,7 +278,7 @@ async function run() {
         eyebrow: "FROM THE FIRST REVIEW TO THE NEXT DEADLINE.",
         heading: "Less searching.\nMore clarity.\nBetter next steps.",
         playLabel: "Watch platform overview",
-        playCaption: "See Contract Power in action",
+        playCaption: "See ContractPower in action",
         posterImage: videoPoster,
         steps: [
           { _key: "upload", _type: "workflowStep", label: "01 / UPLOAD", description: "Bring your agreements into one workspace." },
@@ -434,13 +444,19 @@ async function run() {
         companyLabel: "Company",
         companyPlaceholder: "Company name",
         submitLabel: "Request a demo",
-        successMessage: "Thanks — we have your request and will be in touch shortly.",
+        successMessage: "Thanks, we have your request and will be in touch shortly.",
       },
+      ]),
+      ...NEW_SECTIONS,
     ],
   });
 
   await tx.commit();
   console.log("Seeded: navigation, footer, settings, page-home.");
+
+  // Pages beyond home + the header page links (re-added after the navigation reset above).
+  await syncPages(client, { apply: true, replace: true });
+  console.log("Seeded: about, resources, compare, free-audit.");
 }
 
 run().catch((error) => {

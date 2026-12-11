@@ -1,5 +1,7 @@
 import { groq } from "next-sanity";
 
+import { EXTRA_SECTION_FIELDS } from "./section-fields-extra";
+
 /**
  * Projection for every page-builder section. One conditional block per
  * section type — keep in sync with `sanity/schemaTypes/shared/section-members.ts`,
@@ -14,7 +16,12 @@ export const SECTION_FIELDS = groq`
     eyebrow,
     heading,
     subheading,
+    lede,
     primaryCta {
+      label,
+      url
+    },
+    secondaryLink {
       label,
       url
     },
@@ -83,13 +90,6 @@ export const SECTION_FIELDS = groq`
       alt,
       hotspot,
       crop
-    },
-    toolsHeading,
-    tools[] {
-      _key,
-      title,
-      description,
-      icon
     }
   },
   _type == "videoOverviewSection" => {
@@ -118,6 +118,7 @@ export const SECTION_FIELDS = groq`
       role,
       title,
       description,
+      detail,
       link {
         label,
         url
@@ -128,12 +129,21 @@ export const SECTION_FIELDS = groq`
         hotspot,
         crop
       }
+    },
+    moreRolesHeading,
+    moreRoles[] {
+      _key,
+      role,
+      title,
+      description,
+      link { label, url }
     }
   },
   _type == "testimonialSection" => {
     heading,
     label,
     quote,
+    fullQuote,
     authorName,
     authorRole,
     authorInitials,
@@ -142,6 +152,12 @@ export const SECTION_FIELDS = groq`
       alt,
       hotspot,
       crop
+    },
+    results[] {
+      _key,
+      value,
+      label,
+      note
     }
   },
   _type == "securitySection" => {
@@ -155,7 +171,13 @@ export const SECTION_FIELDS = groq`
       _key,
       title,
       description,
+      detail,
       icon
+    },
+    facts[] {
+      _key,
+      label,
+      value
     },
     integrationsLabel,
     integrations[] {
@@ -172,6 +194,7 @@ export const SECTION_FIELDS = groq`
   _type == "pricingSection" => {
     heading,
     intro,
+    lede,
     plans[] {
       _key,
       name,
@@ -183,15 +206,37 @@ export const SECTION_FIELDS = groq`
         label,
         url
       },
-      highlighted
+      highlighted,
+      monthlyPrice,
+      monthlyPeriod,
+      buttonLabel,
+      audience,
+      featuresNew,
+      moreFeatures
     },
-    footnote
+    footnote,
+    addOnsLabel,
+    addOns[] {
+      _key,
+      title,
+      description,
+      price,
+      unit
+    },
+    monthlyLabel,
+    annualLabel,
+    saveLabel
   },
   _type == "faqSection" => {
     eyebrow,
     heading,
     intro,
     items[] {
+      _key,
+      question,
+      answer
+    },
+    questions[] {
       _key,
       question,
       answer
@@ -214,6 +259,17 @@ export const SECTION_FIELDS = groq`
     companyLabel,
     companyPlaceholder,
     submitLabel,
-    successMessage
-  }
+    successMessage,
+    projectLabel,
+    projectPlaceholder,
+    contractTypesLabel,
+    trackingLabel,
+    trackingPlaceholder,
+    notesLabel,
+    notesPlaceholder,
+    auditSubmitLabel,
+    auditSuccessMessage,
+    demoLinkLabel
+  },
+  ${EXTRA_SECTION_FIELDS}
 `;

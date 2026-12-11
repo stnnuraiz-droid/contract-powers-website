@@ -49,6 +49,24 @@ export const navigation = defineType({
         }),
       ],
     }),
+    defineField({
+      name: "pageLinks",
+      title: "Page links",
+      type: "array",
+      description: "Links to pages (About, Compare…), shown after the items above.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "navPageLink",
+          fields: [
+            defineField({ name: "label", title: "Label", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "url", title: "URL", type: "string", validation: (rule) => safeLink(rule.required()) }),
+            defineField({ name: "openInNewTab", title: "Open in new tab", type: "boolean", initialValue: false }),
+          ],
+          preview: { select: { title: "label", subtitle: "url" } },
+        }),
+      ],
+    }),
   ],
   preview: {
     prepare() {
