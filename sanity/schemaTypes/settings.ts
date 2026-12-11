@@ -12,7 +12,7 @@ export const settings = defineType({
       name: "title",
       title: "Site title",
       type: "string",
-      description: "Used as the metadata fallback (e.g. Contract Power).",
+      description: "Used as the metadata fallback (e.g. ContractPower).",
     }),
     defineField({
       name: "description",

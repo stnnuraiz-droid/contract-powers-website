@@ -1,6 +1,7 @@
 /**
- * Pages beyond home: About, Resources, Compare, Free audit, and the legal pages (Privacy Policy,
- * Terms of Use: the old site's text, scripts/content/page-legal.ts). Built from the new
+ * Pages beyond home: About, Resources, Compare, Free audit, the legal pages (Privacy Policy,
+ * Terms of Use: the old site's text, scripts/content/page-legal.ts) and the two articles
+ * (/resources/isotrol, /resources/metadata: scripts/content/page-articles.ts). Built from the new
  * page hero, existing section types and a few sections copied from home
  * (logos, testimonial, demo form), so editors change those in one place per page.
  * New docs are kept out of the sitemap and search until launch (the live site
@@ -10,6 +11,7 @@
 import { DEMO_BOOKING_URL, FREE_AUDIT_PATH } from "../../constants/site-links";
 
 import { NEW_SECTIONS } from "./home-additions";
+import { ISOTROL_SECTIONS, METADATA_SECTIONS } from "./page-articles";
 import { COMPARE_SECTIONS } from "./page-compare";
 import { PRIVACY_SECTIONS, TERMS_SECTIONS } from "./page-legal";
 
@@ -44,7 +46,8 @@ const seo = (metaTitle: string, metaDescription: string) => ({
 });
 
 const page = (slug: string, title: string, meta: ReturnType<typeof seo>, sections: object[]) => ({
-  _id: `page-${slug}`,
+  // Document ids allow no "/": resources/isotrol → page-resources-isotrol.
+  _id: `page-${slug.replace(/\//g, "-")}`,
   _type: "page",
   title,
   slug: { _type: "slug", current: slug },
@@ -151,6 +154,8 @@ export function buildPages(images: Record<keyof typeof PAGE_IMAGES, ImageRef>, h
     ]),
     page("privacy-policy", "Privacy Policy", seo("Privacy Policy | ContractPower", "How ContractPower collects, uses, shares and protects personal information, and the privacy rights you have."), PRIVACY_SECTIONS),
     page("terms-of-use", "Terms of Use", seo("Terms of Use | ContractPower", "The terms that govern use of the ContractPower website, platform and services."), TERMS_SECTIONS),
+    page("resources/isotrol", "Isotrol integrates ContractPower", seo("Isotrol × ContractPower: AI Contract Intelligence in Bluence", "ContractPower and Isotrol bring AI-driven contract intelligence into the Bluence platform: obligations, key dates and termination rights beside asset performance."), ISOTROL_SECTIONS),
+    page("resources/metadata", "The power of contract metadata", seo("The Power of Contract Metadata for Energy Teams | ContractPower", "What contract metadata is and why renewable energy teams need it: faster diligence, proactive compliance and answers across the whole portfolio."), METADATA_SECTIONS),
   ];
 }
 

@@ -77,7 +77,8 @@ function DesktopWindow() {
             <NavGroup label="Portfolio" items={SIDEBAR.portfolio} />
           </div>
           <div className="pw-switcher">
-            <span className="pw-switcher-text">6 projects · 1.38 GW</span>
+            {/* Same portfolio as the Projects KPI (18) and the feature tour ("18 projects · 61 contracts"). */}
+            <span className="pw-switcher-text">18 projects · 1.38 GW</span>
             <ChevronDownIcon />
           </div>
         </aside>

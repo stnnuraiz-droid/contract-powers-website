@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Spotlight } from "@/components/ui/spotlight";
 import { getSettings } from "@/lib/sanity/settings";
 import { getSiteUrl } from "@/lib/seo/site-url";
+import { BRAND_NAME, brandName } from "@/lib/utils/brand";
 import { bookingUrl, headerCtaLabel, loginUrl } from "@/lib/utils/site-links";
 
 import "./globals.css";
@@ -34,7 +35,7 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  const siteName = settings?.title ?? "Contract Power";
+  const siteName = brandName(settings?.title) ?? BRAND_NAME;
   const siteUrl = getSiteUrl(settings?.siteUrl);
   return {
     ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import logoWhite from "@/assets/brand/contractpower-logo-white.svg";
 import { ArrowIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { BRAND_NAME } from "@/lib/utils/brand";
 import { cn } from "@/lib/utils/cn";
 import { opensNewTab } from "@/lib/utils/site-links";
 import type { NavigationItem } from "@/types/settings";
@@ -86,7 +87,7 @@ export function Header({ items, loginUrl, ctaLabel, ctaUrl }: HeaderProps) {
       {/* Floating rounded bar: logo · links · log in + demo, all inside one pill. */}
       <div className="container-x">
         <div className="nav-pill">
-          <Link href="/" aria-label="Contract Power home" className="nav-logo">
+          <Link href="/" aria-label={`${BRAND_NAME} home`} className="nav-logo">
             <Image src={logoWhite} alt="" priority className="h-[34px] w-auto lg:h-[38px]" />
           </Link>
 

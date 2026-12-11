@@ -702,6 +702,23 @@ Unused: 8636622, 8787089. **CMS edit for the lead:** replace the hero, about, po
 - **Not done.** The old Lite and Base cards' longer feature lists (Executive Dashboard, ISO & RTO tariff access…)
   were not in the list and are not back. The hero dock keeps its three seeded stats.
 
+### 5.16 Team review fixes (2026-12-11)
+- **Why.** The lead's second review of the preview, eight points, each fixed as asked. Every fix stays out of
+  what the live site renders: code, new-site-only fields, or the redesign's own page documents.
+
+| Point | Fix | Where |
+|---|---|---|
+| The name is one word, "ContractPower" | `brandName()` (lib/utils/brand.ts) corrects "Contract Power" wherever the new site shows CMS text it shares with the live site: tab title and application name (`settings.title`), link-share title and site name, page titles and descriptions (`buildPageMetadata`), the Organization search data, the video caption (`playCaption`). Code strings fixed directly: header logo label "ContractPower home", fallbacks, the Studio title, the seed script. The CMS values stay two words until PR #2 merges (CARRY-OVER) | layout, page.tsx, [slug], resources/[slug], build-page-metadata, header, video-overview |
+| Enterprise: "SSO / SAML + advanced access controls" | New field `pricingPlan.featuresNew` (new site), shown instead of `features`: the old card's three lines. `moreFeatures` still follows | pricing schema, query, type, component; home-fields |
+| The two articles live on the new site | New section `articleSection` (category, date, title, rich text with a pull quote, back link) in the legal pages' reading column. Page documents `page-resources-isotrol` and `page-resources-metadata` with slug `resources/<name>`, served only by `app/resources/[slug]` (the one-segment `[slug]` route never matches them); the slug rule accepts `resources/<name>`. Text from the old pages word for word, titles in source case, except em dashes (comma, colon, brackets or full stop); the bold numbered lines are subheadings. The cards and "All articles" point at /resources/isotrol, /resources/metadata and /resources | article-section schema and component, shared/text-block.ts (also used by legal), scripts/content/page-articles.ts |
+| FAQ wording | "~2.4 months free" (20% of 12 months; the old site says ~2.5) and "full audit logs (Enterprise)". Deliberate departures from the old wording: do not put the old words back | home-fields (`faqSection.questions`) |
+| Mock numbers agree | Platform switcher "18 projects · 1.38 GW" (KPI Projects 18, tour "18 projects · 61 contracts"); workflow vignette "Sunridge_PPA_executed.pdf 214 pp" (tour "Read 214 pages"); Integrations "Documents" is the sum of the rows' "N documents" (412 + 1,284 + 236 = 1,932), computed so they cannot drift apart | product-window, video-overview, integrations-panel |
+| "482 MW" never splits | `keepUnits()` (lib/utils/keep-together.ts, next to `keepRanges`) puts a no-break space between a figure and MW, GW, kW, MWh, GWh or kWh: story heading, paragraphs and timeline, page hero intro | story-section, page-hero-section |
+| Footer "Integrations" | `id="integrations"` (class `anchor`, 96px scroll margin) on the integrations block inside Security; the footer link is #integrations (from other pages the hash-link fallback opens /#integrations) | security-section, footer.ts |
+| American spelling on Compare | customization, amortize, productize | page-compare.ts |
+
+- **Not changed.** The logo artwork itself (stacked "CONTRACT / POWER") is the brand's logo file, not text.
+
 ---
 
 ## 6. Motion spec

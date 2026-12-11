@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { SectionLabel } from "@/components/ui/section-label";
 import { photoUrl } from "@/lib/sanity/image";
+import { keepUnits } from "@/lib/utils/keep-together";
 import type { PageHeroSection } from "@/types/sections";
 
 interface PageHeroSectionProps {
@@ -29,7 +30,7 @@ export function PageHeroSectionComponent({ section }: PageHeroSectionProps) {
       <div className="container-x ph-inner relative z-10">
         <SectionLabel text={eyebrow} />
         {heading ? <h1 className="t-display-l cms-lines ph-title text-[var(--text-1)]">{heading}</h1> : null}
-        {intro ? <p className="t-lead ph-intro text-[var(--text-2)]">{intro}</p> : null}
+        {intro ? <p className="t-lead ph-intro text-[var(--text-2)]">{keepUnits(intro)}</p> : null}
         {(primaryCta?.label && primaryCta.url) || (secondaryCta?.label && secondaryCta.url) ? (
           <div className="ph-actions">
             {primaryCta?.label && primaryCta.url ? (

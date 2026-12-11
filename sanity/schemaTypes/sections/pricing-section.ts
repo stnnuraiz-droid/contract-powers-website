@@ -78,6 +78,13 @@ export const pricingSection = defineType({
               description: "One line under the price, e.g. For growing teams managing multi-asset portfolios.",
             }),
             defineField({
+              name: "featuresNew",
+              title: "Features (new site)",
+              type: "array",
+              description: "The new site shows these instead of the Features, e.g. SSO / SAML + advanced access controls.",
+              of: [defineArrayMember({ type: "string" })],
+            }),
+            defineField({
               name: "moreFeatures",
               title: "More features (new site)",
               type: "array",

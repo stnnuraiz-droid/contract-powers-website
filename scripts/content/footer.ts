@@ -4,7 +4,8 @@
  * the live site's query does not read `newSite`.
  *
  * Old link → ours: Features #features → our feature tour (#features); Security #about → #security;
- * Integrations #features → #security (our Security + Integrations section); About Us #about → /about;
+ * Integrations #features → #integrations (the integrations part of our Security section; it went to
+ * #security until 2026-12-11); About Us #about → /about;
  * Blog #blog and All Articles → /resources; ISO Search Guide → /resources (the old one opens its
  * resources page too); Careers and Contact → the sales mailbox, as on the old site; Compare → /compare;
  * Privacy Policy and Terms of Use → our copies of the old pages (/privacy-policy, /terms-of-use, same tab;
@@ -56,7 +57,7 @@ export const FOOTER_NEW_SITE = {
       link("features", "Features", "#features"),
       link("pricing", "Pricing", "#pricing"),
       link("security", "Security", "#security"),
-      link("integrations", "Integrations", "#security"),
+      link("integrations", "Integrations", "#integrations"),
     ]),
     column("company", "Company", [
       link("about", "About us", "/about"),

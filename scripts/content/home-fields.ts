@@ -64,7 +64,8 @@ export const NEW_FIELDS: Record<string, Record<string, unknown>> = {
     demoLinkLabel: "Prefer a live demo first? Book a demo",
   },
   // The old site's FAQ (2026-12-09), its seven answers word for word except em dashes, plus one
-  // of ours in the same length (the source citations).
+  // of ours in the same length (the source citations). Team review, 2026-12-11: ~2.4 months (20% of
+  // 12 months; the old site says ~2.5) and audit logs marked Enterprise only, like SSO/SAML.
   faqSection: {
     questions: [
       item("faqItem", "trial", {
@@ -80,7 +81,7 @@ export const NEW_FIELDS: Record<string, Record<string, unknown>> = {
       item("faqItem", "annual", {
         question: "How does the annual billing discount work?",
         answer:
-          "Annual billing saves 20%, equivalent to ~2.5 months free. Annual plans are billed upfront for the year. You can switch from monthly to annual at any time and we'll prorate the difference.",
+          "Annual billing saves 20%, equivalent to ~2.4 months free. Annual plans are billed upfront for the year. You can switch from monthly to annual at any time and we'll prorate the difference.",
       }),
       item("faqItem", "change-plan", {
         question: "Can I upgrade or downgrade mid-cycle?",
@@ -100,7 +101,7 @@ export const NEW_FIELDS: Record<string, Record<string, unknown>> = {
       item("faqItem", "security", {
         question: "How does ContractPower handle security and data privacy?",
         answer:
-          "ContractPower is SOC 2 Type II certified and GDPR compliant. All data is encrypted with AES-256 at rest and in transit. We provide role-based access controls, SSO/SAML (Enterprise), full audit logs, and data isolation per organization. Your documents never leave your environment and are never shared or used to train AI models.",
+          "ContractPower is SOC 2 Type II certified and GDPR compliant. All data is encrypted with AES-256 at rest and in transit. We provide role-based access controls, SSO/SAML (Enterprise), full audit logs (Enterprise), and data isolation per organization. Your documents never leave your environment and are never shared or used to train AI models.",
       }),
       item("faqItem", "sources", {
         question: "Are answers linked to the source?",
@@ -155,6 +156,8 @@ export const NEW_ITEM_FIELDS: Record<string, Record<string, Record<string, Recor
       enterprise: {
         buttonLabel: "Talk to sales",
         audience: "For large developers, IPPs, and fund-backed portfolios with complex multi-ISO workflows.",
+        // The old card's line "SSO / SAML + advanced access controls" (2026-12-11, team review).
+        featuresNew: ["SSO / SAML + advanced access controls", "Custom integrations & REST API", "Dedicated customer success"],
         moreFeatures: ["Dedicated onboarding & migration", "99.9% uptime SLA + audit logs"],
       },
     },

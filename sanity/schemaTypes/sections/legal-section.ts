@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
-import { safeLink } from "../shared/link-validation";
+import { textBlock } from "../shared/text-block";
 
 /**
  * A legal page's text (Privacy Policy, Terms of Use; new site, 2026-12-09). Headings get anchors from
@@ -24,41 +24,7 @@ export const legalSection = defineType({
       title: "Text",
       type: "array",
       of: [
-        defineArrayMember({
-          type: "block",
-          styles: [
-            { title: "Paragraph", value: "normal" },
-            { title: "Heading", value: "h2" },
-            { title: "Subheading", value: "h3" },
-          ],
-          lists: [
-            { title: "Bullets", value: "bullet" },
-            { title: "Numbers", value: "number" },
-          ],
-          marks: {
-            decorators: [
-              { title: "Bold", value: "strong" },
-              { title: "Italic", value: "em" },
-              { title: "Underline", value: "underline" },
-            ],
-            annotations: [
-              defineArrayMember({
-                name: "link",
-                title: "Link",
-                type: "object",
-                fields: [
-                  defineField({
-                    name: "href",
-                    title: "URL",
-                    type: "string",
-                    description: "A page (/terms-of-use), a heading on this page (#our-services), https://, mailto: or tel:.",
-                    validation: (rule) => safeLink(rule),
-                  }),
-                ],
-              }),
-            ],
-          },
-        }),
+        textBlock(),
         defineArrayMember({
           name: "legalTable",
           title: "Table",

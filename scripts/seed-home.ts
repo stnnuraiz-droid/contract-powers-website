@@ -1,5 +1,5 @@
 /**
- * Seeds the Contract Power dataset: navigation, footer, settings
+ * Seeds the ContractPower dataset: navigation, footer, settings
  * (singletons with fixed ids) and the `home` page with its sections.
  * Content comes from the Figma dark frame 82:134 (docs/figma-analysis.md).
  *
@@ -64,7 +64,7 @@ function withNewFields<T extends { _type: string }>(sections: T[]): T[] {
 async function run() {
   console.log(`Seeding project ${projectId}, dataset "${dataset}"…`);
 
-  const logo = await uploadImage("assets/brand/contractpower-logo-white.svg", "Contract Power");
+  const logo = await uploadImage("assets/brand/contractpower-logo-white.svg", "ContractPower");
   const heroPhoto = await uploadImage(
     "assets/figma-refs/hero/hero-full.png",
     "Aerial view of wind turbines and solar fields",
@@ -188,7 +188,7 @@ async function run() {
   tx.createOrReplace({
     _id: "settings",
     _type: "settings",
-    title: "Contract Power",
+    title: "ContractPower",
     description: "Contract intelligence for the people behind clean energy.",
     logo,
     contactEmail: "",
@@ -205,7 +205,7 @@ async function run() {
     title: "Home",
     slug: { _type: "slug", current: "home" },
     seo: {
-      metaTitle: "Contract Power | AI contract intelligence for renewable energy",
+      metaTitle: "ContractPower | AI contract intelligence for renewable energy",
       metaDescription:
         "Understand your agreements. Track what matters. Give your energy portfolio a clearer path forward.",
       allowSearchEngineIndexing: true,
@@ -278,7 +278,7 @@ async function run() {
         eyebrow: "FROM THE FIRST REVIEW TO THE NEXT DEADLINE.",
         heading: "Less searching.\nMore clarity.\nBetter next steps.",
         playLabel: "Watch platform overview",
-        playCaption: "See Contract Power in action",
+        playCaption: "See ContractPower in action",
         posterImage: videoPoster,
         steps: [
           { _key: "upload", _type: "workflowStep", label: "01 / UPLOAD", description: "Bring your agreements into one workspace." },

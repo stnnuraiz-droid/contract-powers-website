@@ -58,8 +58,9 @@ function PlanCell({ plan, index, count }: { plan: PricingPlan; index: number; co
   // Without it, "Book a demo" keeps the HubSpot scheduler.
   const ctaLabel = plan.buttonLabel ?? plan.cta?.label;
   const ctaHref = plan.cta?.url ? (plan.buttonLabel ? plan.cta.url : bookingUrl(plan.cta.url)) : undefined;
-  // The new site's extras (e.g. Enterprise onboarding) follow the features the live site shows.
-  const features = [...(plan.features ?? []), ...(plan.moreFeatures ?? [])];
+  // The new site's wording (`featuresNew`, e.g. "SSO / SAML + advanced access controls") replaces the
+  // features the live site shows; its extras (e.g. Enterprise onboarding) follow.
+  const features = [...(plan.featuresNew ?? plan.features ?? []), ...(plan.moreFeatures ?? [])];
   return (
     <article
       className={cn("price-cell", highlighted && "is-hl", index === 0 && "is-first", index === count - 1 && "is-last")}

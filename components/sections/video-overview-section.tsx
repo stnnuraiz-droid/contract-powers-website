@@ -4,6 +4,7 @@ import { GradedPhoto } from "@/components/ui/graded-photo";
 import { BellIcon, CheckIcon, SearchIcon } from "@/components/ui/icons";
 import { SectionLabel } from "@/components/ui/section-label";
 import { VideoDialogButton } from "@/components/ui/video-dialog-button";
+import { brandName } from "@/lib/utils/brand";
 import type { VideoOverviewSection } from "@/types/sections";
 
 /** Bundled walkthrough shown when the CMS `videoUrl` is empty (a CMS URL, e.g. a YouTube link, always wins). */
@@ -48,7 +49,7 @@ export function VideoOverviewSectionComponent({ section, number }: VideoOverview
               videoUrl={videoSrc}
               videoPoster={cmsVideoUrl ? undefined : BUNDLED_VIDEO_POSTER}
               label={playLabel}
-              caption={playCaption}
+              caption={brandName(playCaption)}
               tag="FIG. 05 · Substation"
               poster={
                 <GradedPhoto src={substation} exposure={1} sizes="(min-width: 1280px) 506px, 100vw" position="35% 40%" quality={75}>
@@ -110,7 +111,8 @@ function UploadVignette() {
         <li className="wf-file">
           <FileGlyph />
           <span className="wf-file-name">Sunridge_PPA_executed.pdf</span>
-          <span className="wf-file-pp">142 pp</span>
+          {/* The Sunridge PPA is 214 pages everywhere (the feature tour's ClauseSense reads "214 pages"). */}
+          <span className="wf-file-pp">214 pp</span>
           <span className="wf-file-state wf-ok">
             <CheckIcon />
             Indexed

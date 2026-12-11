@@ -42,6 +42,15 @@ function detailFor(item: Integration): SourceDetail {
   return DETAILS[(item.name ?? "").trim().toLowerCase()] ?? FALLBACK;
 }
 
+/** The Documents figure is the sum of the rows' "N documents" volumes, so the two always agree. */
+function documentTotal(integrations: Integration[]): string {
+  const total = integrations.reduce((sum, item) => {
+    const match = detailFor(item).volume.match(/^([\d,]+) documents$/);
+    return match ? sum + Number(match[1].replace(/,/g, "")) : sum;
+  }, 0);
+  return total.toLocaleString("en-US");
+}
+
 function StatusCell({ status }: { status: Status }) {
   if (status.kind === "sync") {
     return (
@@ -70,7 +79,7 @@ function StatusCell({ status }: { status: Status }) {
  */
 export function IntegrationsPanel({ integrations, label }: IntegrationsPanelProps) {
   const names = integrations.map((item) => item.name).filter(Boolean).join(", ");
-  const docs = "2,034";
+  const docs = documentTotal(integrations);
 
   return (
     <div className="ip grid-12">

@@ -132,5 +132,12 @@ export const EXTRA_SECTION_FIELDS = groq`
     heading,
     updated,
     body
+  },
+  _type == "articleSection" => {
+    category,
+    date,
+    heading,
+    body,
+    backLink { label, url }
   }
 `;

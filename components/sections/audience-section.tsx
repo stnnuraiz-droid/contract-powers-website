@@ -9,6 +9,7 @@ import roleTaxEquity from "@/assets/photos/role-tax-equity.jpg";
 import { GradedPhoto } from "@/components/ui/graded-photo";
 import { ArrowIcon } from "@/components/ui/icons";
 import { SectionLabel, toSentenceCase } from "@/components/ui/section-label";
+import { keepRanges } from "@/lib/utils/keep-together";
 import type { AudienceCard, AudienceSection } from "@/types/sections";
 
 import { AudienceTabs } from "./audience-tabs";
@@ -32,11 +33,6 @@ const PHOTOS = [
   { src: roleEpcOm, exposure: 0.8, position: "62% 55%" },
   { src: roleLand, exposure: 0.85, position: "50% 50%" },
 ] as const;
-
-/** Keeps a number range ("10–50") on one line: word joiners around the en dash. */
-function keepRanges(text: string) {
-  return text.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2");
-}
 
 function AudienceCardView({ card, index }: { card: AudienceCard; index: number }) {
   const photo = PHOTOS[index % PHOTOS.length];

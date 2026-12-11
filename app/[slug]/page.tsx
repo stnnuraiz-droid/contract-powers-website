@@ -8,6 +8,7 @@ import { getPageBySlug, getPageSlugs } from "@/lib/sanity/pages";
 import { getSettings } from "@/lib/sanity/settings";
 import { buildPageMetadata } from "@/lib/seo/build-page-metadata";
 import { getSiteUrl } from "@/lib/seo/site-url";
+import { BRAND_NAME, brandName } from "@/lib/utils/brand";
 import { bookingUrl } from "@/lib/utils/site-links";
 
 export const revalidate = 60;
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) return {};
   return buildPageMetadata(page, {
     siteUrl: getSiteUrl(settings?.siteUrl),
-    siteName: settings?.title ?? "Contract Power",
+    siteName: brandName(settings?.title) ?? BRAND_NAME,
   });
 }
 

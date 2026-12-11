@@ -211,6 +211,7 @@ export const SECTION_FIELDS = groq`
       monthlyPeriod,
       buttonLabel,
       audience,
+      featuresNew,
       moreFeatures
     },
     footnote,

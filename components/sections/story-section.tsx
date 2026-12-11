@@ -1,6 +1,7 @@
 import { CountUp } from "@/components/ui/count-up";
 import { ArrowIcon, QuoteMarkIcon } from "@/components/ui/icons";
 import { SectionLabel } from "@/components/ui/section-label";
+import { keepUnits } from "@/lib/utils/keep-together";
 import type { StorySection } from "@/types/sections";
 
 interface StorySectionProps {
@@ -27,7 +28,7 @@ export function StorySectionComponent({ section, number }: StorySectionProps) {
             <SectionLabel number={number} text={section.eyebrow} />
             {section.heading ? (
               <h2 id="story-heading" className="t-display-l cms-lines mt-[24px] text-[var(--text-1)]">
-                {section.heading}
+                {keepUnits(section.heading)}
               </h2>
             ) : null}
             {section.quote ? (
@@ -38,7 +39,7 @@ export function StorySectionComponent({ section, number }: StorySectionProps) {
             ) : null}
             {paragraphs.map((paragraph, i) => (
               <p key={i} className="t-body st-para">
-                {paragraph}
+                {keepUnits(paragraph)}
               </p>
             ))}
             {section.founderName ? (
@@ -67,7 +68,7 @@ export function StorySectionComponent({ section, number }: StorySectionProps) {
               {timeline.map((milestone) => (
                 <li key={milestone._key} className="st-milestone" data-reveal>
                   <span className="st-period">{milestone.period}</span>
-                  <h3 className="t-title-m st-m-title">{milestone.title}</h3>
+                  <h3 className="t-title-m st-m-title">{keepUnits(milestone.title ?? "")}</h3>
                   {milestone.description ? <p className="t-body-s st-m-desc">{milestone.description}</p> : null}
                 </li>
               ))}

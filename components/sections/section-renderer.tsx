@@ -10,6 +10,7 @@ import { DiligenceSectionComponent } from "./diligence-section";
 import { FeatureTourSectionComponent } from "./feature-tour-section";
 import { FaqSectionComponent } from "./faq-section";
 import { HeroSectionComponent } from "./hero-section";
+import { ArticleSectionComponent } from "./article-section";
 import { LegalSectionComponent } from "./legal-section";
 import { LogoStripSectionComponent } from "./logo-strip-section";
 import { PageHeroSectionComponent } from "./page-hero-section";
@@ -35,11 +36,12 @@ interface SectionRendererProps {
 /**
  * Not numbered: hero, client logos, the plan table (part of pricing), values
  * (continues the story), the feature tour (continues Platform) and the free-audit
- * band, and the legal pages' text. Every other section gets a number label.
+ * band, the legal pages' text and the articles. Every other section gets a number label.
  */
 const UNNUMBERED: ReadonlySet<PageSection["_type"]> = new Set([
   "heroSection",
   "legalSection",
+  "articleSection",
   "pageHeroSection",
   "logoStripSection",
   "planComparisonSection",
@@ -135,6 +137,8 @@ function renderSection(section: PageSection, number: number | undefined, siteCta
       return <CardsSectionComponent key={section._key} section={section} number={number} />;
     case "legalSection":
       return <LegalSectionComponent key={section._key} section={section} />;
+    case "articleSection":
+      return <ArticleSectionComponent key={section._key} section={section} />;
     default: {
       // Exhaustiveness guard: a new section type must add its case here
       // (the 6-step rule in .claude/rules/conventions.md).

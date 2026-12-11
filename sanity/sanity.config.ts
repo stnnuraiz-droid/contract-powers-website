@@ -17,7 +17,7 @@ const dataset =
 
 export default defineConfig({
   name: "default",
-  title: "Contract Power",
+  title: "ContractPower",
   projectId,
   dataset,
   plugins: [structureTool({ structure }), visionTool(), colorInput()],

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { HOME_PAGE_SLUG } from "@/constants/home-page";
 import { urlFor } from "@/lib/sanity/image";
+import { brandName } from "@/lib/utils/brand";
 import type { Page } from "@/types/page";
 import type { SanityImage } from "@/types/sanity";
 
@@ -21,8 +22,9 @@ function pickShareImage(page: Page): SanityImage | undefined {
 
 /** Metadata for a CMS page — title, description, canonical, robots, Open Graph, Twitter. */
 export function buildPageMetadata(page: Page, options: BuildPageMetadataOptions = {}): Metadata {
-  const title = page.seo?.metaTitle ?? page.title;
-  const description = page.seo?.metaDescription;
+  // One-word brand in every title and description (lib/utils/brand.ts).
+  const title = brandName(page.seo?.metaTitle ?? page.title);
+  const description = brandName(page.seo?.metaDescription);
   const allowIndexing = page.seo?.allowSearchEngineIndexing !== false && isIndexableDeployment();
 
   const canonical = options.siteUrl
@@ -42,7 +44,7 @@ export function buildPageMetadata(page: Page, options: BuildPageMetadataOptions 
       description,
       type: "website",
       url: canonical,
-      siteName: options.siteName,
+      siteName: brandName(options.siteName),
       locale: "en_US",
       ...(shareImageUrl ? { images: [{ url: shareImageUrl, width: 1200, height: 630, alt: shareImage?.alt ?? title }] } : {}),
     },

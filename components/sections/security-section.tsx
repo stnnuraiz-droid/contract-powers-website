@@ -82,7 +82,7 @@ export function SecuritySectionComponent({ section, number }: SecuritySectionPro
         ) : null}
 
         {tiles.length > 0 ? (
-          <div className="sec-integrations">
+          <div id="integrations" className="sec-integrations anchor">
             <IntegrationsPanel integrations={tiles} label={integrationsLabel} />
           </div>
         ) : null}

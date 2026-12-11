@@ -9,7 +9,8 @@
 
 ## Times
 - Times are `+05` (PKT, the owner's zone). Interpolate the clock inside the command that writes the
-  heading (`$(date "+%Y-%m-%d %H:%M")`); never a remembered or estimated time.
+  heading (`$(TZ=PKT-5 date "+%Y-%m-%d %H:%M")`); never a remembered or estimated time. In Git Bash
+  `TZ=Asia/Karachi` silently prints UTC: use `TZ=PKT-5`. (why: lessons/change-log.md#pkt-clock)
 
 ## The entry
 - `### YYYY-MM-DD HH:MM (+05) — one-line title`, then **What**, **Where** (files / branch / PR, or the

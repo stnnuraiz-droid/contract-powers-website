@@ -61,7 +61,7 @@ function LegalTableBlock({ value }: { value: LegalTable }) {
   );
 }
 
-/** A legal page's rich text: headings carry anchors (the in-text table of contents jumps to them). */
+/** Rich text of the legal pages and articles: headings carry anchors (the in-text table of contents jumps to them). */
 export function LegalText({ body }: { body: LegalBodyItem[] }) {
   const ids = headingIds(body);
   const components: PortableTextComponents = {
@@ -73,6 +73,7 @@ export function LegalText({ body }: { body: LegalBodyItem[] }) {
         </h2>
       ),
       h3: ({ children, value }) => <h3 id={ids.get(value._key ?? "")}>{children}</h3>,
+      blockquote: ({ children }) => <blockquote>{children}</blockquote>,
     },
     list: {
       bullet: ({ children }) => <ul>{children}</ul>,

@@ -1,4 +1,4 @@
-import type { LegalSection } from "./legal";
+import type { ArticleSection, LegalSection } from "./legal";
 import type { SanityImage } from "./sanity";
 import type {
   AuditCtaSection,
@@ -37,7 +37,7 @@ export type {
   ValueIcon,
   ValuesSection,
 } from "./sections-extra";
-export type { LegalBodyItem, LegalSection, LegalTable } from "./legal";
+export type { ArticleSection, LegalBodyItem, LegalSection, LegalTable } from "./legal";
 
 /**
  * Page-builder section types. One interface per section — keep in sync with
@@ -186,7 +186,8 @@ export type PageSection =
   | CardsSection
   | FeatureTourSection
   | AuditCtaSection
-  | LegalSection;
+  | LegalSection
+  | ArticleSection;
 
 /** 11 / Demo invitation + Form (Figma 82:910). */
 export interface DemoFormSection extends SectionBase {
@@ -250,7 +251,9 @@ export interface PricingPlan {
   buttonLabel?: string;
   /** New site only: who the plan is for, one line under the price. */
   audience?: string;
-  /** New site only: shown after `features`. */
+  /** New site only: shown instead of `features` (the old site's wording). */
+  featuresNew?: string[];
+  /** New site only: shown after the features. */
   moreFeatures?: string[];
 }
 

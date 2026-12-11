@@ -1,3 +1,49 @@
+### 2026-12-11 15:24 (+05) — Team review: one-word name, both articles on the site, FAQ, mock numbers, footer link
+**What** The lead's eight-point review of the preview (second time asked), each point done as written:
+(1) "ContractPower" as one word in the tab title, link-share name and title, logo link label, the search data's
+company name and the video caption "See ContractPower in action", on every page including the 404;
+(2) the Enterprise card says "SSO / SAML + advanced access controls" again; (3) the Isotrol and Metadata articles
+are pages on the new site, /resources/isotrol and /resources/metadata, and the cards and "All articles" link to
+them; (4) FAQ: "~2.4 months free" and "full audit logs (Enterprise)"; (5) mock screens agree: "18 projects ·
+1.38 GW" (KPI 18), Sunridge PPA 214 pages in both places, Documents 1,932 = 412 + 1,284 + 236; (6) "482 MW" is
+joined by a no-break space; (7) footer "Integrations" goes to the Integrations block; (8) Compare page in
+American spelling (customization, amortize, productize).
+**Where** feature/redesign (PR #2). New: lib/utils/brand.ts, lib/utils/keep-together.ts (keepRanges moved here
+from the audience card), sanity/schemaTypes/sections/article-section.ts, sanity/schemaTypes/shared/text-block.ts
+(the legal text's block, now shared), components/sections/article-section.tsx, app/resources/[slug]/page.tsx,
+scripts/content/page-articles.ts. Changed: layout, page.tsx, [slug]/page.tsx, build-page-metadata, header,
+video-overview, product-window, integrations-panel, story, page-hero, security, audience, pricing (schema
+`featuresNew`, query, type, component), legal-text (blockquote), slug-field (accepts resources/<name>), section
+registration (index, section-members, section-fields-extra, types, renderer), legal.css, home-fields, home-additions,
+pages.ts, page-compare.ts, footer.ts, seed-home.ts (one-word name only; not run). Dataset production:
+patch-home-additions --apply --refresh=resourcesSection --set-fields=faqSection.questions (rev
+kqFWWMcoIWC2b4w90LghDo: resources links, FAQ, Enterprise featuresNew set if missing); patch-pages --apply --replace
+(9 mutations: six page docs rewritten from code, page-resources-isotrol and page-resources-metadata created,
+footer.newSite Integrations #security -> #integrations). KB: design-spec §5.16, CARRY-OVER.
+**Why** Lead: "make sure everything is aligned as he said". The CMS fields that still read "Contract Power"
+(settings.title, the home SEO title, playCaption, image alts) are rendered by the live site from the shared
+dataset, so the new site corrects them in code (brandName) and the dataset is fixed after the merge (CARRY-OVER).
+"SSO / SAML" sits in `features`, which the live site renders, so the new wording is a new field shown instead.
+The articles are page documents with a two-part slug served only by the new /resources/[slug] route; the old text
+is kept word for word except the em dashes (the site uses none; legal text is the only exception), and both pages
+stay out of search and the sitemap until launch like the other new pages. 2.4 and "(Enterprise)" depart from the
+old site's FAQ on purpose. Also fixed: the 2026-12-10 entry's add-on prices, which the shell had eaten
+("9 per 25 contracts"): $49, $99 and $299.
+Before --replace, every page doc's _updatedAt was 2026-12-09 11:28 (my last write) and there were no drafts, so no
+Studio edit was overwritten. Main has no route but the home page, so the new page docs cannot affect the live site.
+Not done: the logo artwork (stacked "CONTRACT / POWER") is the brand's logo file, unchanged.
+**Verified** Gate green (tsc, lint, build; /resources/isotrol and /resources/metadata prerendered, /resources still
+served by [slug]). Local production build: senior-check 57/57, one check per point: zero "Contract Power" in the
+served HTML of all 9 pages and the 404; title, og:site_name, og/twitter title, application-name, logo label,
+JSON-LD name and caption read "ContractPower"; Enterprise line present; cards link to the new pages, both return 200
+with the article, no em dashes, back link /resources, zero links to contractpower.ai/resources on any page; FAQ
+wording; 18 projects, 214 pp, visible rows sum to the 1,932 shown; 482 MW joined on / and /about and on one line at
+320/360/375/390/414; footer Integrations lands on the block (96 px from the top) from home and from /about; Compare
+spellings and no British -ise words; no console errors. Wrong turns: three first-run failures were the check itself
+(rows counted twice because the integrations rows render once per layout; words glued by textContent; the
+intended 404's console line). 19-width scan of both articles and /about clean. Screenshots read back: both
+articles at 1440 and 390, Enterprise card, Integrations block.
+
 ### 2026-12-10 11:27 (+05) — Nine things the redesign dropped from the old site are back on the home page
 **What** The developer's list of selling points taken out of contractpower.ai, put back on the new home page in
 the old site's words: the hero line naming PPAs, LGIAs and ISO filings with exact citations; real examples on the
@@ -6,8 +52,8 @@ full EDF quote ("It's like having a senior analyst who has read every contract i
 figures 78% faster contract review and 10,000+ energy contracts analyzed, each with the old site's source note;
 "Report available on request" on the SOC 2 card; the pricing line "No seat fees for view-only users. No hidden
 charges per contract."; who each plan is for; the Enterprise extras (dedicated onboarding & migration, 99.9%
-uptime SLA + audit logs); the optional add-ons (9 per 25 contracts / month, Priority processing 9 / month, M&A
-due diligence 99 / project, which FAQ 6 already named).
+uptime SLA + audit logs); the optional add-ons ($49 per 25 contracts / month, Priority processing $99 / month, M&A
+due diligence $299 / project, which FAQ 6 already named).
 **Where** feature/redesign. Schemas (hero, audience, testimonial, security, pricing sections): new fields marked
 "(new site)": heroSection.lede, audienceCard.detail, testimonialSection.fullQuote and results[], assurance.detail,
 pricingSection.lede, addOnsLabel, addOns[], pricingPlan.audience and moreFeatures. Query section-fields.ts, types
